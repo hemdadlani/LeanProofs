@@ -1,0 +1,13 @@
+# Local Lean installation, dependencies and build output
+/.elan/
+/.lake/
+*.olean
+*.ilean
+*.olean.server
+*.olean.private
+*.trace
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

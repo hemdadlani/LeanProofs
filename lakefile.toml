@@ -1,0 +1,52 @@
+name = "LeanProofs"
+version = "0.1.0"
+defaultTargets = ["Counterexamples"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Counterexamples"
+
+[[lean_lib]]
+name = "Frankl"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklFurther"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklOdd"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklOddReduction"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklOddGlobal"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklPairedTraces"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklFourExterior"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklFiveExterior"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklFiveDeficit"
+srcDir = "Frankl"
+
+[[lean_lib]]
+name = "FranklFiveComplete"
+srcDir = "Frankl"
