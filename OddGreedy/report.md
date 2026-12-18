@@ -1,12 +1,12 @@
 # Sharp frequency bounds and periodic numerator patterns in odd greedy Egyptian fractions
 
-Research note · 15 December 2026 · Updated 17 December 2026
+Research note · 15 December 2026 · Updated 18 December 2026
 
 ## Abstract
 
 In any block of $L$ nonunit remainders of the ordinary odd greedy algorithm, the number $H$ of reduced numerators at least 16 satisfies $L-4H\le17$. Both constants are sharp. We strengthen this result by counting departures from the eight-step word $W=(8,11,16,13,16,11,8,13)$. If $E$ counts transitions outside the uncancelled cyclic edges of $W$, then $6(L-4H)+E\le134$. Exactly one labelled word attains equality. The sharp constant drops to 111 when the block is followed by four more nonunit terms. Every hypothetical infinite trajectory at the limiting frequency $1/4$ must have the same limiting frequencies of all fixed finite blocks as $W$.
 
-We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–25 give the counting results, the limits of the prime argument and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
+We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–26 give the counting results, the limits of the prime argument and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
 
 **Guide to the latest results.** The [classification paper](Recurrence.md) gives the eight possible periods. [Section 21](#21-stability-of-the-one-quarter-bound) contains the sharp inequalities and the smallest equality example, $12/3217423591$. [Section 22](#22-counting-near-extremal-blocks-with-no-numerator-ceiling) counts unusually long runs near the lower frequency bound. The [prime factor paper](PrimeDelay.md) gives a quantitative restriction on every late step. [Section 2](#2-selected-conjecture-and-previous-work) gives the precise greedy rule.
 
@@ -912,3 +912,15 @@ $env:ELAN_HOME="$PWD\.elan"
 ~~~
 
 The group argument and the infinite family are written proofs. This local restriction holds in every sufficiently long run of $W$. It does not force a failure on an infinite run, and it makes no assertion that the trajectory itself visits every residue.
+
+## 26. What overlapping 13-step windows can rule out
+
+The [paper on overlapping windows](ProductRuns.md) classifies the pair $(A,B)$ of §25 modulo $11^2 13^2$. Of 112 types possible in a 13-step window, 32 allow the next prescribed step. **Every finite ordering of the 32 continuing types occurs.** A single [constructed denominator](productStart.txt) gives at least 8,206 genuine transitions from $8/d$ and visits all 1,024 ordered pairs. In an infinite run the observations $A\bmod169$ and $B\bmod121$ would nevertheless each have to be nonperiodic on every tail. Agreement across $t$ consecutive periods forces the corresponding denominators at phase 3 to agree modulo $13^{2t+1}$ and $11^{2t+1}$ respectively.
+
+There is a second way to test the indefinite repetition question. Let $P=F_{10}\circ\cdots\circ F_3$ be the eight prescribed rational maps starting at the first 13, where $F_i(x)=x(x+a_{i+1})/a_i$. Define
+$$
+T(z)=\frac{P(205+286z)-205}{286}.
+$$
+For nonnegative integer $z$, once an iterate of $T$ leaves the integers no later iterate can be an integer. Infinite repetition of $W$ is equivalent to infinitely many integer iterates for one such $z$. An isolated integral endpoint can conceal an even denominator in the last period. The proof shows why that failure cannot occur in any earlier period. We have not ruled out an orbit consisting entirely of integers.
+
+[Lean](ProductRuns.lean) checks the tables and the abstract induction. The [independent native replay](ProductWitness.lean) checks the long witness through the adjacent-choice equations. The [paper](ProductRuns.md#4-verification-and-limitations) gives the written proofs, the exact scope of verification and reproduction commands.

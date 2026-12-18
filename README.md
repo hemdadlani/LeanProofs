@@ -20,6 +20,7 @@ We can choose a different starting denominator for each requested number of repe
 - [Prime factors in a repeating pattern](OddGreedy/PrimeDelay.md) bounds how late a prime can first divide a chosen denominator and explains the cutoff at step 751 for $W$ and primes up to 10,000.
 - [Can prime factors rule out an infinite run?](OddGreedy/PrimeTest.md) shows why these bounds alone miss failures of integrality. A separate search excludes an infinite run starting at phase zero from $8/d$ for odd $12<d\le10^{29}$.
 - [The 13-step test](OddGreedy/report.md#25-two-products-of-choices-and-a-sharp-13-step-test) uses four choices to rule out an infinite family of starts after exactly 12 transitions. [PairProducts.lean](OddGreedy/PairProducts.lean) proves the required congruences from the exact denominator updates.
+- [Overlapping windows](OddGreedy/ProductRuns.md) shows why every finite ordering of 32 continuing residue pairs is possible. It also gives a polynomial test for an infinite repetition and an [8,206-step example](OddGreedy/productStart.txt).
 
 ### What are the `.cjs` files?
 
@@ -48,7 +49,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [wordCounts.cjs](OddGreedy/wordCounts.cjs) | Counts allowed starting residues for one and two copies of $W$. It checks all 128 classes for one copy by direct subtraction. |
 | [pullbackCheck.cjs](OddGreedy/pullbackCheck.cjs) | Tests the counting lemma on six polynomials by exhausting 6,561 possible inputs for each. |
 
-#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–25
+#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–26
 
 | Script | What it does |
 | --- | --- |
@@ -57,6 +58,8 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [rationalContinuation.cjs](OddGreedy/rationalContinuation.cjs) | Builds genuine prefixes up to 401 steps long, then shows how the prescribed choices can become fractions while their numerators still obey the prime bounds. |
 | [sixBlocks.cjs](OddGreedy/sixBlocks.cjs) | Searches odd $12<d\le10^{29}$ for six uncancelled periods from $8/d$. It finds one start and checks the residue that forces it to exit. |
 | [pairProducts.cjs](OddGreedy/pairProducts.cjs) | Checks two products of choices modulo powers of 11 and 13 using the denominator recurrence. It also tests the 12-step and 13-step examples by exact subtraction. |
+| [productRuns.cjs](OddGreedy/productRuns.cjs) | Tests overlapping 13-step windows and builds a single fraction whose expansion visits all 1,024 ordered pairs of continuing types. [ProductWitness.lean](OddGreedy/ProductWitness.lean) independently replays the example. |
+| [checkpoint.cjs](OddGreedy/checkpoint.cjs) | Enumerates one and two periods of the polynomial test, including the case in which an even denominator becomes odd again on the final step. |
 | [recurrence43.cjs](OddGreedy/recurrence43.cjs) | Builds a graph of possible steps through numerator 43, checks every pruning stage and leaves ten candidate cycles. |
 | [localTables.cjs](OddGreedy/localTables.cjs) | Rules out two of those ten candidates using powers of 2 and 29. It also checks the modular calculations used to count long runs. |
 | [cycleWitnesses.cjs](OddGreedy/cycleWitnesses.cjs) | Constructs one and twelve periods of all eight patterns. It also builds an 800-step run of $W$ in which 9,949 divides the chosen denominator at step 751. |
