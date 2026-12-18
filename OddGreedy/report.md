@@ -6,7 +6,7 @@ Research note · 15 December 2026 · Updated 18 December 2026
 
 In any block of $L$ nonunit remainders of the ordinary odd greedy algorithm, the number $H$ of reduced numerators at least 16 satisfies $L-4H\le17$. Both constants are sharp. We strengthen this result by counting departures from the eight-step word $W=(8,11,16,13,16,11,8,13)$. If $E$ counts transitions outside the uncancelled cyclic edges of $W$, then $6(L-4H)+E\le134$. Exactly one labelled word attains equality. The sharp constant drops to 111 when the block is followed by four more nonunit terms. Every hypothetical infinite trajectory at the limiting frequency $1/4$ must have the same limiting frequencies of all fixed finite blocks as $W$.
 
-We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–26 give the counting results, the limits of the prime argument and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
+We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–27 give the counting results, the limits of the prime argument and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
 
 **Guide to the latest results.** The [classification paper](Recurrence.md) gives the eight possible periods. [Section 21](#21-stability-of-the-one-quarter-bound) contains the sharp inequalities and the smallest equality example, $12/3217423591$. [Section 22](#22-counting-near-extremal-blocks-with-no-numerator-ceiling) counts unusually long runs near the lower frequency bound. The [prime factor paper](PrimeDelay.md) gives a quantitative restriction on every late step. [Section 2](#2-selected-conjecture-and-previous-work) gives the precise greedy rule.
 
@@ -924,3 +924,17 @@ $$
 For nonnegative integer $z$, once an iterate of $T$ leaves the integers no later iterate can be an integer. Infinite repetition of $W$ is equivalent to infinitely many integer iterates for one such $z$. An isolated integral endpoint can conceal an even denominator in the last period. The proof shows why that failure cannot occur in any earlier period. We have not ruled out an orbit consisting entirely of integers.
 
 [Lean](ProductRuns.lean) checks the tables and the abstract induction. The [independent native replay](ProductWitness.lean) checks the long witness through the adjacent-choice equations. The [paper](ProductRuns.md#4-verification-and-limitations) gives the written proofs, the exact scope of verification and reproduction commands.
+
+## 27. Square divisibility and the seventh iterate
+
+The [polynomial paper](Polynomial.md) proves that whenever $T(z)$ is integral for $z\ge0$ integral,
+$$
+(205+286z)^2\mid T(z)-z.
+$$
+On any uncancelled reduced trajectory $q_i^2\mid D_j+a_j q_i$ for every later denominator $D_j$. For $W$, the choice $j=i+8$ yields the integer
+$$
+L_i=\frac{D_{i+8}+a_i q_i}{q_i^2}.
+$$
+Outside a fixed finite set, the primes dividing these integers occur in exactly one $L_i$ and never in a greedy choice in the run. Counting prime powers, their product has logarithm $(254+o(1))\log D_i$ along long finite prefixes. The proof uses a [theorem of Bugeaud, Evertse and Győry](https://arxiv.org/abs/1708.08290) and gives no explicit threshold.
+
+Two exhaustive searches found five nonnegative $z\le5\cdot10^{32}$ for which $T^7(z)$ is integral. All five fail at $T^8(z)$. This concerns starts $13/(205+286z)$. [Lean](PolynomialSteps.lean) checks both divisibility results under their update hypotheses and the five individual computations. The interval coverage uses the [JavaScript search](polynomialSearch.cjs), [C audit](polynomialAudit.c) and written proof. The existence of an unrestricted infinite orbit remains open.
