@@ -938,3 +938,13 @@ $$
 Outside a fixed finite set, the primes dividing these integers occur in exactly one $L_i$ and never in a greedy choice in the run. Counting prime powers, their product has logarithm $(254+o(1))\log D_i$ along long finite prefixes. The proof uses a [theorem of Bugeaud, Evertse and Győry](https://arxiv.org/abs/1708.08290) and gives no explicit threshold.
 
 Two exhaustive searches found five nonnegative $z\le5\cdot10^{32}$ for which $T^7(z)$ is integral. All five fail at $T^8(z)$. This concerns starts $13/(205+286z)$. [Lean](PolynomialSteps.lean) checks both divisibility results under their update hypotheses and the five individual computations. The interval coverage uses the [JavaScript search](polynomialSearch.cjs), [C audit](polynomialAudit.c) and written proof. The existence of an unrestricted infinite orbit remains open.
+
+## 28. Comparing the two prime products
+
+The [new comparison](PrimeGap.md) starts at the first 13 and continues the prescribed equations over the rationals. Let $A_i$ and $B_i$ be the parts of $q_i$ and $L_i$ outside $2,11,13$, counting multiplicities. After arbitrarily long genuine prefixes, these two sequences can remain pairwise coprime forever, with all their prime factors above any chosen cutoff, even though the prescribed choices become nonintegral.
+
+Their relative sizes carry more information. For $C_i=\prod_{j=0}^7 a_{i+j}^{2^{7-j}}$, set
+$$
+R_i=\frac{a_i^{256}A_i^{254}}{C_iB_i}.
+$$
+An infinite genuine repetition forces $R_i>1$ for all $i$. From the first failure of a denominator to be a unit at $2,11$ or $13$, every 128 consecutive ratio indices contain a value below $2^{-80}$. Eventually every eight consecutive indices do. The [proof](PrimeGap.md) gives a sharp limiting constant. [Lean](PrimeGap.lean) proves the integer inequality behind the genuine-run bound and checks the finite reductions. [JavaScript](primeGap.cjs) tests exact examples. Forcing even one such low value for every ordinary start is still open.
