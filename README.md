@@ -18,6 +18,8 @@ We can choose a different starting denominator for each requested number of repe
 - [Counting long runs](OddGreedy/Sparsity.md) explains how rare the starting denominators are for long repetitions of $W$.
 - [Classification through numerator 43](OddGreedy/Recurrence.md) gives the eight basic patterns that can repeat arbitrarily many times within that range.
 - [Prime factors in a repeating pattern](OddGreedy/PrimeDelay.md) bounds how late a prime can first divide a chosen denominator and explains the cutoff at step 751 for $W$ and primes up to 10,000.
+- [Can prime factors rule out an infinite run?](OddGreedy/PrimeTest.md) shows why these bounds alone miss failures of integrality. A separate search excludes an infinite run starting at phase zero from $8/d$ for odd $12<d\le10^{29}$.
+- [The 13-step test](OddGreedy/report.md#25-two-products-of-choices-and-a-sharp-13-step-test) uses four choices to rule out an infinite family of starts after exactly 12 transitions. [PairProducts.lean](OddGreedy/PairProducts.lean) proves the required congruences from the exact denominator updates.
 
 ### What are the `.cjs` files?
 
@@ -46,12 +48,15 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [wordCounts.cjs](OddGreedy/wordCounts.cjs) | Counts allowed starting residues for one and two copies of $W$. It checks all 128 classes for one copy by direct subtraction. |
 | [pullbackCheck.cjs](OddGreedy/pullbackCheck.cjs) | Tests the counting lemma on six polynomials by exhausting 6,561 possible inputs for each. |
 
-#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–23
+#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–25
 
 | Script | What it does |
 | --- | --- |
 | [primeChecks.cjs](OddGreedy/primeChecks.cjs) | Traces small fractions to test identities about cancellation and prime factors shared by denominators. |
 | [primeDelay.cjs](OddGreedy/primeDelay.cjs) | Finds the last possible appearance of each eligible prime up to 10,000 in the chosen denominators of each repeating pattern. It also checks a 12-step example by direct subtraction. |
+| [rationalContinuation.cjs](OddGreedy/rationalContinuation.cjs) | Builds genuine prefixes up to 401 steps long, then shows how the prescribed choices can become fractions while their numerators still obey the prime bounds. |
+| [sixBlocks.cjs](OddGreedy/sixBlocks.cjs) | Searches odd $12<d\le10^{29}$ for six uncancelled periods from $8/d$. It finds one start and checks the residue that forces it to exit. |
+| [pairProducts.cjs](OddGreedy/pairProducts.cjs) | Checks two products of choices modulo powers of 11 and 13 using the denominator recurrence. It also tests the 12-step and 13-step examples by exact subtraction. |
 | [recurrence43.cjs](OddGreedy/recurrence43.cjs) | Builds a graph of possible steps through numerator 43, checks every pruning stage and leaves ten candidate cycles. |
 | [localTables.cjs](OddGreedy/localTables.cjs) | Rules out two of those ten candidates using powers of 2 and 29. It also checks the modular calculations used to count long runs. |
 | [cycleWitnesses.cjs](OddGreedy/cycleWitnesses.cjs) | Constructs one and twelve periods of all eight patterns. It also builds an 800-step run of $W$ in which 9,949 divides the chosen denominator at step 751. |
@@ -81,7 +86,9 @@ lean OddGreedy/Sharpness.lean
 lean OddGreedy/CoverArgument.lean
 ```
 
-The reports give the other commands, including the PowerShell setup for a local Elan installation.
+For the six-period search, [SixBlocks.lean](OddGreedy/SixBlocks.lean) repeats the enumeration using Lean's native compiler. Its theorem `survivor_terminates` separately proves in the Lean kernel that the surviving input takes 48 exact greedy steps and then finishes in two more subtractions. [PrimeTest.lean](OddGreedy/PrimeTest.lean) proves several lemmas used in the prime and series arguments.
+
+The reports give the other commands, including the PowerShell setup for a local Elan installation. They specify which arguments are written proofs, which calculations use native evaluation and which results the Lean kernel checks directly. A full formal solution would need a Lean theorem about the greedy algorithm itself, including proofs that any computational reductions cover every required case.
 
 ## Frankl’s union-closed sets conjecture
 

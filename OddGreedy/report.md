@@ -6,7 +6,7 @@ Research note · 15 December 2026 · Updated 17 December 2026
 
 In any block of $L$ nonunit remainders of the ordinary odd greedy algorithm, the number $H$ of reduced numerators at least 16 satisfies $L-4H\le17$. Both constants are sharp. We strengthen this result by counting departures from the eight-step word $W=(8,11,16,13,16,11,8,13)$. If $E$ counts transitions outside the uncancelled cyclic edges of $W$, then $6(L-4H)+E\le134$. Exactly one labelled word attains equality. The sharp constant drops to 111 when the block is followed by four more nonunit terms. Every hypothetical infinite trajectory at the limiting frequency $1/4$ must have the same limiting frequencies of all fixed finite blocks as $W$.
 
-We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–23 give the counting results and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
+We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–25 give the counting results, the limits of the prime argument and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
 
 **Guide to the latest results.** The [classification paper](Recurrence.md) gives the eight possible periods. [Section 21](#21-stability-of-the-one-quarter-bound) contains the sharp inequalities and the smallest equality example, $12/3217423591$. [Section 22](#22-counting-near-extremal-blocks-with-no-numerator-ceiling) counts unusually long runs near the lower frequency bound. The [prime factor paper](PrimeDelay.md) gives a quantitative restriction on every late step. [Section 2](#2-selected-conjecture-and-previous-work) gives the precise greedy rule.
 
@@ -849,3 +849,66 @@ The same method applies to all eight patterns of §20 with the specified treatme
 For an eligible prime, track $-d_i/a_i$ modulo $p$. The update is a quadratic fixing zero, and $p\mid q_j$ forces the first zero at time $j+1$. The paper bounds the number of reachable states using the images of successive quadratic maps. Its asymptotic argument invokes [Juul's finite-field image theorem](https://arxiv.org/abs/1706.07458) after proving a condition on the critical values for these specific maps.
 
 Two [graph computations](primeDelay.cjs) give an exact cutoff. For W, the last possible step for any eligible prime up to 10,000 is 751, attained at $p=9949$ for a suitable starting phase. [Lean](PrimeDelay.lean) verifies the finite inputs to the general bounds. The cutoff is a JavaScript computation and the asymptotic argument is a prose proof. The result permits arbitrarily long finite runs and leaves the existence of a fixed denominator for an infinite run open.
+
+## 24. Integrality and six complete periods
+
+The [follow-up paper](PrimeTest.md) asks whether §23 can force the pattern to stop. Write $a_i=W_{i\bmod 8}$ and continue the forced recurrence over the rationals,
+$$
+D_0=d,\qquad Q_i=(D_i+a_{i+1})/a_i=U_i/V_i,\qquad D_{i+1}=D_iQ_i,
+$$
+with $U_i/V_i$ in lowest terms. For every $t\ge1$ one can arrange $8t+1$ genuine uncancelled transitions followed by nonintegral choices forever, while $d,U_0,U_1,\ldots$ stay pairwise coprime and coprime to 286. Every prime factor of $U_i$ still obeys §23. Thus the first-visit argument misses the failure of integrality.
+
+For bounded integer weights $c_i$, the paper proves that $\sum_i c_i/U_i$ is rational if and only if $c_i/V_i$ is eventually constant. In particular, an infinite repetition exists if and only if $\sum_i 1/U_i$ is rational for some odd $d>12$. This is a reformulation. The uniform irrationality question remains unresolved.
+
+Two searches exclude 49 transitions of $W$ from $8/d$ at phase zero for odd $12<d\le10^{29}$. Only $d=28884359134893534944640755037$ gives 48 uncancelled transitions in that range. The Lean kernel verifies its exact choices and subsequent termination. The enumeration uses both [JavaScript](sixBlocks.cjs) and [Lean native evaluation](SixBlocks.lean). The [proof of coverage and reproducibility details](PrimeTest.md#4-six-periods-and-the-first-failure) give the scope of each check.
+
+## 25. Two products of choices and a sharp 13-step test
+
+Suppose a run begins at phase zero of $W=(8,11,16,13,16,11,8,13)$ and completes 13 uncancelled transitions. Write $q_0,\ldots,q_{12}$ for the odd denominators of the unit fractions subtracted. Put
+$$
+A=q_3q_4,\qquad B=q_5q_6.
+$$
+
+**Proposition.** For every $r,s\ge1$, the products $A^uB^v$ with $u,v\ge0$ run through **every** invertible residue modulo $11^r13^s$. Thirteen transitions suffice and twelve do not. In particular the prime factors occurring in these four choices cannot all belong to a proper subgroup of those units.
+
+**Finite calculation.** The exact updates $a_iq_i=d_i+a_{i+1}$ and $d_{i+1}=d_iq_i$ imply
+$$
+a_i q_i^2+a_{i+2}=a_{i+1}(q_i+q_{i+1}),\qquad 0\le i<12.
+$$
+Also $11\nmid d_{13}$ because $a_{13}=11$ is reduced. In particular $11\nmid q_{12}$. These facts imply the following table.
+
+| Prime $p$ | $A\bmod p$ | $B\bmod p$ | Test modulo $p^2$ |
+|---|---:|---:|---|
+| 11 | 2 | 2 or 7 | At least one of $A^{10},B^{10}$ differs from 1 modulo 121 |
+| 13 | 6 | 12 | $A^{12}$ differs from 1 modulo 169 |
+
+Here is one way to reproduce the table. Work from $q_i$ modulo $p^k$. Divide the left side of the adjacent-choice equation by $a_{i+1}$ and subtract $q_i$. Division by a unit uses its inverse. Division by $p$ requires a zero residue modulo $p$ and costs one digit. At the last division a single remaining digit suffices to test divisibility.
+
+- Starting from $q_1\bmod11$, run through the equation at index 4. This gives $A\equiv2\bmod11$.
+- Starting from $q_3\bmod169$, run through index 10, testing divisibility at 6 and 10. This gives the entire row at 13.
+- Starting from $q_5\bmod121$, run through index 11, testing divisibility at 8 and retaining $q_{12}\not\equiv0\bmod11$. This gives the possibilities for $B\bmod11$. If $B^{10}\equiv1\bmod121$, then $q_5\not\equiv1\bmod11$.
+- Starting from $q_3\bmod121$, run through index 4. With $A\equiv2\bmod11$, a failure $A^{10}\equiv1\bmod121$ forces $q_5\equiv1\bmod11$. Thus both failures cannot occur together.
+
+The theorem `PairProducts.pair_products` in [PairProducts.lean](PairProducts.lean) proves the table from the exact update equations and final unit condition in the Lean kernel. No restriction on the size of the initial denominator is used.
+
+**From the table to all powers.** The residues 2 and 7 have order 10 modulo 11, and 6 has order 12 modulo 13. A primitive root $g$ modulo an odd prime $p$ remains primitive modulo every $p^k$ if $g^{p-1}\not\equiv1\bmod p^2$. Indeed, raising $1+cp^j$ with $p\nmid c$, $j\ge1$, to the power $p$ increases the valuation of its difference from 1 by exactly one, by the binomial theorem. Thus the order multiplies by $p$ at each lift. See also [Jan Snellman, *Number Theory, Lecture 5*](https://courses.mai.liu.se/GU/TATA54/Lectures/lecture5.pdf).
+
+Consequently $A$ generates the units modulo $13^s$, and at least one of $A,B$ generates them modulo $11^r$. We must also show that the two coordinates can be chosen independently. Modulo 143 the order of $A$ is $\operatorname{lcm}(10,12)=60$. If $B=A^u$ there, the order of $B$ modulo 11 forces $u$ odd, while $B\equiv-1\bmod13$ forces $u\equiv6\bmod12$. Thus $B$ lies outside the 60 powers of $A$, and together they generate all 120 units.
+
+For the higher powers let $H$ be the subgroup generated by $A,B$. Its order is divisible by 120 by reduction modulo 143, and by $11^{r-1}$ and $13^{s-1}$ by the two projections. These three integers are pairwise coprime. Their product is the entire group order by the Chinese remainder theorem. Nonnegative exponents suffice because the group is finite.
+
+**Sharpness and an excluded family.** The start $8/56723619308893$ makes 12 uncancelled transitions. Both products are 112 modulo 121, of order only 10. They therefore cover just 10 of the 110 units modulo 121. This rules out a thirteenth transition. The same conclusion holds for every
+$$
+d=56723619308893+2^{22}143^4 t,\qquad t=0,1,2,\ldots.
+$$
+In the first 12 divisions the total possible digit losses at 2, 11 and 13 are respectively 21, 3 and 3. The displayed modulus therefore retains parity and the required unit tests throughout. The first seven divisions cost only two digits at 11, so both products are preserved modulo 121. The loss bound follows by subtracting the two updates $x(x+b)/a$ as in §11.2. On these 13 transitions the only possible cancellation within $W$ would be on $13\to8$ followed by $8\to11$, already ruled out in [§4 of the follow-up paper](PrimeTest.md). Thus allowing reductions gives no escape.
+
+**Independent check.** [pairProducts.cjs](pairProducts.cjs) follows the denominator recurrence over all starting residues modulo $11^4$ and $13^4$. It finds 112 and 104 passing local starts respectively, with 28 and 4 distinct ordered pairs of product residues modulo the corresponding prime square. It checks generation modulo 143 and uses full integer greedy subtraction on the boundary examples. For $d=23831084131677$ the run completes 13 transitions with $(A,B)\equiv(13,112)\bmod121$, illustrating why the proof allows either product to lift at 11.
+
+~~~powershell
+Get-Content -Raw OddGreedy/pairProducts.cjs | node -
+$env:ELAN_HOME="$PWD\.elan"
+.\.elan\bin\lean OddGreedy/PairProducts.lean
+~~~
+
+The group argument and the infinite family are written proofs. This local restriction holds in every sufficiently long run of $W$. It does not force a failure on an infinite run, and it makes no assertion that the trajectory itself visits every residue.
