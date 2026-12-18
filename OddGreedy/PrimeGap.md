@@ -43,7 +43,7 @@ The polynomial taking $D_i$ to $D_{i+8}$ has degree 256 and leading coefficient 
    $$
    Equality with $\kappa$ occurs for $z=0$.
 
-Thus one small ratio disproves infinite repetition for that start. Conversely, finding infinitely many windows of eight ratios all at least $2^{-80}$ for one fixed start would prove infinite repetition. Evaluating $R_i$ uses the prescribed recurrence through $D_{i+8}$. The bound of 192 counts ratio indices.
+Thus one small ratio disproves infinite repetition for that start. Conversely, finding infinitely many windows of eight ratios all at least $2^{-80}$ for one fixed start would prove infinite repetition. Evaluating $R_i$ uses the prescribed recurrence through $D_{i+8}$. The bound of 128 counts ratio indices. The [Fourier estimate](Fourier13.md) bounds the number of starts that can avoid small ratios in a given interval.
 
 ## 2. What disjointness misses
 

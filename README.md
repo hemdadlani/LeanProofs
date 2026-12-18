@@ -23,6 +23,7 @@ We can choose a different starting denominator for each requested number of repe
 - [Overlapping windows](OddGreedy/ProductRuns.md) shows why every finite ordering of 32 continuing residue pairs is possible. It also gives a polynomial test for an infinite repetition and an [8,206-step example](OddGreedy/productStart.txt).
 - [Square divisibility and the polynomial search](OddGreedy/Polynomial.md) proves a restriction on every integral jump and excludes integer orbits for $0\le z\le5\cdot10^{32}$, starting at $13/(205+286z)$. [PolynomialSteps.lean](OddGreedy/PolynomialSteps.lean) checks the divisibility lemmas and the five seventh-iterate examples.
 - [Comparing the two prime products](OddGreedy/PrimeGap.md) shows why disjoint prime factors alone cannot exclude an infinite repetition. A normalized ratio stays above 1 on a genuine infinite run. After failure it drops below $2^{-80}$ in every sufficiently late eight-step window. [PrimeGap.lean](OddGreedy/PrimeGap.lean) proves the integer inequality behind the first bound and checks the finite cases for the second.
+- [Counting starts that avoid a low ratio](OddGreedy/Fourier13.md) gives a bound of $6X^{0.26961}$ possible exceptions among any $X$ consecutive starts. A Fourier estimate for the admissible residues at 13 improves the previous counting exponent. [Fourier13.lean](OddGreedy/Fourier13.lean) verifies the finite calculations.
 
 ### What are the `.cjs` files?
 
@@ -51,7 +52,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [wordCounts.cjs](OddGreedy/wordCounts.cjs) | Counts allowed starting residues for one and two copies of $W$. It checks all 128 classes for one copy by direct subtraction. |
 | [pullbackCheck.cjs](OddGreedy/pullbackCheck.cjs) | Tests the counting lemma on six polynomials by exhausting 6,561 possible inputs for each. |
 
-#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–28
+#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–29
 
 | Script | What it does |
 | --- | --- |
@@ -65,6 +66,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [polynomialSearch.cjs](OddGreedy/polynomialSearch.cjs) | Finds every start through $5\cdot10^{32}$ with seven integer iterates. [polynomialAudit.c](OddGreedy/polynomialAudit.c) independently checks the interval with a different sieve. See the [build commands](OddGreedy/Polynomial.md#52-reproduction-and-trust). |
 | [reflectedFactors.cjs](OddGreedy/reflectedFactors.cjs) | Tests the second family of prime factors over finite fields through 2,000 and checks the square divisibility identities on 14 exact greedy steps. |
 | [primeGap.cjs](OddGreedy/primeGap.cjs) | Compares both prime products on exact rational trajectories, checks the sharp constant and replays the 8,206-step example. Run from the repository root so it can read [productStart.txt](OddGreedy/productStart.txt). |
+| [fourier13.cjs](OddGreedy/fourier13.cjs) | Checks the inverse branches at 13 against the original recurrence through 12 digits, tests the derivative formula on longer words and recomputes the moment used in the Fourier estimate. |
 | [recurrence43.cjs](OddGreedy/recurrence43.cjs) | Builds a graph of possible steps through numerator 43, checks every pruning stage and leaves ten candidate cycles. |
 | [localTables.cjs](OddGreedy/localTables.cjs) | Rules out two of those ten candidates using powers of 2 and 29. It also checks the modular calculations used to count long runs. |
 | [cycleWitnesses.cjs](OddGreedy/cycleWitnesses.cjs) | Constructs one and twelve periods of all eight patterns. It also builds an 800-step run of $W$ in which 9,949 divides the chosen denominator at step 751. |

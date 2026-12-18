@@ -948,3 +948,13 @@ $$
 R_i=\frac{a_i^{256}A_i^{254}}{C_iB_i}.
 $$
 An infinite genuine repetition forces $R_i>1$ for all $i$. From the first failure of a denominator to be a unit at $2,11$ or $13$, every 128 consecutive ratio indices contain a value below $2^{-80}$. Eventually every eight consecutive indices do. The [proof](PrimeGap.md) gives a sharp limiting constant. [Lean](PrimeGap.lean) proves the integer inequality behind the genuine-run bound and checks the finite reductions. [JavaScript](primeGap.cjs) tests exact examples. Forcing even one such low value for every ordinary start is still open.
+
+## 29. How many starts can avoid a low ratio?
+
+In any progression of $X\ge2$ nonnegative integers $z$ with common difference prime to 13, at most $6X^{0.26961}$ can keep every $R_i$ at least $2^{-80}$ through index
+$$
+4\left\lceil\frac{1152}{1151}\log_{13}X\right\rceil+128.
+$$
+The [proof](Fourier13.md) counts all starts satisfying a necessary condition modulo powers of 13. The two inverse branches have normalized derivatives whose quotients separate after a calculation modulo $13^3$. Combining this with a moment estimate gives Fourier decay and a small improvement over the exponent $\log_{13}2=0.270238\ldots$ from counting branches alone.
+
+Combining the interval search of §27 with §28 also gives $R_i<2^{-80}$ for some $i\le186$ for every integer $0\le z\le5\cdot10^{32}$. [Lean](Fourier13.lean) checks the five individual candidates and the finite certificates for the Fourier argument. [JavaScript](fourier13.cjs) compares the tree with direct iteration. The analytic argument remains a written proof. A single exceptional integer would suffice for infinite repetition, and the count still allows one.
