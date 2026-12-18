@@ -6,9 +6,9 @@ Research note · 15 December 2026 · Updated 17 December 2026
 
 In any block of $L$ nonunit remainders of the ordinary odd greedy algorithm, the number $H$ of reduced numerators at least 16 satisfies $L-4H\le17$. Both constants are sharp. We strengthen this result by counting departures from the eight-step word $W=(8,11,16,13,16,11,8,13)$. If $E$ counts transitions outside the uncancelled cyclic edges of $W$, then $6(L-4H)+E\le134$. Exactly one labelled word attains equality. The sharp constant drops to 111 when the block is followed by four more nonunit terms. Every hypothetical infinite trajectory at the limiting frequency $1/4$ must have the same limiting frequencies of all fixed finite blocks as $W$.
 
-We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. Sections 19–22 give counting results and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
+We also classify the eight primitive words with numerator ceiling 43 admitting arbitrarily many finite repetitions. The smallest pair admitting arbitrarily long finite alternation is 43 and 26, with a cancellation by three. A separate argument shows that almost all chosen denominators on an infinite trajectory would introduce a prime. For the eight patterns we also bound how late a prime can divide a chosen denominator. Sections 19–23 give the counting results and the latest computer-assisted proofs. These are proposed contributions subject to independent review. The varying inputs in the constructions leave Erdős problem 282 unresolved.
 
-**Guide to the latest results.** The [classification paper](Recurrence.md) gives the eight possible periods. [Section 21](#21-stability-of-the-one-quarter-bound) contains the sharp inequalities and the smallest equality example, $12/3217423591$. [Section 22](#22-counting-near-extremal-blocks-with-no-numerator-ceiling) counts unusually long runs near the lower frequency bound. [Section 2](#2-selected-conjecture-and-previous-work) gives the precise greedy rule.
+**Guide to the latest results.** The [classification paper](Recurrence.md) gives the eight possible periods. [Section 21](#21-stability-of-the-one-quarter-bound) contains the sharp inequalities and the smallest equality example, $12/3217423591$. [Section 22](#22-counting-near-extremal-blocks-with-no-numerator-ceiling) counts unusually long runs near the lower frequency bound. The [prime factor paper](PrimeDelay.md) gives a quantitative restriction on every late step. [Section 2](#2-selected-conjecture-and-previous-work) gives the precise greedy rule.
 
 ## 1. Problem selection and status audit
 
@@ -833,3 +833,19 @@ To see that the available depth suffices, start with a demand of $N$ digits at t
 There are at most $(s+1)T^s$ choices of the exceptional positions and at most $8^{s+1}$ choices of the phases of the intervening strings. Since a numerator can grow by a factor less than two on an exceptional step and otherwise stays at most 16, all numerators are at most $2^s A$. Each exceptional label has fewer than $(2^{s+1}A)^2$ choices of raw numerator and factor. The starting numerator and earlier labels determine its source. Multiplying proves (9).
 
 **Growing allowances.** Formula (9) also gives $X^{\log_{13}2+o(1)}$ for fixed $a$ and $s=o(\sqrt{\log X})$, provided the prefix reaches the stated $T$. The logarithm of the extra factor beyond $2^N$ is $O_a((s+1)^2+(s+1)\log(1+\log X))$. The thresholds are large. A density bound at a fixed allowance does not settle existence of a single integer with an infinite expansion, or give a density estimate for a union over unrestricted allowances.
+
+## 23. A lower bound on every prime factor along W
+
+Suppose a run follows the uncancelled pattern $W$ from any phase, with step index $j$ starting at zero. Denote the unit fraction subtracted by $1/q_j$. A prime $p$ other than 2, 11 or 13 can divide $q_j$ only if
+$$
+j\le 3p+2.
+$$
+On an infinite W tail the three excluded primes cannot occur either. The [prime factor paper](PrimeDelay.md) gives a stronger asymptotic estimate. Every prime dividing a late $q_j$ on such a tail would satisfy
+$$
+p\ge (1/16-o(1))j\log_2\log_2 j.
+$$
+The same method applies to all eight patterns of §20 with the specified treatment of cancellation. The new step beyond §17 is a bound at a particular position independent of the starting denominator.
+
+For an eligible prime, track $-d_i/a_i$ modulo $p$. The update is a quadratic fixing zero, and $p\mid q_j$ forces the first zero at time $j+1$. The paper bounds the number of reachable states using the images of successive quadratic maps. Its asymptotic argument invokes [Juul's finite-field image theorem](https://arxiv.org/abs/1706.07458) after proving a condition on the critical values for these specific maps.
+
+Two [graph computations](primeDelay.cjs) give an exact cutoff. For W, the last possible step for any eligible prime up to 10,000 is 751, attained at $p=9949$ for a suitable starting phase. [Lean](PrimeDelay.lean) verifies the finite inputs to the general bounds. The cutoff is a JavaScript computation and the asymptotic argument is a prose proof. The result permits arbitrarily long finite runs and leaves the existence of a fixed denominator for an infinite run open.

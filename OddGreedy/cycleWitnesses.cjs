@@ -132,3 +132,39 @@ for(const n of Object.keys(cert)){
  console.log(n,'one cycle d='+d,'12 cycles digits='+String(big).length,'return precisions',JSON.stringify(h))
 }
 
+// Shift to phase 2 of W. Impose the starting residue attaining the latest
+// possible hit by any eligible prime up to 10,000 (see PrimeDelay.md).
+function latePrime(T) {
+ const p=9949n, target=2497n
+ assert(T>=94)
+ const x=build('W',T+1)
+ const y=x*(x+11n)/8n
+ const z=y*(y+16n)/11n
+ const period=words.W.reduce((v,a)=>v*BigInt(a),1n)
+ // The final output numerator is 16. Retain all four binary digits
+ // for the last gcd check as well as the extra prime p.
+ const M=16n*11n*13n*period**BigInt(T)
+ const d0=z%M + M*mod((target-z%M)*inv(M,p),p)
+ assert.equal(d0%p,target)
+ let d=d0, a=16n, m=M*p
+ assert(d>24n && d%2n===1n)
+ for(let j=0;j<8*T;j++){
+  const b=BigInt(words.W[(j+3)%8])
+  d%=m
+  assert.equal(m%(2n*a*p),0n)
+  let q=(d+a-1n)/a
+  if(q%2n===0n)q++
+  const raw=a*q-d
+  assert.equal(raw,b)
+  assert.equal(m%(a*raw),0n)
+  assert.equal(gcd(raw,d*q),1n)
+  assert.equal(q%p===0n,j===751)
+  d*=q
+  m/=a
+  a=b
+ }
+ assert.equal(m,16n*11n*13n*p)
+ console.log('W phase 2; 9949 divides only q[751] in',8*T,'transitions; d =',String(d0))
+}
+latePrime(100)
+
