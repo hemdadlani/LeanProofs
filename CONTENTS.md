@@ -33,10 +33,19 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Fourier decay at 13](preprints/OddGreedy/Fourier13.md) | Bounds how many starts can avoid a small ratio. | [Lean](lean/OddGreedy/Fourier13.lean) · [Checks](experiments/OddGreedy/fourier13.cjs) |
 | [Joint restrictions](preprints/OddGreedy/JointPrimes.md) | Combines 2, 11 and 13 to exclude starts through $10^{38}$ in the checkpoint coordinate. | [Lean](lean/OddGreedy/JointPrimes.lean) · [Forward search](experiments/OddGreedy/jointSieve.c) · [Audit](experiments/OddGreedy/jointAudit.c) |
 | [A decreasing gcd](preprints/OddGreedy/ReturnGcd.md) | Determines the sharp first failure bound of 68 in that interval. The unrestricted case remains open. | [Lean](lean/OddGreedy/ReturnGcd.lean) · [Checks](experiments/OddGreedy/returnGcd.cjs) · [Reproduction](preprints/OddGreedy/ReturnGcd.md#52-reproduction-and-verification-boundary) |
+| [Sharp windows for return numerators](preprints/OddGreedy/DropWindows.md) | Reduces the window at 11 from ten periods to seven and gives finite witnesses for all three primes. | [Lean](lean/OddGreedy/DropWindows.lean) · [Witness checks](experiments/OddGreedy/dropWindows.cjs) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
-**Combinatorics.** The [project overview](lean/Frankl/README.md) describes the assumptions and examples. These results are available directly as Lean proofs.
+**Combinatorics.** The [project overview](lean/Frankl/README.md) describes the assumptions and examples.
+
+| Manuscript | Main result | Supporting materials |
+| --- | --- | --- |
+| [Six exterior points](preprints/Frankl/SixExterior.md) | Extends the five-point theorem by counting traces in two ways. | [Trace checks](experiments/Frankl/sixExterior.cjs) |
+| [Seven exterior points](preprints/Frankl/SevenExterior.md) | Forces every triple of a counterexample to have a disjoint member of size at least eight. | [Lean arithmetic](lean/Frankl/SevenExterior.lean) · [Independent check](experiments/Frankl/sevenExterior.cjs) |
+| [Erasing one point of a rare triple](preprints/Frankl/OddTraces.md) | Reduces a hypothetical odd counterexample with two lost images by at least six members. | [Lean counting lemmas](lean/Frankl/OddTraceCounts.lean) |
+
+### Formal results
 
 | Formalization | Result |
 | --- | --- |

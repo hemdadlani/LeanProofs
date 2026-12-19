@@ -2,6 +2,11 @@
 
 [Home](README.md) · [Contents](CONTENTS.md)
 
+## 19 December 2026
+
+- [Sharp windows](preprints/OddGreedy/DropWindows.md) reduces the comparison at 11 to seven periods.
+- [Six exterior points](preprints/Frankl/SixExterior.md) and [seven exterior points](preprints/Frankl/SevenExterior.md) extend the Frankl special case. [Odd traces](preprints/Frankl/OddTraces.md) gives a separate reduction for odd families.
+
 ## Collection layout
 
 Manuscripts now live in [preprints](preprints/), formal proofs in [lean](lean/) and computational checks in [experiments](experiments/). The Lake configuration stays at the root. Earlier revisions used a single OddGreedy folder for all three kinds of material.

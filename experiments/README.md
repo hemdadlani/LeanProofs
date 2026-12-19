@@ -1,4 +1,17 @@
-# Odd greedy experiments
+# Computational experiments
+
+## Frankl’s conjecture
+
+From the repository root run [sixExterior.cjs](Frankl/sixExterior.cjs) to check the three-point trace inequalities or [sevenExterior.cjs](Frankl/sevenExterior.cjs) for an independent bound on four-element members.
+
+~~~sh
+node experiments/Frankl/sixExterior.cjs
+node experiments/Frankl/sevenExterior.cjs
+~~~
+
+## Odd greedy experiments
+
+[dropWindows.cjs](OddGreedy/dropWindows.cjs) computes the first drops in the [finite sharpness examples](../preprints/OddGreedy/DropWindows.md).
 
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 

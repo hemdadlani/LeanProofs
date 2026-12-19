@@ -10,6 +10,7 @@ $$
 
 We can choose a different starting denominator for each requested number of repetitions. Whether **one fixed denominator** can make this continue forever remains open here. The reports distinguish finite experiments, computer-assisted arguments and results checked in Lean.
 
+- [Sharp windows](DropWindows.md) reduces the 11-adic bound from ten periods to seven and gives examples showing that each width is necessary for the specified comparisons.
 - [Research report](report.md) covers the conjecture, earlier work, proofs and experiments. See §11 for $W$ and §21 for the sharp frequency bounds.
 - [Counting long runs](Sparsity.md) explains how rare the starting denominators are for long repetitions of $W$.
 - [Classification through numerator 43](Recurrence.md) gives the eight basic patterns that can repeat arbitrarily many times within that range.

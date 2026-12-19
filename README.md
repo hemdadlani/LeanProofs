@@ -7,7 +7,7 @@ A collection of mathematical research notes, Lean 4 proofs and reproducible comp
 | Question | Results in this collection |
 | --- | --- |
 | [Does the odd greedy algorithm always terminate?](preprints/OddGreedy/README.md) | Sharp frequency bounds and a [finite search](preprints/OddGreedy/ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) for a repeating sequence of eight numerators. |
-| [Does every finite union-closed family containing a nonempty set have an abundant element?](lean/Frankl/README.md) | A [formal proof for a special case](lean/Frankl/FranklFiveComplete.lean) with a three-element member, and a reduction of the general conjecture. |
+| [Does every finite union-closed family containing a nonempty set have an abundant element?](lean/Frankl/README.md) | A [formal proof for five exterior points](lean/Frankl/FranklFiveComplete.lean), a [written extension to seven](preprints/Frankl/SevenExterior.md) and a [reduction for odd families](preprints/Frankl/OddTraces.md). |
 
 ## Navigating the collection
 

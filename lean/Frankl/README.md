@@ -12,6 +12,15 @@ For example, if B is {1, 2, 3}, the disjoint members could all be subsets of {4,
 
 [FranklFiveComplete.lean](FranklFiveComplete.lean) proves this result as `fiveExteriorClaim`. It also proves `large_disjoint_member_of_failure`. In any counterexample, every three-element member must have a disjoint member containing at least six elements.
 
+## Written extensions
+
+The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../preprints/Frankl/SevenExterior.md) arguments strengthen the disjoint member bound to eight. [Odd traces](../../preprints/Frankl/OddTraces.md) gives a separate compression result. The standalone files below check selected steps. Run them from the repository root.
+
+~~~sh
+lean lean/Frankl/SevenExterior.lean
+lean lean/Frankl/OddTraceCounts.lean
+~~~
+
 ## Other results
 
 - [Frankl.lean](Frankl.lean) defines the conjecture and counts how often each element occurs.

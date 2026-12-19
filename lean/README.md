@@ -26,6 +26,6 @@ lake exe cache get
 lake build Counterexamples FranklOddGlobal FranklFiveComplete
 ```
 
-The two Frankl targets import the remaining eight modules between them. Running `lake build` alone checks only `Counterexamples`.
+The two Frankl targets import eight supporting modules between them. The [standalone Frankl checks](Frankl/README.md#written-extensions) run separately. Running `lake build` alone checks only `Counterexamples`.
 
 The Lean version is pinned in [lean-toolchain](../lean-toolchain). Lake reads the module paths from [lakefile.toml](../lakefile.toml) and the dependency revisions from [lake-manifest.json](../lake-manifest.json).
