@@ -24,6 +24,7 @@ We can choose a different starting denominator for each requested number of repe
 - [Square divisibility and the polynomial search](OddGreedy/Polynomial.md) proves a restriction on every integral jump and excludes integer orbits for $0\le z\le5\cdot10^{32}$, starting at $13/(205+286z)$. [PolynomialSteps.lean](OddGreedy/PolynomialSteps.lean) checks the divisibility lemmas and the five seventh-iterate examples.
 - [Comparing the two prime products](OddGreedy/PrimeGap.md) shows why disjoint prime factors alone cannot exclude an infinite repetition. A normalized ratio stays above 1 on a genuine infinite run. After failure it drops below $2^{-80}$ in every sufficiently late eight-step window. [PrimeGap.lean](OddGreedy/PrimeGap.lean) proves the integer inequality behind the first bound and checks the finite cases for the second.
 - [Counting starts that avoid a low ratio](OddGreedy/Fourier13.md) gives a bound of $6X^{0.26961}$ possible exceptions among any $X$ consecutive starts. A Fourier estimate for the admissible residues at 13 improves the previous counting exponent. [Fourier13.lean](OddGreedy/Fourier13.lean) verifies the finite calculations.
+- [Combining 2, 11 and 13](OddGreedy/JointPrimes.md) excludes infinite repetition for $0\le z\le10^{38}$ at the first 13. The [forward sieve](OddGreedy/jointSieve.c) and [backward audit](OddGreedy/jointAudit.c) found the same 59 finalists. [Lean](OddGreedy/JointPrimes.lean) checks the local conditions and the eventual failure of each. The note also gives a uniform counting bound without a cutoff.
 
 ### What are the `.cjs` files?
 
@@ -52,7 +53,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [wordCounts.cjs](OddGreedy/wordCounts.cjs) | Counts allowed starting residues for one and two copies of $W$. It checks all 128 classes for one copy by direct subtraction. |
 | [pullbackCheck.cjs](OddGreedy/pullbackCheck.cjs) | Tests the counting lemma on six polynomials by exhausting 6,561 possible inputs for each. |
 
-#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–29
+#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–30
 
 | Script | What it does |
 | --- | --- |

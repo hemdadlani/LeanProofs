@@ -958,3 +958,9 @@ $$
 The [proof](Fourier13.md) counts all starts satisfying a necessary condition modulo powers of 13. The two inverse branches have normalized derivatives whose quotients separate after a calculation modulo $13^3$. Combining this with a moment estimate gives Fourier decay and a small improvement over the exponent $\log_{13}2=0.270238\ldots$ from counting branches alone.
 
 Combining the interval search of §27 with §28 also gives $R_i<2^{-80}$ for some $i\le186$ for every integer $0\le z\le5\cdot10^{32}$. [Lean](Fourier13.lean) checks the five individual candidates and the finite certificates for the Fourier argument. [JavaScript](fourier13.cjs) compares the tree with direct iteration. The analytic argument remains a written proof. A single exceptional integer would suffice for infinite repetition, and the count still allows one.
+
+## 30. Joint restrictions at 2, 11 and 13
+
+The [joint search and counting argument](JointPrimes.md) excludes every $0\le z\le10^{38}$ at the checkpoint $D_0=205+286z$. A local condition fails by index 85, so §28 forces $R_i<2^{-80}$ by index 212. The [forward search](jointSieve.c) and [backward audit](jointAudit.c) agree on the 431,992,247 preliminary matches, all intermediate counts and the exact list of 59 finalists. [Lean](JointPrimes.lean) separately checks all 59 at each prime. Exhaustive coverage relies on the C programs and the written proof.
+
+In any interval of $X\ge2$ starts, at most $300X^{0.26960}$ can avoid a ratio below $2^{-80}$ through index $4\lceil\log_{13}X\rceil+138$. The exponent improves slightly on §29 while the constant increases. Every finite collection of compatible local choices still has ordinary integer representatives. We have no proof that all infinite branches require unbounded representatives.
