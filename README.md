@@ -6,8 +6,8 @@ A collection of mathematical research notes, Lean 4 proofs and reproducible comp
 
 | Question | Results in this collection |
 | --- | --- |
-| [Does the odd greedy algorithm always terminate?](preprints/OddGreedy/README.md) | Sharp frequency bounds and a [finite search](preprints/OddGreedy/ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) for a repeating sequence of eight numerators. |
-| [Does every finite union-closed family containing a nonempty set have an abundant element?](lean/Frankl/README.md) | A [formal proof for five exterior points](lean/Frankl/FranklFiveComplete.lean), a [written extension to seven](preprints/Frankl/SevenExterior.md) and a [reduction for odd families](preprints/Frankl/OddTraces.md). |
+| **[Odd Greedy Egyptian Fraction Problem](preprints/OddGreedy/README.md)** · [Erdős Problem #282](https://www.erdosproblems.com/282)<br>Does the odd greedy algorithm with distinct denominators terminate for every rational number between 0 and 1 with odd reduced denominator? | Sharp frequency bounds and a [finite search](preprints/OddGreedy/ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) for a repeating sequence of eight numerators. |
+| **[Frankl’s Union-Closed Sets Conjecture](lean/Frankl/README.md)** · [Peter Frankl, 1979](https://dwest.web.illinois.edu/openp/unionclos.html)<br>In every finite union-closed family containing a nonempty set, does some element belong to at least half the members? | A [formal proof for five exterior points](lean/Frankl/FranklFiveComplete.lean), a [written extension to seven](preprints/Frankl/SevenExterior.md) and a [reduction for odd families](preprints/Frankl/OddTraces.md). |
 
 ## Navigating the collection
 
