@@ -1,6 +1,6 @@
 # Sharp frequency bounds and periodic numerator patterns in odd greedy Egyptian fractions
 
-Research note · 15 December 2026 · Updated 18 December 2026
+Research note · 15 December 2026 · Updated 19 December 2026
 
 ## Abstract
 
@@ -964,3 +964,24 @@ Combining the interval search of §27 with §28 also gives $R_i<2^{-80}$ for som
 The [joint search and counting argument](JointPrimes.md) excludes every $0\le z\le10^{38}$ at the checkpoint $D_0=205+286z$. A local condition fails by index 85, so §28 forces $R_i<2^{-80}$ by index 212. The [forward search](jointSieve.c) and [backward audit](jointAudit.c) agree on the 431,992,247 preliminary matches, all intermediate counts and the exact list of 59 finalists. [Lean](JointPrimes.lean) separately checks all 59 at each prime. Exhaustive coverage relies on the C programs and the written proof.
 
 In any interval of $X\ge2$ starts, at most $300X^{0.26960}$ can avoid a ratio below $2^{-80}$ through index $4\lceil\log_{13}X\rceil+138$. The exponent improves slightly on §29 while the constant increases. Every finite collection of compatible local choices still has ordinary integer representatives. We have no proof that all infinite branches require unbounded representatives.
+
+## 31. One gcd for all three primes
+
+Start at the first 13 as in §30. For $s\ge1$ write $U_{i,s}$ for the reduced numerator of $D_{i+8s}/D_i-1$, continuing over the rationals after failure. The [gcd calculation](ReturnGcd.md) gives
+$$
+r_{i,s}=\frac{U_{i,s}}{\gcd(U_{i,s},U_{i+1,s})}
+=\gcd\big(a_i,\operatorname{num}(D_{i+8s}+a_{i+1})\big),
+\qquad r_{i,s+1}\mid r_{i,s}\mid a_i.
+$$
+The triple $(r_{0,s},r_{1,s},r_{2,s})$ stays at $(13,16,11)$ exactly when the fixed start survives forever. A failure forces the corresponding entry to become 1 permanently. Equivalently every failed start has infinitely many indices $i$ with $U_{i,1}\mid U_{i+1,1}$. A survivor has none.
+
+There is a [single test at each checkpoint](ReturnGcd.md#31-a-single-quadratic-at-the-checkpoint). For $s\ge1$,
+$$
+G_s=\gcd\big(2288,\operatorname{num}((D_{8s}+224)^2+143)\big)
+=r_{0,s}r_{1,s}r_{2,s}.
+$$
+Defining $G_0$ by the same quadratic, $G_{s+1}\mid G_s$ for every $s\ge0$. Exactly $2\cdot512^s$ classes of $z\bmod 4\cdot20939776^s$ have $G_s=2288$. Each passing class has 512 passing lifts among 20,939,776. This determines the exact fraction at each finite depth and leaves open whether a single ordinary integer can stay in those classes forever.
+
+In $0\le z\le10^{38}$, [two exhaustive enumerations](ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) find exactly eight starts with $G_8=2288$. None has $G_9=2288$. Every start passing through index 67 is among the eight. Six fail at 66 and two at 68. Thus the sharp maximum first failure index is **68**, improving 85 in §30 and giving a low ratio by index 195. The sharp maximum first divisibility index is **60**. Lean checks the eight starts. Coverage of the interval relies on the C searches and the written argument.
+
+A different comparison fixes $i$ and doubles $s$. For a surviving prime $p$, the inequality $v_p(U_{i,2s})<v_p(U_{i,s})$ must occur somewhere in every four periods at 2 and 13 using $s\in\{1,2\}$, and every ten periods at 11 using $s\in\{1,2,4\}$. After failure at $p$ these losses eventually cease at every lag. [Lean](ReturnGcd.lean) proves the integer gcd argument on genuine segments, the binary return check and the combinatorial bounds under their local hypotheses. [JavaScript](returnGcd.cjs) tests the identities and the necessity of lag 4 at 11. The [proof and limitations](ReturnGcd.md) explain why forcing a first decrease of the triple for every integer is still open.

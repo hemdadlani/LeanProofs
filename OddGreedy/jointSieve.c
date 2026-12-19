@@ -1,5 +1,5 @@
 /* Exhaustive joint sieve for W, indexing the first 13 as phase zero.
-   Only necessary conditions for a genuine prefix are imposed. */
+   Default: necessary conditions through 85. RETURN_EIGHT: exact G_8. */
 extern int putchar(int);
 typedef unsigned long long U;
 typedef unsigned __int128 W;
@@ -31,6 +31,9 @@ static int two(W z,int pairs) {
         if ((t&(2*e-1))!=e) return 0;
         d=t/e;
     }
+#ifdef RETURN_EIGHT
+    if (pairs==32) return d%8==1 || d%8==7;
+#endif
     return 1;
 }
 /* At 11 all arguments through the 8th period fit in 64 bits.
@@ -59,7 +62,19 @@ static W quadratic(W x,U b,W m) {
     W lo=x%half, hi=x/half;
     return (lo*(lo+b)+hi*(lo+lo+b)*half)%m;
 }
+#ifdef RETURN_EIGHT
+#define DEPTH 16
+#define PAIRS 24
+#define BITS 60
+#define H 214358881ULL
+#define ROWS 4096
+#else
 #define DEPTH 21
+#define PAIRS 22
+#define BITS 55
+#define H 14641ULL
+#define ROWS 64
+#endif
 #define LEAVES (1u<<DEPTH)
 static W leaves[LEAVES];
 static int tree13(void) {
@@ -95,17 +110,14 @@ static int tree13(void) {
     }
     return 1;
 }
-#define PAIRS 22
-#define BITS 55
 #define N (1u<<PAIRS)
 #define P (1ULL<<BITS)
 #define BINS (1u<<20)
 #define WIDTH (P/BINS)
-#define H 14641ULL
 #define K 14641ULL
-static U even[2][N], low[64];
+static U even[2][N], low[ROWS];
 static unsigned counts[BINS+1], cursor[BINS];
-static unsigned char high[64][K];
+static unsigned char high[ROWS][K];
 static int tree2(U inv) {
     U m=1;
     for (int i=0;i<PAIRS;i++) {
@@ -148,8 +160,21 @@ int main(void) {
     CHECK(X/L<WIDTH && X+L>X && X/L*K+K*K<((W)1<<64));
     CHECK(tree2(invL) && tree13());
     unsigned rows=0,total=0;
+#ifdef RETURN_EIGHT
+    for (U r=0;r<K;r++) if (eleven(r,2))
+    for (U u=r;u<H;u+=K) if (eleven(u,4)) {
+        CHECK(rows<ROWS);
+        low[rows]=u;
+        for (U t=0;t<121;t++) if (eleven(u+H*t,5))
+        for (U j=t;j<K;j+=121) if (eleven(u+H*j,6)) {
+            high[rows][j]=1;
+            total++;
+        }
+        rows++;
+    }
+#else
     for (U u=0;u<H;u++) if (eleven(u,2)) {
-        CHECK(rows<64);
+        CHECK(rows<ROWS);
         low[rows]=u;
         for (U j=0;j<K;j++) if (eleven(u+H*j,4)) {
             high[rows][j]=1;
@@ -157,14 +182,15 @@ int main(void) {
         }
         rows++;
     }
-    CHECK(rows==64 && total==4096);
+#endif
+    CHECK(rows==ROWS && total==ROWS*64);
     line(N);line(LEAVES);line(rows);line(total);
     U joined=0, filtered=0, deep=0, hits=0;
     U jump=Q%K;
-    for (unsigned j=0;j<LEAVES;j++) {
-        W v=leaves[j];
-        U r=v%H;
-        for (unsigned i=0;i<rows;i++) {
+    for (unsigned i=0;i<rows;i++) {
+        for (unsigned j=0;j<LEAVES;j++) {
+            W v=leaves[j];
+            U r=v%H;
             U u=low[i], t=((u+H-r)*invQ)%H;
             W base=v+Q*t;
             U start=((U)base*invL)&(P-1);

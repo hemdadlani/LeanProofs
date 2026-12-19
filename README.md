@@ -25,6 +25,8 @@ We can choose a different starting denominator for each requested number of repe
 - [Comparing the two prime products](OddGreedy/PrimeGap.md) shows why disjoint prime factors alone cannot exclude an infinite repetition. A normalized ratio stays above 1 on a genuine infinite run. After failure it drops below $2^{-80}$ in every sufficiently late eight-step window. [PrimeGap.lean](OddGreedy/PrimeGap.lean) proves the integer inequality behind the first bound and checks the finite cases for the second.
 - [Counting starts that avoid a low ratio](OddGreedy/Fourier13.md) gives a bound of $6X^{0.26961}$ possible exceptions among any $X$ consecutive starts. A Fourier estimate for the admissible residues at 13 improves the previous counting exponent. [Fourier13.lean](OddGreedy/Fourier13.lean) verifies the finite calculations.
 - [Combining 2, 11 and 13](OddGreedy/JointPrimes.md) excludes infinite repetition for $0\le z\le10^{38}$ at the first 13. The [forward sieve](OddGreedy/jointSieve.c) and [backward audit](OddGreedy/jointAudit.c) found the same 59 finalists. [Lean](OddGreedy/JointPrimes.lean) checks the local conditions and the eventual failure of each. The note also gives a uniform counting bound without a cutoff.
+- [A decreasing gcd for a fixed start](OddGreedy/ReturnGcd.md) combines all three prime tests. The gcd of 2288 with the reduced numerator of $(D_{8s}+224)^2+143$ divides its previous value. A start survives exactly when this gcd stays at 2288. Each passing residue class keeps exactly one in 40,898 extensions. [Lean](OddGreedy/ReturnGcd.lean) checks the integer gcd argument, the local congruences and the combinatorial bounds for a second test.
+- [The sharp finite bound](OddGreedy/ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) improves the first failure bound from 85 to **68** for $0\le z\le10^{38}$. Exactly two starts pass through 67. Both fail at 68. The two C searches agree on all eight starts with maximal eighth gcd, and Lean replays them individually.
 
 ### What are the `.cjs` files?
 
@@ -53,7 +55,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [wordCounts.cjs](OddGreedy/wordCounts.cjs) | Counts allowed starting residues for one and two copies of $W$. It checks all 128 classes for one copy by direct subtraction. |
 | [pullbackCheck.cjs](OddGreedy/pullbackCheck.cjs) | Tests the counting lemma on six polynomials by exhausting 6,561 possible inputs for each. |
 
-#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–30
+#### Prime factors, periodic patterns and frequency bounds · report §§14 and 16–31
 
 | Script | What it does |
 | --- | --- |
@@ -68,6 +70,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [reflectedFactors.cjs](OddGreedy/reflectedFactors.cjs) | Tests the second family of prime factors over finite fields through 2,000 and checks the square divisibility identities on 14 exact greedy steps. |
 | [primeGap.cjs](OddGreedy/primeGap.cjs) | Compares both prime products on exact rational trajectories, checks the sharp constant and replays the 8,206-step example. Run from the repository root so it can read [productStart.txt](OddGreedy/productStart.txt). |
 | [fourier13.cjs](OddGreedy/fourier13.cjs) | Checks the inverse branches at 13 against the original recurrence through 12 digits, tests the derivative formula on longer words and recomputes the moment used in the Fourier estimate. |
+| [returnGcd.cjs](OddGreedy/returnGcd.cjs) | Checks gcd identities on rational and modular trajectories, replays the long example and constructs cases that need the four-period comparison at 11. Run from the repository root to read the witness and both lists of finalists. |
 | [recurrence43.cjs](OddGreedy/recurrence43.cjs) | Builds a graph of possible steps through numerator 43, checks every pruning stage and leaves ten candidate cycles. |
 | [localTables.cjs](OddGreedy/localTables.cjs) | Rules out two of those ten candidates using powers of 2 and 29. It also checks the modular calculations used to count long runs. |
 | [cycleWitnesses.cjs](OddGreedy/cycleWitnesses.cjs) | Constructs one and twelve periods of all eight patterns. It also builds an 800-step run of $W$ in which 9,949 divides the chosen denominator at step 751. |
