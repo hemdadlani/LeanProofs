@@ -10,43 +10,44 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Counterexamples"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "Frankl"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklFurther"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklOdd"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklOddReduction"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklOddGlobal"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklPairedTraces"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklFourExterior"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklFiveExterior"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklFiveDeficit"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"
 
 [[lean_lib]]
 name = "FranklFiveComplete"
-srcDir = "Frankl"
+srcDir = "lean/Frankl"

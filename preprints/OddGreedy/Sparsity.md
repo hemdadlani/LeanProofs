@@ -35,7 +35,7 @@ The first block occurs for one in 327,184 odd denominators. Conditional on any p
 
 **Proof.** The local requirements are that $d_i$ be a unit at each prime dividing $W_i$, the quotients $(d_i+W_{i+1})/W_i$ be integral and odd, and the output denominators be odd. Only 2, 11 and 13 occur in the divisors. Once these conditions hold through the endpoint, every prescribed step is genuine by $W_{i+1}<2W_i$ and reduction. CRT combines the three counts. All local maps below can equally be computed modulo sufficiently large powers of their prime.
 
-**At 13.** Every four-step segment from phase 0 or 4 ends with a division by 13. Write $G$ for the first three maps and $b$ for the numerator after that division. Its input $y$ must satisfy $G(y)\equiv-b\pmod{13}$. The full root lists are $4,11$ at phase 0 and $6,9$ at phase 4. All four derivatives are units, as checked in [Segments.lean](Segments.lean). On each root class the output $G(y)(G(y)+b)/13$ runs bijectively over all residues at one lower precision. Indeed the derivative of the numerator before division is nonzero modulo 13. Each next digit is determined by a linear equation with unit coefficient. Thus there are $4^t$ input classes modulo $13^{2t}$.
+**At 13.** Every four-step segment from phase 0 or 4 ends with a division by 13. Write $G$ for the first three maps and $b$ for the numerator after that division. Its input $y$ must satisfy $G(y)\equiv-b\pmod{13}$. The full root lists are $4,11$ at phase 0 and $6,9$ at phase 4. All four derivatives are units, as checked in [Segments.lean](../../lean/OddGreedy/Segments.lean). On each root class the output $G(y)(G(y)+b)/13$ runs bijectively over all residues at one lower precision. Indeed the derivative of the numerator before division is nonzero modulo 13. Each next digit is determined by a linear equation with unit coefficient. Thus there are $4^t$ input classes modulo $13^{2t}$.
 
 **At 11.** The initial step must give $d_1\equiv-16\pmod{11}$. This is $d_0^2\equiv4\pmod{11}$, with two simple roots. Through the first division by 11 these each leave unrestricted digits at one lower precision. For later segments start immediately after an 11, at phase 2 or 6. Again take the next three maps as $G$.
 
@@ -96,24 +96,24 @@ for fixed $c\ge0$. This is sublinear for $c<\sqrt{1-\log_{13}2}$. Indeed $a_i\le
 
 ## 5. Checks, dependencies and limitations
 
-[The local enumeration](wordCounts.cjs) checked the following numbers of residue classes.
+[The local enumeration](../../experiments/OddGreedy/wordCounts.cjs) checked the following numbers of residue classes.
 
 |Complete blocks|At 2|At 11|At 13|
 |---:|---:|---:|---:|
 |1|8|4|4|
 |2|128|32|16|
 
-For one block, combining gives 128 classes modulo 83,759,104. The least positive representative is 121,229. Independent exact subtraction and gcd reduction verified all 128 representatives. The extended [Lean file](Segments.lean) checks the odd-prime tables and the singular calculation. The exact count and the polynomial lemma are prose proofs. Theorem 2 depends on the previously given computational certificate, rerun in both representations. These results neither prove termination for bounded trajectories nor show that a positive integer can realize an infinite word. The local counting argument and polynomial lemma have not been independently refereed or established as new in the literature.
+For one block, combining gives 128 classes modulo 83,759,104. The least positive representative is 121,229. Independent exact subtraction and gcd reduction verified all 128 representatives. The extended [Lean file](../../lean/OddGreedy/Segments.lean) checks the odd-prime tables and the singular calculation. The exact count and the polynomial lemma are prose proofs. Theorem 2 depends on the previously given computational certificate, rerun in both representations. These results neither prove termination for bounded trajectories nor show that a positive integer can realize an infinite word. The local counting argument and polynomial lemma have not been independently refereed or established as new in the literature.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/wordCounts.cjs | node -
-Get-Content -Raw OddGreedy/windows.cjs | node -
+Get-Content -Raw experiments/OddGreedy/wordCounts.cjs | node -
+Get-Content -Raw experiments/OddGreedy/windows.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Segments.lean
+.\.elan\bin\lean lean/OddGreedy/Segments.lean
 ~~~
 
-For a separate stress test, [pullbackCheck.cjs](pullbackCheck.cjs) exhausts all 6,561 residues from 0 through $3^8-1$ for six polynomials. It computes the maximum possible number of inputs accepted by any binary target tree through depth $8D$ by retaining the two largest subtree counts at each split. For $x,x^2,(x^2-1)^2,x^4,x^5,x^4+27x$ the maxima were respectively 256, 511, 737, 511, 256 and 448. In particular the count 511 for the square map shows why simply carrying over the target bound $2^8=256$ through a nonlinear initial history is unsafe. These tests supplement the proof of the lemma.
+For a separate stress test, [pullbackCheck.cjs](../../experiments/OddGreedy/pullbackCheck.cjs) exhausts all 6,561 residues from 0 through $3^8-1$ for six polynomials. It computes the maximum possible number of inputs accepted by any binary target tree through depth $8D$ by retaining the two largest subtree counts at each split. For $x,x^2,(x^2-1)^2,x^4,x^5,x^4+27x$ the maxima were respectively 256, 511, 737, 511, 256 and 448. In particular the count 511 for the square map shows why simply carrying over the target bound $2^8=256$ through a nonlinear initial history is unsafe. These tests supplement the proof of the lemma.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/pullbackCheck.cjs | node -
+Get-Content -Raw experiments/OddGreedy/pullbackCheck.cjs | node -
 ~~~

@@ -1,0 +1,50 @@
+# Contents
+
+[Home](README.md) · [History](history.md) · [Lean build guide](lean/README.md) · [Experiment guide](experiments/README.md)
+
+## 001. Odd greedy Egyptian fractions
+
+**Number theory.** [Erdős problem 282](https://www.erdosproblems.com/282) asks whether repeatedly subtracting the largest admissible odd unit fraction always terminates. The [project overview](preprints/OddGreedy/README.md) introduces the repeating numerator word $W=(8,11,16,13,16,11,8,13)$.
+
+Start with the [main report](preprints/OddGreedy/report.md) for the frequency theorem and the development of the problem. For the strongest finite bound, go directly to [the decreasing gcd](preprints/OddGreedy/ReturnGcd.md). The other papers below are grouped by the question they address.
+
+### Which patterns can persist?
+
+| Manuscript | Main result | Supporting materials |
+| --- | --- | --- |
+| [Sharp frequency bounds and periodic patterns](preprints/OddGreedy/report.md) | Bounds the number of terms with small numerators and describes equality cases. | [Lean induction](lean/OddGreedy/CoverArgument.lean) · [Witnesses](lean/OddGreedy/Sharpness.lean) |
+| [Counting long runs](preprints/OddGreedy/Sparsity.md) | Counts possible starts for long runs of small numerators. | [Lean](lean/OddGreedy/Segments.lean) · [Counts](experiments/OddGreedy/wordCounts.cjs) |
+| [Periodic tails through numerator 43](preprints/OddGreedy/Recurrence.md) | Classifies eight possible repeating patterns in this range. | [Lean](lean/OddGreedy/LocalCycles.lean) · [Search](experiments/OddGreedy/recurrence43.cjs) |
+
+### What can prime factors detect?
+
+| Manuscript | Main result | Supporting materials |
+| --- | --- | --- |
+| [Prime delays](preprints/OddGreedy/PrimeDelay.md) | Bounds the first occurrence of a prime divisor. | [Lean](lean/OddGreedy/PrimeDelay.lean) · [Checks](experiments/OddGreedy/primeDelay.cjs) |
+| [Limits of prime tests](preprints/OddGreedy/PrimeTest.md) | Shows how prime restrictions can persist after an invalid choice. | [Lean](lean/OddGreedy/PrimeTest.lean) · [Examples](experiments/OddGreedy/rationalContinuation.cjs) |
+| [Overlapping windows](preprints/OddGreedy/ProductRuns.md) | Realizes arbitrary finite strings of continuing observations and derives a polynomial test. | [Lean](lean/OddGreedy/ProductRuns.lean) · [Construction](experiments/OddGreedy/productRuns.cjs) |
+| [Square divisibility](preprints/OddGreedy/Polynomial.md) | Factors polynomial jumps and studies two families of primes. | [Lean](lean/OddGreedy/PolynomialSteps.lean) · [Audit](experiments/OddGreedy/polynomialAudit.c) |
+| [A gap between prime products](preprints/OddGreedy/PrimeGap.md) | Separates genuine runs from failed continuations by a ratio. | [Lean](lean/OddGreedy/PrimeGap.lean) · [Checks](experiments/OddGreedy/primeGap.cjs) |
+
+### Can one integer sustain the pattern forever?
+
+| Manuscript | Main result | Supporting materials |
+| --- | --- | --- |
+| [Fourier decay at 13](preprints/OddGreedy/Fourier13.md) | Bounds how many starts can avoid a small ratio. | [Lean](lean/OddGreedy/Fourier13.lean) · [Checks](experiments/OddGreedy/fourier13.cjs) |
+| [Joint restrictions](preprints/OddGreedy/JointPrimes.md) | Combines 2, 11 and 13 to exclude starts through $10^{38}$ in the checkpoint coordinate. | [Lean](lean/OddGreedy/JointPrimes.lean) · [Forward search](experiments/OddGreedy/jointSieve.c) · [Audit](experiments/OddGreedy/jointAudit.c) |
+| [A decreasing gcd](preprints/OddGreedy/ReturnGcd.md) | Determines the sharp first failure bound of 68 in that interval. The unrestricted case remains open. | [Lean](lean/OddGreedy/ReturnGcd.lean) · [Checks](experiments/OddGreedy/returnGcd.cjs) · [Reproduction](preprints/OddGreedy/ReturnGcd.md#52-reproduction-and-verification-boundary) |
+
+## 002. Frankl’s union-closed sets conjecture
+
+**Combinatorics.** The [project overview](lean/Frankl/README.md) describes the assumptions and examples. These results are available directly as Lean proofs.
+
+| Formalization | Result |
+| --- | --- |
+| [Definitions](lean/Frankl/Frankl.lean) | Defines abundance and counts occurrences. |
+| [Five exterior elements](lean/Frankl/FranklFiveComplete.lean) | Proves abundance when the union of members disjoint from a chosen three-element member has size at most five. |
+| [Odd families](lean/Frankl/FranklOddGlobal.lean) | Reduces the full conjecture to a restricted statement about odd-sized families. |
+| [An auxiliary counterexample](lean/Frankl/FranklOdd.lean) | Refutes a stronger collision claim and checks abundance in the example. |
+
+## 003. Modular arithmetic
+
+**Algebra.** [Zero divisors modulo 20](lean/Counterexamples.lean) gives a small standalone Lean example. Both 4 and 5 are nonzero modulo 20, while their product is zero.

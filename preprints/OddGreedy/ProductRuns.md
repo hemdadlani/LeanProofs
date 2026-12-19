@@ -1,6 +1,6 @@
 # What happens when the 13-step tests overlap?
 
-[Main report](report.md) · [Earlier counting argument](Sparsity.md) · [Lean tables](ProductRuns.lean) · [Construction](productRuns.cjs) · [Independent replay](ProductWitness.lean)
+[Main report](report.md) · [Earlier counting argument](Sparsity.md) · [Lean tables](../../lean/OddGreedy/ProductRuns.lean) · [Construction](../../experiments/OddGreedy/productRuns.cjs) · [Independent replay](../../lean/OddGreedy/ProductWitness.lean)
 
 ## Abstract
 
@@ -73,7 +73,7 @@ The continuing rows are as follows. Each column pair is a separate list.
 
 Each displayed product column has distinct values. At 11 the weaker final unit check gives 28 rows with 28 distinct **pairs** modulo 121. The test at 13 is unchanged. This gives $28\cdot4=112$ types at the end of a string and $8\cdot4=32$ when another transition is required.
 
-For every **continuing** row and every one of its eight maps, $2D_i+a_{i+1}$ is a unit at the prime being tested. The finite checks in [ProductRuns.lean](ProductRuns.lean) verify this along with the row counts, including distinctness. We use no derivative assumption on the 20 extra terminal rows at 11.
+For every **continuing** row and every one of its eight maps, $2D_i+a_{i+1}$ is a unit at the prime being tested. The finite checks in [ProductRuns.lean](../../lean/OddGreedy/ProductRuns.lean) verify this along with the row counts, including distinctness. We use no derivative assumption on the 20 extra terminal rows at 11.
 
 The difference identity
 $$
@@ -169,13 +169,13 @@ Thus the fraction of starts passing at time $n$ is $2/40898^n$. The count concer
 
 ## 4. Verification and limitations
 
-[ProductRuns.lean](ProductRuns.lean) checks the three finite tables by kernel reduction and proves the abstract induction for (1) and nonperiodicity from a one-period agreement law and growth. The interpretation of the tables, lifting, the one-period law and the endpoint argument are written proofs.
+[ProductRuns.lean](../../lean/OddGreedy/ProductRuns.lean) checks the three finite tables by kernel reduction and proves the abstract induction for (1) and nonperiodicity from a one-period agreement law and growth. The interpretation of the tables, lifting, the one-period law and the endpoint argument are written proofs.
 
-[checkpoint.cjs](checkpoint.cjs) separately tests §3 by dividing the entire numerator $D_i(D_i+a_{i+1})$ at each step. For two periods, the ordinary local counts at 2, 11 and 13 are 256, 64 and 16. At 2 there are 256 additional classes with an exceptional final period. The script checks the last-period example by full integer arithmetic.
+[checkpoint.cjs](../../experiments/OddGreedy/checkpoint.cjs) separately tests §3 by dividing the entire numerator $D_i(D_i+a_{i+1})$ at each step. For two periods, the ordinary local counts at 2, 11 and 13 are 256, 64 and 16. At 2 there are 256 additional classes with an exceptional final period. The script checks the last-period example by full integer arithmetic.
 
-[productRuns.cjs](productRuns.cjs) independently starts at phase zero, enumerates local starts for one and two overlapping windows and verifies all combinations. At 11 it finds 224 two-window pairs, of which 64 continue. At 13 all 16 continue. It also checks all 256 binary pairs. It then prescribes a string of 1,025 odd-prime observations containing each of the $32^2$ ordered pairs once, constructs an input by lifting backwards, and replays **8,206** transitions from $8/d$ using a shrinking modulus. The [8,753-digit denominator](productStart.txt) is stored as decimal digits. Their SHA-256 digest without the line ending is `e33af152121d7b3e1af1af5e59627eaef5df9f40de53804ac9602dcd91483238`.
+[productRuns.cjs](../../experiments/OddGreedy/productRuns.cjs) independently starts at phase zero, enumerates local starts for one and two overlapping windows and verifies all combinations. At 11 it finds 224 two-window pairs, of which 64 continue. At 13 all 16 continue. It also checks all 256 binary pairs. It then prescribes a string of 1,025 odd-prime observations containing each of the $32^2$ ordered pairs once, constructs an input by lifting backwards, and replays **8,206** transitions from $8/d$ using a shrinking modulus. The [8,753-digit denominator](../../lean/OddGreedy/productStart.txt) is stored as decimal digits. Their SHA-256 digest without the line ending is `e33af152121d7b3e1af1af5e59627eaef5df9f40de53804ac9602dcd91483238`.
 
-[ProductWitness.lean](ProductWitness.lean) reads those digits and independently iterates
+[ProductWitness.lean](../../lean/OddGreedy/ProductWitness.lean) reads those digits and independently iterates
 $$
 q_{i+1}=\frac{a_iq_i^2+a_{i+2}}{a_{i+1}}-q_i.
 $$
@@ -184,11 +184,11 @@ It first verifies the initial division. Each subsequent division drops a factor 
 From the repository root in PowerShell, run
 
 ~~~powershell
-Get-Content -Raw OddGreedy/checkpoint.cjs | node -
-Get-Content -Raw OddGreedy/productRuns.cjs | node -
+Get-Content -Raw experiments/OddGreedy/checkpoint.cjs | node -
+Get-Content -Raw experiments/OddGreedy/productRuns.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/ProductRuns.lean
-.\.elan\bin\lean OddGreedy/ProductWitness.lean
+.\.elan\bin\lean lean/OddGreedy/ProductRuns.lean
+.\.elan\bin\lean lean/OddGreedy/ProductWitness.lean
 ~~~
 
 Add `--denominator` after the final dash of the Node command to print the constructed integer. For background see [Pihko on numerator sequences](https://www.fq.math.ca/Scanned/39-3/pihko.pdf) and [Kingsbery, Levin, Preygel and Silva on the $p$-adic shift](https://arxiv.org/abs/0903.4226). Our argument uses explicit finite congruences and does not rely on a general symbolic dynamics theorem. Priority for these specific results has not been established.

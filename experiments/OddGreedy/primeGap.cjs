@@ -91,7 +91,7 @@ assert.deepEqual(exact(0n,8,8,false),[13])
 // beyond the precision spent on the divisions. Test the local multipliers
 // of R, without expanding the real factor or factoring the two families.
 const steps=8206, precision=286n**160n, w = i => a(i+5)
-let x=BigInt(readFileSync('OddGreedy/productStart.txt','utf8').trim()), m=precision
+let x=BigInt(readFileSync('lean/OddGreedy/productStart.txt','utf8').trim()), m=precision
 for (let i=0; i<steps; i++) m*=w(i)
 const residues=[]
 for (let i=0; i<steps; i++) {
@@ -168,7 +168,7 @@ function local(d,p) {
 // Get a good input at the first 13 from the long witness. For each prime,
 // combine that trace with one negative and one positive trace. The Chinese
 // remainder theorem realizes any triple at the tested precision.
-let good=BigInt(readFileSync('OddGreedy/productStart.txt','utf8').trim())
+let good=BigInt(readFileSync('lean/OddGreedy/productStart.txt','utf8').trim())
 for (let i=0; i<3; i++) good=good*(good+w(i+1))/w(i)
 assert.equal(good%286n,205n)
 const choices=primes.map(p=>{

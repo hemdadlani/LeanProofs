@@ -1,6 +1,6 @@
 # A decreasing gcd for a fixed odd greedy start
 
-[Main report](report.md) · [Previous joint search](JointPrimes.md) · [Lean proofs](ReturnGcd.lean) · [Reproducible experiments](returnGcd.cjs)
+[Main report](report.md) · [Previous joint search](JointPrimes.md) · [Lean proofs](../../lean/OddGreedy/ReturnGcd.lean) · [Reproducible experiments](../../experiments/OddGreedy/returnGcd.cjs)
 
 ## Abstract
 
@@ -223,7 +223,7 @@ Two facts now control the argument.
    h(j+s,s,0)=h(j,s,0)-s\lambda_p,\qquad
    (\lambda_2,\lambda_{11},\lambda_{13})=(10,2,2). \tag{7}
    $$
-   In fact for a step $F(x)=x(x+b)/a$ we have $F(x)-F(y)=(x-y)(x+y+b)/a$. At both odd primes agreement of the rows makes $x+y+b$ a unit at every step by the regularity calculation in the [local tables](ProductRuns.lean). There are two divisions by $p$ per period. At 2, corresponding odd inputs to a pair agree modulo 4, so the first factor $x+y+e$ has valuation one. The analogous factor at the next step is odd. The net loss is $\ell-1$ per pair. All differences are nonzero by strict real growth. Thus (7) forces a drop in period $j$ at lag $s$.
+   In fact for a step $F(x)=x(x+b)/a$ we have $F(x)-F(y)=(x-y)(x+y+b)/a$. At both odd primes agreement of the rows makes $x+y+b$ a unit at every step by the regularity calculation in the [local tables](../../lean/OddGreedy/ProductRuns.lean). There are two divisions by $p$ per period. At 2, corresponding odd inputs to a pair agree modulo 4, so the first factor $x+y+e$ has valuation one. The analogous factor at the next step is odd. The net loss is $\ell-1$ per pair. All differences are nonzero by strict real growth. Thus (7) forces a drop in period $j$ at lag $s$.
 
 ### 4.3. A short combinatorial argument
 
@@ -290,7 +290,7 @@ In detail, each odd pair gives a least simultaneous representative $w\bmod L$. E
 $$
 0\le t\le (Z-w)/L<2^{40}<P.
 $$
-For an allowed binary residue $x\bmod P$ the only possible $t$ is $(x-w)L^{-1}\bmod P$. The [forward program](jointSieve.c) bins $xL^{-1}$ with width $2^{40}$ and takes the two cyclic bins starting with the one containing $wL^{-1}$. It tests the exact upper bound, then looks up $(\lfloor w/H\rfloor+Q't)\bmod K$. The [audit](jointAudit.c) constructs both large lists backwards, sorts transformed classes and applies the independent cyclic scan of [the earlier audit](JointPrimes.md#32-backward-audit). It only skips a block of 256 or 16 sorted entries when the last of them is below the current start. The high lookup uses $\lfloor z/H\rfloor\bmod K$ directly. Both programs finish with the full binary and 11-adic checks.
+For an allowed binary residue $x\bmod P$ the only possible $t$ is $(x-w)L^{-1}\bmod P$. The [forward program](../../experiments/OddGreedy/jointSieve.c) bins $xL^{-1}$ with width $2^{40}$ and takes the two cyclic bins starting with the one containing $wL^{-1}$. It tests the exact upper bound, then looks up $(\lfloor w/H\rfloor+Q't)\bmod K$. The [audit](../../experiments/OddGreedy/jointAudit.c) constructs both large lists backwards, sorts transformed classes and applies the independent cyclic scan of [the earlier audit](JointPrimes.md#32-backward-audit). It only skips a block of 256 or 16 sorted entries when the last of them is below the current start. The high lookup uses $\lfloor z/H\rfloor\bmod K$ directly. Both programs finish with the full binary and 11-adic checks.
 
 | Stage | Forward | Backward |
 |---|---:|---:|
@@ -311,15 +311,15 @@ The following commands run from the repository root in PowerShell with the proje
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/ReturnGcd.lean
+.\.elan\bin\lean lean/OddGreedy/ReturnGcd.lean
 if ($LASTEXITCODE -ne 0) { throw "Lean check failed" }
 foreach ($name in @('jointSieve','jointAudit')) {
-  .\.elan\bin\leanc -O3 -std=c11 -Wall -DRETURN_EIGHT "OddGreedy/$name.c" -o ".lake/$($name)8.exe"
+  .\.elan\bin\leanc -O3 -std=c11 -Wall -DRETURN_EIGHT "experiments/OddGreedy/$name.c" -o ".lake/$($name)8.exe"
   if ($LASTEXITCODE -ne 0) { throw "Compile failed" }
   & ".\.lake\$($name)8.exe" | Set-Content -Encoding ascii ".lake/$($name)8.txt"
   if ($LASTEXITCODE -ne 0) { throw "Enumeration failed" }
 }
-$src = Get-Content -Raw OddGreedy/ReturnGcd.lean
+$src = Get-Content -Raw lean/OddGreedy/ReturnGcd.lean
 $expected = [regex]::Matches($src,'[0-9]{30,}') | ForEach-Object { $_.Value } | Sort-Object
 if ($expected.Count -ne 8) { throw "Check Lean inputs" }
 $counts = @("16777216","65536","4096","262144","2738481004","11971260","1436","8")
@@ -333,7 +333,7 @@ foreach ($name in @('jointSieve8','jointAudit8')) {
 }
 ~~~
 
-The [Lean file](ReturnGcd.lean) checks the eight inputs using **eight_replay** by kernel reduction. The first replay retains 2288 times the remaining divisors and tests the original choices through the first nonunit. The second carries a fraction $u/v$ locally at each prime, with $p\nmid v$, and divides the whole product $u(u+bv)$ by the $p$-part of the current letter. A nonexact division forces negative valuation forever. It evaluates the ninth quadratic as $(u+224v)^2+143v^2$ modulo the target prime power. The same method checks (1) from index 56 for the first divisibility. Indices below 56 are excluded by passage through 64. The exhaustive coverage relies on the two C programs and the written reductions. It is not formalized in Lean.
+The [Lean file](../../lean/OddGreedy/ReturnGcd.lean) checks the eight inputs using **eight_replay** by kernel reduction. The first replay retains 2288 times the remaining divisors and tests the original choices through the first nonunit. The second carries a fraction $u/v$ locally at each prime, with $p\nmid v$, and divides the whole product $u(u+bv)$ by the $p$-part of the current letter. A nonexact division forces negative valuation forever. It evaluates the ninth quadratic as $(u+224v)^2+143v^2$ modulo the target prime power. The same method checks (1) from index 56 for the first divisibility. Indices below 56 are excluded by passage through 64. The exhaustive coverage relies on the two C programs and the written reductions. It is not formalized in Lean.
 
 ## 6. Checks and limitations
 
@@ -341,19 +341,19 @@ From the repository root in PowerShell run
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/ReturnGcd.lean
-Get-Content -Raw OddGreedy/returnGcd.cjs | node -
+.\.elan\bin\lean lean/OddGreedy/ReturnGcd.lean
+Get-Content -Raw experiments/OddGreedy/returnGcd.cjs | node -
 ~~~
 
-[Lean](ReturnGcd.lean) proves the integer gcd calculation on genuine segments, the finite binary return check, the elementary truncation formula, the local congruences for $Q$, propagation and both width results for abstract heights with visible labels and expansion. The valuation analysis, lifting argument, link from the recurrence to these hypotheses, post-failure identity and infinite statements are written proofs.
+[Lean](../../lean/OddGreedy/ReturnGcd.lean) proves the integer gcd calculation on genuine segments, the finite binary return check, the elementary truncation formula, the local congruences for $Q$, propagation and both width results for abstract heights with visible labels and expansion. The valuation analysis, lifting argument, link from the recurrence to these hypotheses, post-failure identity and infinite statements are written proofs.
 
-The [JavaScript checks](returnGcd.cjs) use exact integer arithmetic. They give the following results.
+The [JavaScript checks](../../experiments/OddGreedy/returnGcd.cjs) use exact integer arithmetic. They give the following results.
 
 * Directly reducing full rationals through step 12 gives 2,284 adjacent gcd checks at $s=1$ over $z=0,\ldots,511$ and the 59 previous finalists. The product of the first three is checked against $G_1$ using the full numerator of the quadratic.
 * Enumerating extensions from each passing local class at depths 0 and 1 gives respectively 16, 8 and 4 lifts at 2, 11 and 13 each time. The local class counts through depth 2 are $(2,32,512)$, $(1,8,64)$ and $(1,4,16)$. We also compare the quadratic at all 19 available endpoints of the shorter modular traces with the shifted adjacent losses.
 * For $z=0,\ldots,8191$ and those same finalists, separate modular traces through step 160 give 10,495,272 prime-by-prime checks of (1) at lags 1, 2 and 4. The code forms the valuations from differences, tests (6), checks monotonicity and the lag shift, and tests (4). There are 230 starts with a brief binary return. The largest first divisibility index in this sample is 42.
 * A further check on the eight starts of §5 recomputes $f,G_8,G_9,j$ independently of the Lean replay. It uses the valuations of the differences for $j$ instead of the endpoint expression in (1).
-* The [8,206-step example](productStart.txt) starts three steps before this note's checkpoint. Replaying from the original start with a shrinking joint modulus leaves the following whole periods with all comparisons available. A hit means a period with at least one drop at an allowed lag. The maximum gap counts consecutive periods without a hit, including either end of the sample.
+* The [8,206-step example](../../lean/OddGreedy/productStart.txt) starts three steps before this note's checkpoint. Replaying from the original start with a shrinking joint modulus leaves the following whole periods with all comparisons available. A hit means a period with at least one drop at an allowed lag. The maximum gap counts consecutive periods without a hit, including either end of the sample.
 
 | Prime | Periods tested | Hits | Maximum gap |
 |---|---:|---:|---:|

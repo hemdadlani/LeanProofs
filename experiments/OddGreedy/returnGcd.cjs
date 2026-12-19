@@ -115,7 +115,7 @@ for (const [p,stride,branches] of [[2n,1024n,16],[11n,121n,8],[13n,169n,4]]) {
   }
   console.log({p,counts})
 }
-const finalists = readFileSync('OddGreedy/JointPrimes.lean','utf8').match(/[0-9]{30,}/g).map(BigInt)
+const finalists = readFileSync('lean/OddGreedy/JointPrimes.lean','utf8').match(/[0-9]{30,}/g).map(BigInt)
 assert.equal(finalists.length,59)
 const sample = Array.from({length:8192},(_,i)=>BigInt(i)).concat(finalists)
 let directChecks=0, localChecks=0, shortReturns=0, maxFirst=-1
@@ -166,7 +166,7 @@ console.log({starts:sample.length,directChecks,localChecks,shortReturns,maxFirst
 
 // Replay the eight new matches by taking differences of the local D's.
 // In particular the first divisibility is measured without using (1).
-const eight = readFileSync('OddGreedy/ReturnGcd.lean','utf8').match(/[0-9]{30,}/g).map(BigInt)
+const eight = readFileSync('lean/OddGreedy/ReturnGcd.lean','utf8').match(/[0-9]{30,}/g).map(BigInt)
 assert.equal(eight.length,8)
 const results = eight.map(z=>{
   const trs = primes.map(p=>trace(z,p,96))
@@ -186,7 +186,7 @@ console.log({results})
 // Independent long test. Follow the original, unrotated word. Keep 160
 // extra digits at each prime after paying for every upcoming division.
 const w = i => a(i+5), steps = 8206, precision = 286n**160n
-let x = BigInt(readFileSync('OddGreedy/productStart.txt','utf8').trim()), m = precision
+let x = BigInt(readFileSync('lean/OddGreedy/productStart.txt','utf8').trim()), m = precision
 for (let i=0; i<steps; i++) m *= w(i)
 const residues = []
 for (let i=0; i<steps; i++) {

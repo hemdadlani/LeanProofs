@@ -1,6 +1,6 @@
 # A sharp gap between the two prime products in an odd greedy run
 
-[Main report](report.md) · [Polynomial identities](Polynomial.md) · [Lean certificates](PrimeGap.lean) · [Exact tests](primeGap.cjs)
+[Main report](report.md) · [Polynomial identities](Polynomial.md) · [Lean certificates](../../lean/OddGreedy/PrimeGap.lean) · [Exact tests](../../experiments/OddGreedy/primeGap.cjs)
 
 ## Abstract
 
@@ -145,7 +145,7 @@ Consider eight consecutive indices. For each prime assume either its row in Lemm
 
 **Lemma 3.** For a good odd prime, at most one of the eight indices has $v_p(L_i)>2$.
 
-**Proof.** In each continuing row the factor $2D_i+b$ is a unit at the odd prime under consideration by the [local tables](ProductRuns.md#21-odd-primes), checked in [ProductRuns.lean](ProductRuns.lean). This is a separate calculation at each prime and allows denominators at the other primes. For each aligned period meeting the window, the required start and end residues at 13 follow from the next division by 13. At 11 they follow from the preceding step and the next division by 11, with the prescribed initial residue at index zero. The last such aligned period starts no later than $s+7$. Its final 11-test needs units through at most $s+7+11=s+18$.
+**Proof.** In each continuing row the factor $2D_i+b$ is a unit at the odd prime under consideration by the [local tables](ProductRuns.md#21-odd-primes), checked in [ProductRuns.lean](../../lean/OddGreedy/ProductRuns.lean). This is a separate calculation at each prime and allows denominators at the other primes. For each aligned period meeting the window, the required start and end residues at 13 follow from the next division by 13. At 11 they follow from the preceding step and the next division by 11, with the prescribed initial residue at index zero. The last such aligned period starts no later than $s+7$. Its final 11-test needs units through at most $s+7+11=s+18$.
 
 Set $E_i=D_{i+8}-D_i$ and $m_i=v_p(E_i)\ge0$. Since $q_i$ is a unit here, the [factorization](Polynomial.md#2-two-squares-and-a-factorization) gives
 $$
@@ -189,14 +189,14 @@ Run from the repository root with the project's Lean toolchain and Node.js.
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/PrimeGap.lean
-Get-Content -Raw OddGreedy/primeGap.cjs | node -
+.\.elan\bin\lean lean/OddGreedy/PrimeGap.lean
+Get-Content -Raw experiments/OddGreedy/primeGap.cjs | node -
 ~~~
 
-- [Lean](PrimeGap.lean) proves the integer inequality in §3 and checks the odd-prime residue maps, the binary transition table, the two-visit inequality given its balance and regularity hypotheses, the 128-index covering argument, the constant comparisons and the example $D_0=205$. The covering lemma uses finite failure indices. A prime with no failure can be assigned a fictitious index beyond $n+138$ for that lemma. The valuation reductions, the real estimate over the rationals and the assembly of the theorem are written mathematics.
-- [JavaScript](primeGap.cjs) minimizes independently over all eight phases for every mask. For $0\le z<12000$ all 27 instantaneous sign triples of $(v_2,v_{11},v_{13})$ occur at $D_8$. A zero valuation at this checkpoint can still fail later.
+- [Lean](../../lean/OddGreedy/PrimeGap.lean) proves the integer inequality in §3 and checks the odd-prime residue maps, the binary transition table, the two-visit inequality given its balance and regularity hypotheses, the 128-index covering argument, the constant comparisons and the example $D_0=205$. The covering lemma uses finite failure indices. A prime with no failure can be assigned a fictitious index beyond $n+138$ for that lemma. The valuation reductions, the real estimate over the rationals and the assembly of the theorem are written mathematics.
+- [JavaScript](../../experiments/OddGreedy/primeGap.cjs) minimizes independently over all eight phases for every mask. For $0\le z<12000$ all 27 instantaneous sign triples of $(v_2,v_{11},v_{13})$ occur at $D_8$. A zero valuation at this checkpoint can still fail later.
 - The script computes $A_i,B_i$ by exact reduced rational updates for six positions of the smallest [seventh-iterate survivor](Polynomial.md#5-an-exhaustive-interval-for-the-polynomial). All six ratios exceed 1. Starting at 205, exactly one of the indices 8 through 15 has ratio below $2^{-80}$, namely 13. Lean's separate calculation of $D_8$ for 205 uses an unreduced homogeneous lift.
-- The [long witness](productStart.txt) starts at the original 8. Replaying 8,206 transitions with 160 spare digits at each prime gives 8,199 complete local comparisons. The maxima of $v_p(L_i)$ are $15,6,129$ respectively at $2,11,13$. The calculation checks the local multipliers in (1). It does not expand the full prime products on that run.
+- The [long witness](../../lean/OddGreedy/productStart.txt) starts at the original 8. Replaying 8,206 transitions with 160 spare digits at each prime gives 8,199 complete local comparisons. The maxima of $v_p(L_i)$ are $15,6,129$ respectively at $2,11,13$. The calculation checks the local multipliers in (1). It does not expand the full prime products on that run.
 - A separate calculation carries $D_i$ locally as $n/p^e$, keeping the numerator modulo a shrinking power of $p$. It evaluates $v_p(D_{i+8}+D_i+b)-256v_p(q_i)$ directly from the sums, without Lemma 2's table. Combining one unit, one positive and one negative trace at each prime gives 27 triples realizable to the tested precision by the Chinese remainder theorem. The all-unit triple passes the lower bound. All 2,106 eight-step windows starting at indices 56 through 136 in the other 26 triples have a minimum of $R_i/G_i$ at most $\kappa$.
 
 **Context and novelty.** [Pihko's 2001 paper](https://www.fq.math.ca/Scanned/39-3/pihko.pdf) studies initial numerator sequences for the greedy odd algorithm. The first-entry arguments and local tables used here are from the linked project notes. The separation and simultaneous avoidance arguments are deductions in this project. A targeted literature search gave no priority determination. The arguments have not been independently refereed or formalized end to end.

@@ -1,6 +1,6 @@
 # Fourier decay at 13 and a bound on starts that avoid a low ratio
 
-[Main report](report.md) · [The two prime products](PrimeGap.md) · [Finite Lean checks](Fourier13.lean) · [Independent computations](fourier13.cjs)
+[Main report](report.md) · [The two prime products](PrimeGap.md) · [Finite Lean checks](../../lean/OddGreedy/Fourier13.lean) · [Independent computations](../../experiments/OddGreedy/fourier13.cjs)
 
 ## Abstract
 
@@ -104,7 +104,7 @@ $$
 | 0, entries $(u,w)$ | (1845,12) | (963,1) | (79,1) | (1338,12) |
 | 1, entries $(u,w)$ | (1078,9) | (430,4) | (1808,4) | (1247,9) |
 
-These computations only require solving the two successive inverse equations modulo $13^3$ and multiplying the reciprocal derivatives in (2). The [Lean certificate](Fourier13.lean) verifies the table by substituting explicit preimages into the forward equations. Crucially all the slopes $w$ are units.
+These computations only require solving the two successive inverse equations modulo $13^3$ and multiplying the reciprocal derivatives in (2). The [Lean certificate](../../lean/OddGreedy/Fourier13.lean) verifies the table by substituting explicit preimages into the forward equations. Crucially all the slopes $w$ are units.
 
 As the denominator is a unit, $J(t)=\sum_{k\ge0}c_k p^k t^k$ with $c_k\in\mathbb Z_{13}$. The second difference at $0,1,2$ gives $2p^2 c_2\equiv0\bmod p^3$, hence $p\mid c_2$. The first difference then gives $v(pc_1)=2$. All coefficients of degree at least two are divisible by $p^3$. Factoring $x-y$ proves (4) when $r=2,s=0$. Taking the reciprocal preserves the valuation.
 
@@ -221,12 +221,12 @@ From the repository root run
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Fourier13.lean
-Get-Content -Raw OddGreedy/fourier13.cjs | node -
+.\.elan\bin\lean lean/OddGreedy/Fourier13.lean
+Get-Content -Raw experiments/OddGreedy/fourier13.cjs | node -
 ~~~
 
-- [Lean](Fourier13.lean) verifies the roots and their simplicity, both inverse equations at all tabulated inputs, the normalized derivative quotients by cross multiplication, the five-term binomial sum and the integer comparisons for the constants. The Fourier estimates and the proof that these finite tests suffice for arbitrary lengths are written arguments.
-- [JavaScript](fourier13.cjs) finds the inverses again by Newton lifting. It independently generates the allowed classes by running the original denominator equations modulo powers of 13, checking each successive digit. All 8,190 residues over depths 1 through 12 agree with the inverse tree. The last test there requires divisibility at the next 13 and permits a nonunit output.
+- [Lean](../../lean/OddGreedy/Fourier13.lean) verifies the roots and their simplicity, both inverse equations at all tabulated inputs, the normalized derivative quotients by cross multiplication, the five-term binomial sum and the integer comparisons for the constants. The Fourier estimates and the proof that these finite tests suffice for arbitrary lengths are written arguments.
+- [JavaScript](../../experiments/OddGreedy/fourier13.cjs) finds the inverses again by Newton lifting. It independently generates the allowed classes by running the original denominator equations modulo powers of 13, checking each successive digit. All 8,190 residues over depths 1 through 12 agree with the inverse tree. The last test there requires divisibility at the next 13 and permits a nonunit output.
 - It tests (4) in both phases at lengths 3, 6 and 8 with four distances between the inputs. All 276,160 comparisons passed. For depths 3 through 19 it checks (5) by counting ordered collisions and tests 21,836 linearizations in §5. It also computes the moment numerator by cyclic convolution. The printed floating-point Fourier samples are exploratory and play no role in the proof.
 
 **Relation to earlier work.** The [project's earlier count](Sparsity.md) exploits the number of branches at each prime. The present calculation uses how the derivatives change between branches. For broader context, [Baker and Banaji](https://arxiv.org/abs/2401.01241) study Fourier decay under nonlinear maps in Euclidean space, and [Fraser and Hambrook](https://arxiv.org/abs/1708.05770) construct measures with Fourier decay over the $p$-adics. Neither result is invoked to deduce (7). The argument here is proposed for this specific tree. The literature search establishes no claim of priority, and there has been no independent referee review.

@@ -1,6 +1,6 @@
 # Square divisibility and two kinds of primes in a periodic odd greedy run
 
-[Main report](report.md) · [Polynomial and endpoint test](ProductRuns.md) · [Lean checks](PolynomialSteps.lean)
+[Main report](report.md) · [Polynomial and endpoint test](ProductRuns.md) · [Lean checks](../../lean/OddGreedy/PolynomialSteps.lean)
 
 ## Abstract
 
@@ -142,8 +142,8 @@ Let $Z=5\cdot10^{32}$, $H=11^6$, $K=11^4$, $Q=13^{14}$, $L=HQ$. For the odd prim
 
 The two implementations take different paths.
 
-- [JavaScript](polynomialSearch.cjs) lifts one digit at a time at 11 and 13, checking the next necessary residue and replaying the prescribed choices. The labels in this script use the earlier phase-zero indexing, starting its loop at 3. At 2 it lifts the two input classes for each pair, using the exact losses $3,2,2,3$ cyclically. Twenty pairs use $z\bmod 2^{50}$.
-- [C](polynomialAudit.c) starts at the first 13, evaluates $d(d+b)/a$ directly, exhausts all classes modulo $11^6$ and all their refinements modulo $11^{10}$ that could pass, and lifts by two digits at 13. At 2 it evaluates 22 pairs, using $z\bmod 2^{55}$. For the full seven periods it tests the rational endpoint using the whole product before division, permitting even intermediates in the final period.
+- [JavaScript](../../experiments/OddGreedy/polynomialSearch.cjs) lifts one digit at a time at 11 and 13, checking the next necessary residue and replaying the prescribed choices. The labels in this script use the earlier phase-zero indexing, starting its loop at 3. At 2 it lifts the two input classes for each pair, using the exact losses $3,2,2,3$ cyclically. Twenty pairs use $z\bmod 2^{50}$.
+- [C](../../experiments/OddGreedy/polynomialAudit.c) starts at the first 13, evaluates $d(d+b)/a$ directly, exhausts all classes modulo $11^6$ and all their refinements modulo $11^{10}$ that could pass, and lifts by two digits at 13. At 2 it evaluates 22 pairs, using $z\bmod 2^{55}$. For the full seven periods it tests the rational endpoint using the whole product before division, permitting even intermediates in the final period.
 
 Both obtain 512 possible residues modulo $H$, 32,768 modulo $HK$, and 16,384 modulo $Q$. For each allowed pair modulo $H,Q$ obtain its unique representative $w\in[0,L)$ by the Chinese remainder theorem. Both codes cover
 $$
@@ -165,18 +165,18 @@ In JavaScript the binary products modulo $2^{52}$ use two 26-bit limbs. The high
 From the project root with the existing local Elan installation in PowerShell, run
 
 ~~~powershell
-Get-Content -Raw OddGreedy/reflectedFactors.cjs | node -
-Get-Content -Raw OddGreedy/polynomialSearch.cjs | node -
+Get-Content -Raw experiments/OddGreedy/reflectedFactors.cjs | node -
+Get-Content -Raw experiments/OddGreedy/polynomialSearch.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/PolynomialSteps.lean
-.\.elan\bin\leanc -O3 -std=c11 -Wall OddGreedy/polynomialAudit.c -o .lake\polynomialAudit.exe
+.\.elan\bin\lean lean/OddGreedy/PolynomialSteps.lean
+.\.elan\bin\leanc -O3 -std=c11 -Wall experiments/OddGreedy/polynomialAudit.c -o .lake\polynomialAudit.exe
 .\.lake\polynomialAudit.exe
 ~~~
 
-The C audit needs a compiler supporting unsigned 128-bit integers and an existing build directory. On systems with such a C compiler, a stand-alone build also works, for example `cc -O3 -std=c11 OddGreedy/polynomialAudit.c -o polynomialAudit`. It prints the starts in traversal order, then the last three counts of its column.
+The C audit needs a compiler supporting unsigned 128-bit integers and an existing build directory. On systems with such a C compiler, a stand-alone build also works, for example `cc -O3 -std=c11 experiments/OddGreedy/polynomialAudit.c -o polynomialAudit`. It prints the starts in traversal order, then the last three counts of its column.
 
-- [PolynomialSteps.lean](PolynomialSteps.lean) proves (1) as `square` and the polynomial jump under the eight exact integer updates as `checkpoint_jump`. Its kernel checks the table entries with `results` by iterating the product recurrence modulo $286$ times the product of the remaining divisors. A negative valuation persists after a failed division. The no-return theorem justifies stopping at the first missed checkpoint. Only the individual outcomes are kernel-checked. Exhaustiveness uses both searches and the coverage proof.
-- [reflectedFactors.cjs](reflectedFactors.cjs) tests the factorization and (5) on 2,216,192 phase-residue combinations over the primes up to 2,000 outside $\{2,11,13\}$. The additional exceptions from (4) and $2439$ in that range are $3,17,19,31,43,269,271,907$. Removing the exception condition altogether would give 22 false positives in those tests. The script also verifies (1) by exact arithmetic for the first 14 transitions from the smallest start in the table.
+- [PolynomialSteps.lean](../../lean/OddGreedy/PolynomialSteps.lean) proves (1) as `square` and the polynomial jump under the eight exact integer updates as `checkpoint_jump`. Its kernel checks the table entries with `results` by iterating the product recurrence modulo $286$ times the product of the remaining divisors. A negative valuation persists after a failed division. The no-return theorem justifies stopping at the first missed checkpoint. Only the individual outcomes are kernel-checked. Exhaustiveness uses both searches and the coverage proof.
+- [reflectedFactors.cjs](../../experiments/OddGreedy/reflectedFactors.cjs) tests the factorization and (5) on 2,216,192 phase-residue combinations over the primes up to 2,000 outside $\{2,11,13\}$. The additional exceptions from (4) and $2439$ in that range are $3,17,19,31,43,269,271,907$. Removing the exception condition altogether would give 22 false positives in those tests. The script also verifies (1) by exact arithmetic for the first 14 transitions from the smallest start in the table.
 - The finite-field argument and the asymptotic size estimate are written proofs. The latter relies on an external theorem. No end-to-end formalization or independent third-party replication is claimed.
 
 ## 6. Remaining obstacle

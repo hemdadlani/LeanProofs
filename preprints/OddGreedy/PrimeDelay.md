@@ -1,6 +1,6 @@
 # How late can a prime divide a denominator in an odd greedy expansion?
 
-17 December 2026 · [Project report](report.md) · [The eight patterns](Recurrence.md) · [JavaScript checks](primeDelay.cjs) · [Lean checks](PrimeDelay.lean)
+17 December 2026 · [Project report](report.md) · [The eight patterns](Recurrence.md) · [JavaScript checks](../../experiments/OddGreedy/primeDelay.cjs) · [Lean checks](../../lean/OddGreedy/PrimeDelay.lean)
 
 ## Abstract
 
@@ -96,7 +96,7 @@ For consecutive labels $(a,r),(b,s)$ a failure requires $p\mid 2as-br$. These in
 |J|5, 13, 31, 47, 73, 113, 137, 347|
 |Z|5, 167, 2207|
 
-[PrimeDelay.lean](PrimeDelay.lean) verifies the divisor lists and computes the three-step images by direct enumeration. In each listed case it checks $8(1+\sum_s(\#I_{s,3}-1))\le m(3p+1)$. Equation (3) now proves (1) also in these cases. The graph computation in §5 separately verifies (1) at these primes.
+[PrimeDelay.lean](../../lean/OddGreedy/PrimeDelay.lean) verifies the divisor lists and computes the three-step images by direct enumeration. In each listed case it checks $8(1+\sum_s(\#I_{s,3}-1))\le m(3p+1)$. Equation (3) now proves (1) also in these cases. The graph computation in §5 separately verifies (1) at these primes.
 
 ## 4. Why the latest possible position is sublinear in the prime
 
@@ -116,7 +116,7 @@ They record the value of the composition at each possible stage of first passing
 $$
 1/2<c_i<5/2,\qquad c_i<3c_{i-1}.
 $$
-These are finite inequalities checked in [PrimeDelay.lean](PrimeDelay.lean). Immediately before map $h_i$, every earlier critical image $z$ satisfies
+These are finite inequalities checked in [PrimeDelay.lean](../../lean/OddGreedy/PrimeDelay.lean). Immediately before map $h_i$, every earlier critical image $z$ satisfies
 $$
 0<z\le 1/(4c_{i-1})<3/(4c_i).
 $$
@@ -132,7 +132,7 @@ $$
 $$
 An old value could also map to the newest critical image, which requires it to equal $1/(2c_i)$. Again age at least 17 makes this impossible. Thus at the first collision both resulting values have age at most 17.
 
-For every final phase, compute the list of the last 17 images by starting with an empty list, applying each successive map to the current entries and adjoining its critical image. A shorter history gives a suffix of the same history and hence a subset of this list. All 17 entries are distinct modulo 65,537 for each row and phase, as checked in Lean. Every denominator is a unit there. Distinctness after reduction implies distinctness over the rationals. [The JavaScript check](primeDelay.cjs) also compares the critical images modulo 1,000,003 in the coordinate $d$ instead of $-d/a$. The coordinate changes at a given phase are invertible for these tests. ∎
+For every final phase, compute the list of the last 17 images by starting with an empty list, applying each successive map to the current entries and adjoining its critical image. A shorter history gives a suffix of the same history and hence a subset of this list. All 17 entries are distinct modulo 65,537 for each row and phase, as checked in Lean. Every denominator is a unit there. Distinctness after reduction implies distinctness over the rationals. [The JavaScript check](../../experiments/OddGreedy/primeDelay.cjs) also compares the critical images modulo 1,000,003 in the coordinate $d$ instead of $-d/a$. The coordinate changes at a given phase are invertible for these tests. ∎
 
 ### 4.2. Reduction modulo a growing prime
 
@@ -200,7 +200,7 @@ The table gives the maximum over the indicated prime range. Phase zero is the in
 
 For W this means that starting with step 752, no eligible prime up to 10,000 can divide $q_j$. Step 751 itself is possible for arbitrarily long finite runs by the realization lemma. The maximum ranges over rotations. For example, the attaining phase for 9,949 starts at the first 16. The lemma prescribes the initial denominator modulo 9,949. It does not assert that the small representative 2,497 alone realizes this history.
 
-**A witness at the cutoff.** Start with $16/d$, where the 860-digit $d$ is the constant `witness` in [PrimeDelay.lean](PrimeDelay.lean). It begins with 709965823411 and ends with 872767906243. [cycleWitnesses.cjs](cycleWitnesses.cjs) reconstructs it by advancing two steps in a phase-zero construction, preserving its residue modulo
+**A witness at the cutoff.** Start with $16/d$, where the 860-digit $d$ is the constant `witness` in [PrimeDelay.lean](../../lean/OddGreedy/PrimeDelay.lean). It begins with 709965823411 and ends with 872767906243. [cycleWitnesses.cjs](../../experiments/OddGreedy/cycleWitnesses.cjs) reconstructs it by advancing two steps in a phase-zero construction, preserving its residue modulo
 $$
 M=16\cdot 11\cdot 13\cdot\left(\prod_{i=0}^7 W_i\right)^{100}
 $$
@@ -221,13 +221,13 @@ This attains $D(7)=11$. The thirteenth choice is outside the scope of this examp
 Run from the repository root using PowerShell, Node.js 20 and Lean 4.36.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/primeDelay.cjs | node -
-Get-Content -Raw OddGreedy/cycleWitnesses.cjs | node -
+Get-Content -Raw experiments/OddGreedy/primeDelay.cjs | node -
+Get-Content -Raw experiments/OddGreedy/cycleWitnesses.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/PrimeDelay.lean
+.\.elan\bin\lean lean/OddGreedy/PrimeDelay.lean
 ~~~
 
-[PrimeDelay.lean](PrimeDelay.lean) checks the coefficient inequalities, the exceptional prime lists, the three-step inequalities at the exceptional primes and distinctness for the most recent 17 critical values. It also verifies the 800-step example. It uses native evaluation and trusts Lean's compiler. [primeDelay.cjs](primeDelay.cjs) contains both graph searches, the critical-image cross-check and the direct fraction example. The two graph methods share the input words and label conventions. The arguments from the finite checks to the general result, including the Galois theory, are prose proofs.
+[PrimeDelay.lean](../../lean/OddGreedy/PrimeDelay.lean) checks the coefficient inequalities, the exceptional prime lists, the three-step inequalities at the exceptional primes and distinctness for the most recent 17 critical values. It also verifies the 800-step example. It uses native evaluation and trusts Lean's compiler. [primeDelay.cjs](../../experiments/OddGreedy/primeDelay.cjs) contains both graph searches, the critical-image cross-check and the direct fraction example. The two graph methods share the input words and label conventions. The arguments from the finite checks to the general result, including the Galois theory, are prose proofs.
 
 ## 6. Literature, limitations and next questions
 

@@ -1,6 +1,6 @@
 # Testing one odd greedy start at 2, 11 and 13
 
-[Main report](report.md) · [Local dynamics](ProductRuns.md) · [Fourier estimate](Fourier13.md) · [Lean checks](JointPrimes.lean)
+[Main report](report.md) · [Local dynamics](ProductRuns.md) · [Fourier estimate](Fourier13.md) · [Lean checks](../../lean/OddGreedy/JointPrimes.lean)
 
 ## Abstract
 
@@ -49,7 +49,7 @@ Let $Z=10^{38}$, $L=HQ$ and use $P,H,Q$ from §2. The program inputs are fixed i
 
 ### 3.1. Forward search
 
-[The forward program](jointSieve.c) lifts binary classes one pair at a time by testing every next block of digits. It computes the 11-adic reductions of $D_i(D_i+a_{i+1})$ before division. At 13, after $k$ accepted half periods, let $z_0$ be the current representative modulo $13^k$. The next digit $u$ changes $x_k\bmod13$ by
+[The forward program](../../experiments/OddGreedy/jointSieve.c) lifts binary classes one pair at a time by testing every next block of digits. It computes the 11-adic reductions of $D_i(D_i+a_{i+1})$ before division. At 13, after $k$ accepted half periods, let $z_0$ be the current representative modulo $13^k$. The next digit $u$ changes $x_k\bmod13$ by
 $$
 x_k(z_0+13^k u)-x_k(z_0)\equiv
 22u\prod_{i=0}^{4k-1}
@@ -70,7 +70,7 @@ $\lfloor z/H\rfloor\bmod H=(\lfloor w/H\rfloor+Qs)\bmod H$.
 
 ### 3.2. Backward audit
 
-[The second program](jointAudit.c) starts at an arbitrary odd output class modulo 2 and reverses the 22 binary pairs. With output known modulo $m$, solve $y(y+c)=eZ\bmod me$ on the unique odd branch, one bit at a time. Then solve
+[The second program](../../experiments/OddGreedy/jointAudit.c) starts at an arbitrary odd output class modulo 2 and reverses the 22 binary pairs. With output known modulo $m$, solve $y(y+c)=eZ\bmod me$ on the unique odd branch, one bit at a time. Then solve
 $$
 (x+e/2)^2=by+(e/2)^2\bmod me.
 $$
@@ -109,7 +109,7 @@ At 13 the forward search uses at most $13^{22}<2^{82}$ and splits a large argume
 | Also passing 32 binary pairs | 59 | 59 |
 | Also passing the $11^{16}$ filter | 0 | 0 |
 
-The two lists of 59 integers agree exactly after sorting. The [Lean file](JointPrimes.lean) contains these inputs. Its kernel replays them from the original recurrence, retaining the product of all remaining divisors times 286. Each of these 59 has a nonunit by index 51. Other starts are removed by earlier filters which can inspect as far ahead as index 85. Thus the exhaustive conclusion uses 85, giving $85+127=212$ for the low ratio.
+The two lists of 59 integers agree exactly after sorting. The [Lean file](../../lean/OddGreedy/JointPrimes.lean) contains these inputs. Its kernel replays them from the original recurrence, retaining the product of all remaining divisors times 286. Each of these 59 has a nonunit by index 51. Other starts are removed by earlier filters which can inspect as far ahead as index 85. Thus the exhaustive conclusion uses 85, giving $85+127=212$ for the low ratio.
 
 Lean's **local_checks** also verifies all three preliminary conditions for every finalist and rejection by the last test at 11. It writes $D=u/v$ locally with $p\nmid v$. For a step from $a$ to $b$, put $c=p^{v_p(a)}$ and update the pair to
 $$
@@ -177,14 +177,14 @@ From the repository root in PowerShell with the project's Lean toolchain, use th
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/JointPrimes.lean
-.\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS OddGreedy/jointSieve.c -o .lake/jointSieveList.exe
-.\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS OddGreedy/jointAudit.c -o .lake/jointAuditList.exe
+.\.elan\bin\lean lean/OddGreedy/JointPrimes.lean
+.\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS experiments/OddGreedy/jointSieve.c -o .lake/jointSieveList.exe
+.\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS experiments/OddGreedy/jointAudit.c -o .lake/jointAuditList.exe
 .\.lake\jointSieveList.exe | Set-Content -Encoding ascii .lake/jointSieveList.txt
 if ($LASTEXITCODE -ne 0) { throw "Forward sieve failed" }
 .\.lake\jointAuditList.exe | Set-Content -Encoding ascii .lake/jointAuditList.txt
 if ($LASTEXITCODE -ne 0) { throw "Backward audit failed" }
-$src=Get-Content -Raw OddGreedy/JointPrimes.lean
+$src=Get-Content -Raw lean/OddGreedy/JointPrimes.lean
 $expected=[regex]::Matches($src,'[0-9]{30,}') | ForEach-Object { $_.Value } | Sort-Object
 if ($expected.Count -ne 59) { throw "Wrong number of Lean inputs" }
 foreach ($name in @('.lake/jointSieveList.txt','.lake/jointAuditList.txt')) {
@@ -198,6 +198,6 @@ foreach ($name in @('.lake/jointSieveList.txt','.lake/jointAuditList.txt')) {
 
 For these fixed outputs the large integers are the candidates and the eight small integers are the stage counts in the order of the table. The comparison sorts decimal strings, so it does not rely on a fixed-width integer parser.
 
-**Verification boundary.** [JointPrimes.lean](JointPrimes.lean) checks the individual candidates, the elementary modular shift lemma and numerical inequalities. It does not verify the C loops or prove the Fourier estimates. The two programs use different traversals and matching algorithms but share the mathematical filters and were run with the same compiler. These are internal cross-checks. No external replication or priority claim is made.
+**Verification boundary.** [JointPrimes.lean](../../lean/OddGreedy/JointPrimes.lean) checks the individual candidates, the elementary modular shift lemma and numerical inequalities. It does not verify the C loops or prove the Fourier estimates. The two programs use different traversals and matching algorithms but share the mathematical filters and were run with the same compiler. These are internal cross-checks. No external replication or priority claim is made.
 
 **Remaining gap.** The finite exclusion shifts the lower bound for a hypothetical ordinary starting integer. The counting theorem still permits a very sparse exceptional set. In particular its upper bound increases with $X$. To rule out infinite repetition one must show that no infinite sequence of compatible classes has an eventually constant least representative, or otherwise exclude every such integer. Neither Chinese remaindering alone nor (1) proves this.

@@ -65,7 +65,7 @@ The following details show that these terminal conditions are compatible with ar
 |13|4|5|6|3|
 |13|0|10|4|10|
 
-The values and derivatives are checked in [Segments.lean](Segments.lean). At all these steps a simple root lifts because changing its next digit changes the next output digit by the unit derivative times that change. The three intermediate inputs are units, since zero would persist to the nonzero target. Continue backwards through the start, discarding any extra transitions before phase zero. At 11 the two remaining forward steps after $D_{n-2}$ give residues $1,10$. This completes the construction at all three primes.
+The values and derivatives are checked in [Segments.lean](../../lean/OddGreedy/Segments.lean). At all these steps a simple root lifts because changing its next digit changes the next output digit by the unit derivative times that change. The three intermediate inputs are units, since zero would persist to the nonzero target. Continue backwards through the start, discarding any extra transitions before phase zero. At 11 the two remaining forward steps after $D_{n-2}$ give residues $1,10$. This completes the construction at all three primes.
 
 **Combining the conditions.** Keep the three local starting values modulo $2^{14t+7}$, $11^{2t+1}$ and $13^{2t+1}$ respectively. A difference of two inputs to $x(x+b)/a$ loses at most $v_p(a)$ digits on integral arguments. Summing over the $n$ steps shows that the stated precisions preserve (2) and all the unit and integrality tests. The Chinese remainder theorem gives infinitely many positive integer starts. All fractions in the prefix are reduced because both the initial denominator and the quotients are units at the three primes. No other prime divides a prescribed numerator or a divisor in (1).
 
@@ -92,7 +92,7 @@ Writing $x_i=D_i/a_i$ gives $x_{i+1}=x_i+(a_i/a_{i+1})x_i^2$. Since $x_0>3/2$ an
 
 **Avoiding any fixed list of primes.** Given any finite set of primes outside $S$, impose the extra congruence $d\equiv0$ modulo their product. This is compatible with the three starting residues by the Chinese remainder theorem. No listed prime can divide any $U_i$, since it already divides $d$. In particular, given any cutoff $B$ and any desired prefix length, there are genuine prefixes at least that long with every prime factor of every choice larger than $B$. The starting denominator is allowed to depend on both parameters.
 
-For example $d=509697255773$ gives nine genuine steps before the prescribed choice fails. [rationalContinuation.cjs](rationalContinuation.cjs) builds examples for $t=1,2,6,12,50$ and checks the congruences without storing the exploding denominators. The last example has 401 genuine transitions. These are tests of the construction. The proof for all lengths is above.
+For example $d=509697255773$ gives nine genuine steps before the prescribed choice fails. [rationalContinuation.cjs](../../experiments/OddGreedy/rationalContinuation.cjs) builds examples for $t=1,2,6,12,50$ and checks the congruences without storing the exploding denominators. The last example has 401 genuine transitions. These are tests of the construction. The proof for all lengths is above.
 
 
 ## 3. Detecting integrality with a reciprocal series
@@ -201,7 +201,7 @@ t\equiv xL^{-1}-zL^{-1}\pmod P.
 $$
 Since the upper bound is less than $P$, only the least nonnegative representative can work. The script sorts the $xL^{-1}\bmod P$ values and scans the required interval cyclically. Its floating-point array stores only exact integers below $2^{52}$, and even the wrapped sums are below $2^{53}$. Products and reconstructions use arbitrary-precision integers. Lean uses $2^{15}$ bins of width $2^{32}$ instead. The start bin and the next cyclic bin cover the entire interval since $2422834010<2^{32}$. Both codes check $12<d\le10^{29}$ explicitly.
 
-| Stage | [JavaScript](sixBlocks.cjs) | [Lean](SixBlocks.lean) |
+| Stage | [JavaScript](../../experiments/OddGreedy/sixBlocks.cjs) | [Lean](../../lean/OddGreedy/SixBlocks.lean) |
 |---|---:|---:|
 | Binary residues | 524,288 | 131,072 |
 | Odd residue pairs | $256\cdot4096$ | $256\cdot4096$ |
@@ -216,15 +216,15 @@ Since the upper bound is less than $P$, only the least nonnegative representativ
 From the repository root with the local Elan installation in PowerShell, run
 
 ~~~powershell
-Get-Content -Raw OddGreedy/rationalContinuation.cjs | node -
-Get-Content -Raw OddGreedy/sixBlocks.cjs | node -
+Get-Content -Raw experiments/OddGreedy/rationalContinuation.cjs | node -
+Get-Content -Raw experiments/OddGreedy/sixBlocks.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/PrimeTest.lean
-.\.elan\bin\lean OddGreedy/SixBlocks.lean
+.\.elan\bin\lean lean/OddGreedy/PrimeTest.lean
+.\.elan\bin\lean lean/OddGreedy/SixBlocks.lean
 ~~~
 
-- [PrimeTest.lean](PrimeTest.lean) proves propagation of coprimality once $2288\mid M_i$, the first-visit implication under the displayed algebraic conditions, and the integer step of (5). It checks the nine-step example up to the last integral denominator by kernel reduction.
-- [SixBlocks.lean](SixBlocks.lean) verifies the enumeration with `native_decide`, which trusts Lean's native compiler. The kernel separately checks the modular constants and the 48-step residue trace. The theorem `bridge` proves by induction that such a trace yields exact least odd choices and the stated reductions. It uses `exit_of_residue` for the final two subtractions. Consequently `survivor_terminates` proves the outcome for $d_*$ without relying on native evaluation. The lemma `no_cancel` rules out the equation for the exceptional cancellation.
+- [PrimeTest.lean](../../lean/OddGreedy/PrimeTest.lean) proves propagation of coprimality once $2288\mid M_i$, the first-visit implication under the displayed algebraic conditions, and the integer step of (5). It checks the nine-step example up to the last integral denominator by kernel reduction.
+- [SixBlocks.lean](../../lean/OddGreedy/SixBlocks.lean) verifies the enumeration with `native_decide`, which trusts Lean's native compiler. The kernel separately checks the modular constants and the 48-step residue trace. The theorem `bridge` proves by induction that such a trace yields exact least odd choices and the stated reductions. It uses `exit_of_residue` for the final two subtractions. Consequently `survivor_terminates` proves the outcome for $d_*$ without relying on native evaluation. The lemma `no_cancel` rules out the equation for the exceptional cancellation.
 - The lifting proofs, the analysis of series, and the proof that the search includes every genuine run use the mathematical arguments above. The two implementations agree on the survivor and use different sieves. They share the mathematical reduction. No end-to-end formal proof or external replication is claimed.
 
 ## 5. Outlook and sources

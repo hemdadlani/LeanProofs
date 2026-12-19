@@ -57,7 +57,7 @@ Start with one vertex for every label satisfying the listed constraints in the r
 
 For an even $M$, attach to each vertex the odd residue of its choice $q$ modulo $M$. Lift an arc by (1) for every eligible odd $q$ modulo $Mgb$. This covers all possibilities since adding $Mgb$ to $q$ preserves the test and the resulting residue of $s$. Compute the strongly connected components of this finite directed graph and number them in topological order. Keep a base arc if some lift stays inside one component.
 
-The essential property is a **rank**, a positive integer on each incident lifted vertex which never decreases along a lifted arc and increases strictly when the base arc is discarded. [recurrence43.cjs](recurrence43.cjs) checks this independently of the correctness of the component search by enumerating positive denominator representatives
+The essential property is a **rank**, a positive integer on each incident lifted vertex which never decreases along a lifted arc and increases strictly when the base arc is discarded. [recurrence43.cjs](../../experiments/OddGreedy/recurrence43.cjs) checks this independently of the correctness of the component search by enumerating positive denominator representatives
 $$
 d=3a-gb+2aj,\quad 0\le j<Mgb/2.
 $$
@@ -113,7 +113,7 @@ Thus a segment of 19 transitions is impossible, allowing up to nine steps to rea
 
 **E.** Start immediately after phase 5, where the numerator was 29. Let $y$ be the denominator now at phase 6. The next seven maps up to the next occurrence of 29 have composite $G$ with denominators prime to 29. The eighth step needs $G(y)\equiv-40\pmod{29}$. The roots are $2,5,9,15,21,27$. For every root $G'(y)\equiv0\pmod{29}$, so $G(y)\bmod29^2$ is independent of the lift. In every case $G(y)(G(y)+40)/29\equiv17\pmod{29}$, outside the root list. Two such full periods are impossible. A segment of 23 transitions suffices to contain them.
 
-Both checks are in [localTables.cjs](localTables.cjs) and [LocalCycles.lean](LocalCycles.lean). Breaking remaining V and E segments into singletons proves the decomposition. For example one can take $K=23\cdot2^9\prod(1+vM/2)$ with the product over all modulus tests and the vertex counts from the table. This is a coarse existence bound.
+Both checks are in [localTables.cjs](../../experiments/OddGreedy/localTables.cjs) and [LocalCycles.lean](../../lean/OddGreedy/LocalCycles.lean). Breaking remaining V and E segments into singletons proves the decomposition. For example one can take $K=23\cdot2^9\prod(1+vM/2)$ with the product over all modulus tests and the vertex counts from the table. This is a coarse existence bound.
 
 An infinite path gives an eventual cyclic tail since every stage has only finitely many rank increases and there are finitely many stages. For a primitive word repeated arbitrarily many times the bounded decomposition forces arbitrarily long common segments with some fixed row. Pass to one pair of starting phases among finitely many possibilities. Agreement for an entire common period implies the two infinite repetitions coincide. Each listed word is primitive by inspection. This proves the necessity in Theorem 1.
 
@@ -146,7 +146,7 @@ All ball data are given below as $p:(i,z,k)$. The superscript $+$ denotes forwar
 |J|$2:(1,25,9)$, $3:(0,1,1)^+$, $7:(0,3,1)^+$, $17:(4,2,1)$, $19:(2,5,1)$, $29:(0,15,1)$, $43:(6,5,1)$|
 |Z|$2:(0,1,1)^+$, $3:(0,0,1)^+$, $13:(0,2,1)$, $43:(1,6,1)$|
 
-The checks use [cycleWitnesses.cjs](cycleWitnesses.cjs) and [CycleBoxes.lean](CycleBoxes.lean). For instance, B at 2 starts at phase 3 with $7\bmod16$. The precisions after its eight steps are $7,6,9,8,9,5,6,1$. All steps map onto their indicated balls. In contrast, B at 23 starts at phase 0 with $1\bmod23$ and returns inside it.
+The checks use [cycleWitnesses.cjs](../../experiments/OddGreedy/cycleWitnesses.cjs) and [CycleBoxes.lean](../../lean/OddGreedy/CycleBoxes.lean). For instance, B at 2 starts at phase 3 with $7\bmod16$. The precisions after its eight steps are $7,6,9,8,9,5,6,1$. All steps map onto their indicated balls. In contrast, B at 23 starts at phase 0 with $1\bmod23$ and returns inside it.
 
 For $m$ periods use at least $m+2$ periods locally and restrict each solution to the same phase-zero segment including its endpoint. By the Chinese remainder theorem approximate the resulting local starts simultaneously by a positive integer $d$ as large as desired. At each prime a precision of $2+\sum v_p(ag)$ over the desired transitions suffices, because taking a difference under $f$ loses at most $v_p(ag)$ digits on integral arguments. This preserves every divisibility, parity and unit condition including the endpoint. The rational iterates and quotients are then integral at every prime, hence integers. Choose $d$ so the initial fraction is below $2/3$. Since $0<gb<2a$, the prescribed odd quotient is exactly the greedy choice, and the checked coprimality makes the cancellation exact. This proves Theorem 1.
 
@@ -256,17 +256,17 @@ Finally truncate a longer run at the stated test length $(1+R_0)^K(N_*+1)$. A de
 Run from the repository root in PowerShell with Node.js 20 and Lean 4.36.0. No additional JavaScript packages are needed.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/recurrence43.cjs | node -
-Get-Content -Raw OddGreedy/localTables.cjs | node -
-Get-Content -Raw OddGreedy/cycleWitnesses.cjs | node -
+Get-Content -Raw experiments/OddGreedy/recurrence43.cjs | node -
+Get-Content -Raw experiments/OddGreedy/localTables.cjs | node -
+Get-Content -Raw experiments/OddGreedy/cycleWitnesses.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/LocalCycles.lean
-.\.elan\bin\lean OddGreedy/CycleBoxes.lean
+.\.elan\bin\lean lean/OddGreedy/LocalCycles.lean
+.\.elan\bin\lean lean/OddGreedy/CycleBoxes.lean
 ~~~
 
-* [Graph search and rank check](recurrence43.cjs) uses quotient lifts to propose ranks and positive denominator lifts to check them. It contains both implementations in the same script. The graph has not been formalized in Lean.
-* [Local computations](localTables.cjs) and [Lean tables](LocalCycles.lean) check the exclusions and the simple and singular roots for the selected primes.
-* [Witness generator](cycleWitnesses.cjs) and [Lean ball checks](CycleBoxes.lean) verify the given local data. The latter also checks the noncoincidence at first critical returns used in §4.3. The JavaScript tables list those returns explicitly.
+* [Graph search and rank check](../../experiments/OddGreedy/recurrence43.cjs) uses quotient lifts to propose ranks and positive denominator lifts to check them. It contains both implementations in the same script. The graph has not been formalized in Lean.
+* [Local computations](../../experiments/OddGreedy/localTables.cjs) and [Lean tables](../../lean/OddGreedy/LocalCycles.lean) check the exclusions and the simple and singular roots for the selected primes.
+* [Witness generator](../../experiments/OddGreedy/cycleWitnesses.cjs) and [Lean ball checks](../../lean/OddGreedy/CycleBoxes.lean) verify the given local data. The latter also checks the noncoincidence at first critical returns used in §4.3. The JavaScript tables list those returns explicitly.
 * The Lean calculations use native evaluation and rely on the native compiler. The decomposition argument, passage from residue balls to rational examples and transfer of the counting bounds are prose proofs. There is no claim of external replication or peer review.
 
 The classification gives necessary conditions for nontermination, including for trajectories that are already very deep in the algorithm. It proves no positive integer follows V or E indefinitely. It leaves open the integer realization problem for each of the eight other words, as well as trajectories reaching at least 44 infinitely often. No claim is made that 43 is the maximum ceiling accessible by this method.
@@ -278,4 +278,3 @@ The classification gives necessary conditions for nontermination, including for 
 * Y. Yu, [Erdős Problem 282: A Modulo-Eight Law for Numerator-Pair Returns](https://aixiv.online/abs/2612.01527), [Zenodo preprint](https://zenodo.org/records/24765700), 3 December 2026. The abstract reports a restriction on pair returns when reduction factors are squares. The record describes AI-assisted work without human peer review. The computational arguments here make no use of its proof.
 
 Searches for the explicit periods, bounded odd greedy numerator sequences and periodic returns located no prior classification through 43. That negative search does not establish priority. The classification and quantitative extension should be treated as proposed results pending review.
-

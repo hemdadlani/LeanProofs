@@ -109,9 +109,9 @@ There are infinitely many eligible pairs. Take $A=7^u$ and $B=2\cdot13^v$. The f
 **Reproduction.** The adjacent files use Node.js 20.16.0 and Lean 4.36.0 with Std. From the repository root in PowerShell run
 
 ~~~powershell
-Get-Content -Raw OddGreedy/check.cjs | node -
+Get-Content -Raw experiments/OddGreedy/check.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Minimal.lean
+.\.elan\bin\lean lean/OddGreedy/Minimal.lean
 ~~~
 
 The JavaScript uses BigInt throughout the fraction arithmetic. The first engine follows (3) with decreasing modular precision. At each division by $g_i a_{i+1}$ it discards that factor from a modulus initially $(6\,\mathrm{odd}(A)\,\mathrm{odd}(B))^{L+1}$, sufficient for every division. The second engine takes the ceiling of the exact reciprocal, adjusts parity, subtracts and reduces by gcd. It checked six transitions for every six-test representative of all 26 pairs. For $(43,26)$ the 64 six-test classes modulo 1,048,061,274 in $q_0$ gave a smallest representative denominator of 1,883,554,593. This is a minimum for these stronger tests only.
@@ -186,7 +186,7 @@ The exponent is approximately 0.1843. The bound also applies to inputs passing t
 **Reproduction** from the repository root in PowerShell, using Node.js and no external packages
 
 ~~~powershell
-Get-Content OddGreedy/frontier.cjs,OddGreedy/audit.cjs | node -
+Get-Content experiments/OddGreedy/frontier.cjs,experiments/OddGreedy/audit.cjs | node -
 ~~~
 
 
@@ -254,9 +254,9 @@ The same proof works at any odd prime dividing either member of an eligible pair
 **Replication.** The script checks all 559 refinements of one root class at each depth $k=2$ through 6, using direct greedy subtraction modulo a decreasing precision budget. It also checks a CRT shift to a multiple of 2737 for every successful refinement. Each depth gave 516 qualifying residues, 86 per raw value, with two complete cancellations among the 86 raw 43 cases. This experiment samples root classes. The all-depth claim rests on the proof above.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/exits.cjs | node -
+Get-Content -Raw experiments/OddGreedy/exits.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Basins.lean
+.\.elan\bin\lean lean/OddGreedy/Basins.lean
 ~~~
 
 ## 11. A sharp ceiling for long runs
@@ -351,10 +351,10 @@ The denominator at the last displayed 8 already has 1,047 decimal digits. The co
 Reproduce the certificate and examples in PowerShell from the repository root.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/ceiling.cjs | node -
-Get-Content -Raw OddGreedy/blocks.cjs | node -
+Get-Content -Raw experiments/OddGreedy/ceiling.cjs | node -
+Get-Content -Raw experiments/OddGreedy/blocks.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Segments.lean
+.\.elan\bin\lean lean/OddGreedy/Segments.lean
 ~~~
 
 The threshold concerns arbitrarily long finite runs. Whether one positive integer realizes the word forever is unresolved here. In particular, the same finite-to-infinite gap seen with 43 and 26 occurs already with ceiling 16. Targeted searches for bounded numerators, periodic odd greedy expansions and the specific word did not locate this threshold. The literature search is incomplete and no claim of priority is made.
@@ -438,11 +438,11 @@ These conclusions refer to uncancelled copies, including the forced interior fro
 ### Reproduction for §§12–13
 
 ~~~powershell
-Get-Content -Raw OddGreedy/maxima.cjs | node -
-Get-Content -Raw OddGreedy/quotientAudit.cjs | node -
+Get-Content -Raw experiments/OddGreedy/maxima.cjs | node -
+Get-Content -Raw experiments/OddGreedy/quotientAudit.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Seventeen.lean
-.\.elan\bin\lean OddGreedy/Segments.lean
+.\.elan\bin\lean lean/OddGreedy/Seventeen.lean
+.\.elan\bin\lean lean/OddGreedy/Segments.lean
 ~~~
 
 
@@ -528,10 +528,10 @@ The two results isolate different obstacles. Even an orbit with unbounded excurs
 ### Reproduction for §§14–15
 
 ~~~powershell
-Get-Content -Raw OddGreedy/quarter.cjs | node -
-Get-Content -Raw OddGreedy/windows.cjs | node -
+Get-Content -Raw experiments/OddGreedy/quarter.cjs | node -
+Get-Content -Raw experiments/OddGreedy/windows.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Quarter.lean
+.\.elan\bin\lean lean/OddGreedy/Quarter.lean
 ~~~
 
 
@@ -615,9 +615,9 @@ Overlap.lean proves the accounting identity, divisibility of the remainder denom
 
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Overlap.lean
-Get-Content -Raw OddGreedy/primeChecks.cjs | node -
-Get-Content -Raw OddGreedy/blocks.cjs | node -
+.\.elan\bin\lean lean/OddGreedy/Overlap.lean
+Get-Content -Raw experiments/OddGreedy/primeChecks.cjs | node -
+Get-Content -Raw experiments/OddGreedy/blocks.cjs | node -
 ~~~
 
 
@@ -671,7 +671,7 @@ Use the residue sets of §14.1. Replace the initial score by 7 and the upper lim
 |Checks with all successor sets nonempty|78,554|
 |Uncovered successors|0|
 
-The [closure checker](quarter.cjs) uses the actual cyclic pairs of $W$ while the generator uses membership of both endpoints in the four-letter alphabet. The parity test makes these equivalent. The arithmetic checks use the two residue conventions of §14.2. The search guards reject overflow of their bounds.
+The [closure checker](../../experiments/OddGreedy/quarter.cjs) uses the actual cyclic pairs of $W$ while the generator uses membership of both endpoints in the four-letter alphabet. The parity test makes these equivalent. The arithmetic checks use the two residue conventions of §14.2. The search guards reject overflow of their bounds.
 
 ### 21.2. Sharpness and equality
 
@@ -687,7 +687,7 @@ Its initial 33 numerators are
 
 The factors are 47 on $51\to2$, 7 on the final $13\to2$, and one elsewhere. This gives $(L,H,E)=(33,4,32)$, attaining both (7) and the original $L-4H=17$. The next numerator must be 1 by §21.3. Each input starting with this word therefore terminates in exactly 34 greedy subtractions.
 
-The [exact witness check](stabilityWitness.cjs) starts with the modulus
+The [exact witness check](../../experiments/OddGreedy/stabilityWitness.cjs) starts with the modulus
 $$
 M=(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot47)\prod_{i=0}^{31}a_i g_i
 =1391046396226910190742859195351040000000.
@@ -708,7 +708,7 @@ For the first path exhaust $d$ modulo $5^7=78125$ and for the second exhaust $d$
 
 Write $a,b$ for the last two numerators of the zero prefix. Its last term must have negative increment. Thus $b\ge16$, and since it precedes 12 it is odd, hence at least 17. Its incoming edge is exceptional. The score immediately before it is exactly 17. The first term by itself cannot score zero, so $a$ exists. Starting immediately after the previous zero, or at the original start if there was none, the partial sums up to $a$ are positive. The initial bonus can only raise them. Some box therefore covers $a$ at score at least 17. A larger bound is impossible. It would give a positive bound after $b$ and then cover the whole suffix at a final bound greater than 135. Thus the box has score exactly 17, $a\le194$, and $17\le b<388$.
 
-The final test in [quarter.cjs](quarter.cjs) pulls full sets of residues at the last letter of the displayed word back to its first 12. To pull back over $(a,b,g)$, enumerate odd $q=3,5,\ldots,mg+1$ for each modulus. Retain $d=aq-gb\bmod m$ if $e=(aq-gb)q/g$ is integral, belongs to the target set modulo $m$, and $\gcd(e,\gcd(m,b))=1$. By §14.2 this includes every possible input residue. Pulling back once more over all labels from a possible $b$ to 12 leaves 84 labels with nonempty sets for all moduli. Pulling back again to $a$ and intersecting with the score-17 boxes gives **zero** matches having every intersection nonempty. This excludes the zero prefix and completes the classification.
+The final test in [quarter.cjs](../../experiments/OddGreedy/quarter.cjs) pulls full sets of residues at the last letter of the displayed word back to its first 12. To pull back over $(a,b,g)$, enumerate odd $q=3,5,\ldots,mg+1$ for each modulus. Retain $d=aq-gb\bmod m$ if $e=(aq-gb)q/g$ is integral, belongs to the target set modulo $m$, and $\gcd(e,\gcd(m,b))=1$. By §14.2 this includes every possible input residue. Pulling back once more over all labels from a possible $b$ to 12 leaves 84 labels with nonempty sets for all moduli. Pulling back again to $a$ and intersecting with the score-17 boxes gives **zero** matches having every intersection nonempty. This excludes the zero prefix and completes the classification.
 
 #### The least witness and exact density
 
@@ -722,7 +722,7 @@ $$
 $$
 This uses all integers as the ambient set, before conditioning on oddness or reduction.
 
-Here are the local tests from [stabilityWitness.cjs](stabilityWitness.cjs). At each prime $p$, require the denominator to be a unit when $p\mid a$, as well as at 2. Require $d+gb$ to be divisible by the $p$-part of $a$ and at 2 require the quotient to be odd. Require $d(d+gb)$ to be divisible by the $p$-part of $ag$, update the denominator by the rational map, and require reduction through the last output. These conditions are sufficient together. They ensure both quotients are integers, greedy selection by $0<gb<2a$, and the exact cancellation since the output denominator is coprime to $b$. Only the primes in the table divide any $2agb$.
+Here are the local tests from [stabilityWitness.cjs](../../experiments/OddGreedy/stabilityWitness.cjs). At each prime $p$, require the denominator to be a unit when $p\mid a$, as well as at 2. Require $d+gb$ to be divisible by the $p$-part of $a$ and at 2 require the quotient to be odd. Require $d(d+gb)$ to be divisible by the $p$-part of $ag$, update the denominator by the rational map, and require reduction through the last output. These conditions are sufficient together. They ensure both quotients are integers, greedy selection by $0<gb<2a$, and the exact cancellation since the output denominator is coprime to $b$. Only the primes in the table divide any $2agb$.
 
 To justify the precision, let $v_i=v_p(a_i g_i)$ and let $\delta_i$ equal one when $p=2$ and $a_{i+1}$ is even, zero otherwise. Two inputs $x,y$ following the same label give a difference with numerator $(x-y)(x+y+g_i a_{i+1})$. At 2 the second factor is even in the indicated case because both inputs are odd. The loss of digits is at most $v_i-\delta_i$. Thus one can start at precision
 $$
@@ -743,7 +743,7 @@ At each step this leaves the required digits for divisibility and parity, and at
 
 The Chinese remainder theorem gives the claimed density by multiplying the last two columns separately. Combining the reduced tests at $2,3,5,13,17$ gives 4,096 classes modulo 142,859,925,000. Testing the least nonnegative representatives against the remaining conditions gives 22 solutions in that first period of the five tests. The least is the integer displayed above. All 22 were rechecked by the full greedy computation with shrinking precision.
 
-**Independent minimum check.** [Sharpness.lean](Sharpness.lean) first checks the smaller witness by kernel reduction. Its separate search uses just the necessary conditions $d\equiv7\bmod24$ from the first transition and the full tests at 5 and 13. It tracks a residue as $x/y$ with $y$ a unit, replacing it by
+**Independent minimum check.** [Sharpness.lean](../../lean/OddGreedy/Sharpness.lean) first checks the smaller witness by kernel reduction. Its separate search uses just the necessary conditions $d\equiv7\bmod24$ from the first transition and the full tests at 5 and 13. It tracks a residue as $x/y$ with $y$ a unit, replacing it by
 $$
 \frac{x((x+g b y)/v)}{y^2(ag/v)}
 $$
@@ -767,7 +767,7 @@ For a block with positive total score, discard the prefix through its last parti
 
 For $0\le k\le3$, take the first $33-k$ terms of the equality example. Each omitted term decreases the left side by seven. For $4\le k\le17$, the first 16 terms have $H=0$, $E=15$ and leave 17 further nonunit terms. Thus **111 is sharp even with any prescribed continuation length from four through seventeen**. This example gives no sharpness claim for an infinite continuation.
 
-For the unweighted certificate of §14, [the checker](quarter.cjs) also verifies that every score-17 box has numerator 2. The same last-minimum argument implies any block with $L-4H=17$ ends at 2. Another nonunit numerator would then have to be 3, contradicting §14 on the extended block. Therefore $L-4H\le16$ whenever even one further nonunit term follows. The first 16 terms above attain this. Both equality cases from §21.2 and §14 necessarily go next to a unit fraction.
+For the unweighted certificate of §14, [the checker](../../experiments/OddGreedy/quarter.cjs) also verifies that every score-17 box has numerator 2. The same last-minimum argument implies any block with $L-4H=17$ ends at 2. Another nonunit numerator would then have to be 3, contradicting §14 on the extended block. Therefore $L-4H\le16$ whenever even one further nonunit term follows. The first 16 terms above attain this. Both equality cases from §21.2 and §14 necessarily go next to a unit fraction.
 
 Combining the bounds, **in every block followed by at least four nonunit terms** we have
 $$
@@ -791,17 +791,17 @@ This stability result does not force an infinite trajectory of frequency $1/4$ t
 Run the following commands from the repository root. The finite cover computation can take several minutes.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/quarter.cjs | node -
-Get-Content -Raw OddGreedy/stabilityWitness.cjs | node -
+Get-Content -Raw experiments/OddGreedy/quarter.cjs | node -
+Get-Content -Raw experiments/OddGreedy/stabilityWitness.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/Quarter.lean
-.\.elan\bin\lean OddGreedy/Sharpness.lean
-.\.elan\bin\lean OddGreedy/CoverArgument.lean
+.\.elan\bin\lean lean/OddGreedy/Quarter.lean
+.\.elan\bin\lean lean/OddGreedy/Sharpness.lean
+.\.elan\bin\lean lean/OddGreedy/CoverArgument.lean
 ~~~
 
-[Quarter.lean](Quarter.lean) verifies the two finite cover checks by native evaluation. [CoverArgument.lean](CoverArgument.lean) proves the score induction in the Lean kernel assuming initial coverage and closure. Its proof restarts whenever the sum is nonpositive. Connecting those abstract hypotheses to the computed boxes still uses the mathematical argument in §§14.1–14.2.
+[Quarter.lean](../../lean/OddGreedy/Quarter.lean) verifies the two finite cover checks by native evaluation. [CoverArgument.lean](../../lean/OddGreedy/CoverArgument.lean) proves the score induction in the Lean kernel assuming initial coverage and closure. Its proof restarts whenever the sum is nonpositive. Connecting those abstract hypotheses to the computed boxes still uses the mathematical argument in §§14.1–14.2.
 
-[Sharpness.lean](Sharpness.lean) checks both witnesses by kernel reduction and verifies the two prime-power exclusions and the minimum search by native evaluation. Native evaluation trusts the compiler. The backward search, the zero-prefix computation, the full density table and the continuation table are JavaScript checks. No full formalization or external replication is claimed. Searches for results on periodic numerator sequences and lower frequencies in the odd greedy algorithm found no matching stability statement. Novelty remains uncertain.
+[Sharpness.lean](../../lean/OddGreedy/Sharpness.lean) checks both witnesses by kernel reduction and verifies the two prime-power exclusions and the minimum search by native evaluation. Native evaluation trusts the compiler. The backward search, the zero-prefix computation, the full density table and the continuation table are JavaScript checks. No full formalization or external replication is claimed. Searches for results on periodic numerator sequences and lower frequencies in the odd greedy algorithm found no matching stability statement. Novelty remains uncertain.
 
 ## 22. Counting near-extremal blocks with no numerator ceiling
 
@@ -848,7 +848,7 @@ The same method applies to all eight patterns of §20 with the specified treatme
 
 For an eligible prime, track $-d_i/a_i$ modulo $p$. The update is a quadratic fixing zero, and $p\mid q_j$ forces the first zero at time $j+1$. The paper bounds the number of reachable states using the images of successive quadratic maps. Its asymptotic argument invokes [Juul's finite-field image theorem](https://arxiv.org/abs/1706.07458) after proving a condition on the critical values for these specific maps.
 
-Two [graph computations](primeDelay.cjs) give an exact cutoff. For W, the last possible step for any eligible prime up to 10,000 is 751, attained at $p=9949$ for a suitable starting phase. [Lean](PrimeDelay.lean) verifies the finite inputs to the general bounds. The cutoff is a JavaScript computation and the asymptotic argument is a prose proof. The result permits arbitrarily long finite runs and leaves the existence of a fixed denominator for an infinite run open.
+Two [graph computations](../../experiments/OddGreedy/primeDelay.cjs) give an exact cutoff. For W, the last possible step for any eligible prime up to 10,000 is 751, attained at $p=9949$ for a suitable starting phase. [Lean](../../lean/OddGreedy/PrimeDelay.lean) verifies the finite inputs to the general bounds. The cutoff is a JavaScript computation and the asymptotic argument is a prose proof. The result permits arbitrarily long finite runs and leaves the existence of a fixed denominator for an infinite run open.
 
 ## 24. Integrality and six complete periods
 
@@ -860,7 +860,7 @@ with $U_i/V_i$ in lowest terms. For every $t\ge1$ one can arrange $8t+1$ genuine
 
 For bounded integer weights $c_i$, the paper proves that $\sum_i c_i/U_i$ is rational if and only if $c_i/V_i$ is eventually constant. In particular, an infinite repetition exists if and only if $\sum_i 1/U_i$ is rational for some odd $d>12$. This is a reformulation. The uniform irrationality question remains unresolved.
 
-Two searches exclude 49 transitions of $W$ from $8/d$ at phase zero for odd $12<d\le10^{29}$. Only $d=28884359134893534944640755037$ gives 48 uncancelled transitions in that range. The Lean kernel verifies its exact choices and subsequent termination. The enumeration uses both [JavaScript](sixBlocks.cjs) and [Lean native evaluation](SixBlocks.lean). The [proof of coverage and reproducibility details](PrimeTest.md#4-six-periods-and-the-first-failure) give the scope of each check.
+Two searches exclude 49 transitions of $W$ from $8/d$ at phase zero for odd $12<d\le10^{29}$. Only $d=28884359134893534944640755037$ gives 48 uncancelled transitions in that range. The Lean kernel verifies its exact choices and subsequent termination. The enumeration uses both [JavaScript](../../experiments/OddGreedy/sixBlocks.cjs) and [Lean native evaluation](../../lean/OddGreedy/SixBlocks.lean). The [proof of coverage and reproducibility details](PrimeTest.md#4-six-periods-and-the-first-failure) give the scope of each check.
 
 ## 25. Two products of choices and a sharp 13-step test
 
@@ -889,7 +889,7 @@ Here is one way to reproduce the table. Work from $q_i$ modulo $p^k$. Divide the
 - Starting from $q_5\bmod121$, run through index 11, testing divisibility at 8 and retaining $q_{12}\not\equiv0\bmod11$. This gives the possibilities for $B\bmod11$. If $B^{10}\equiv1\bmod121$, then $q_5\not\equiv1\bmod11$.
 - Starting from $q_3\bmod121$, run through index 4. With $A\equiv2\bmod11$, a failure $A^{10}\equiv1\bmod121$ forces $q_5\equiv1\bmod11$. Thus both failures cannot occur together.
 
-The theorem `PairProducts.pair_products` in [PairProducts.lean](PairProducts.lean) proves the table from the exact update equations and final unit condition in the Lean kernel. No restriction on the size of the initial denominator is used.
+The theorem `PairProducts.pair_products` in [PairProducts.lean](../../lean/OddGreedy/PairProducts.lean) proves the table from the exact update equations and final unit condition in the Lean kernel. No restriction on the size of the initial denominator is used.
 
 **From the table to all powers.** The residues 2 and 7 have order 10 modulo 11, and 6 has order 12 modulo 13. A primitive root $g$ modulo an odd prime $p$ remains primitive modulo every $p^k$ if $g^{p-1}\not\equiv1\bmod p^2$. Indeed, raising $1+cp^j$ with $p\nmid c$, $j\ge1$, to the power $p$ increases the valuation of its difference from 1 by exactly one, by the binomial theorem. Thus the order multiplies by $p$ at each lift. See also [Jan Snellman, *Number Theory, Lecture 5*](https://courses.mai.liu.se/GU/TATA54/Lectures/lecture5.pdf).
 
@@ -903,19 +903,19 @@ d=56723619308893+2^{22}143^4 t,\qquad t=0,1,2,\ldots.
 $$
 In the first 12 divisions the total possible digit losses at 2, 11 and 13 are respectively 21, 3 and 3. The displayed modulus therefore retains parity and the required unit tests throughout. The first seven divisions cost only two digits at 11, so both products are preserved modulo 121. The loss bound follows by subtracting the two updates $x(x+b)/a$ as in §11.2. On these 13 transitions the only possible cancellation within $W$ would be on $13\to8$ followed by $8\to11$, already ruled out in [§4 of the follow-up paper](PrimeTest.md). Thus allowing reductions gives no escape.
 
-**Independent check.** [pairProducts.cjs](pairProducts.cjs) follows the denominator recurrence over all starting residues modulo $11^4$ and $13^4$. It finds 112 and 104 passing local starts respectively, with 28 and 4 distinct ordered pairs of product residues modulo the corresponding prime square. It checks generation modulo 143 and uses full integer greedy subtraction on the boundary examples. For $d=23831084131677$ the run completes 13 transitions with $(A,B)\equiv(13,112)\bmod121$, illustrating why the proof allows either product to lift at 11.
+**Independent check.** [pairProducts.cjs](../../experiments/OddGreedy/pairProducts.cjs) follows the denominator recurrence over all starting residues modulo $11^4$ and $13^4$. It finds 112 and 104 passing local starts respectively, with 28 and 4 distinct ordered pairs of product residues modulo the corresponding prime square. It checks generation modulo 143 and uses full integer greedy subtraction on the boundary examples. For $d=23831084131677$ the run completes 13 transitions with $(A,B)\equiv(13,112)\bmod121$, illustrating why the proof allows either product to lift at 11.
 
 ~~~powershell
-Get-Content -Raw OddGreedy/pairProducts.cjs | node -
+Get-Content -Raw experiments/OddGreedy/pairProducts.cjs | node -
 $env:ELAN_HOME="$PWD\.elan"
-.\.elan\bin\lean OddGreedy/PairProducts.lean
+.\.elan\bin\lean lean/OddGreedy/PairProducts.lean
 ~~~
 
 The group argument and the infinite family are written proofs. This local restriction holds in every sufficiently long run of $W$. It does not force a failure on an infinite run, and it makes no assertion that the trajectory itself visits every residue.
 
 ## 26. What overlapping 13-step windows can rule out
 
-The [paper on overlapping windows](ProductRuns.md) classifies the pair $(A,B)$ of §25 modulo $11^2 13^2$. Of 112 types possible in a 13-step window, 32 allow the next prescribed step. **Every finite ordering of the 32 continuing types occurs.** A single [constructed denominator](productStart.txt) gives at least 8,206 genuine transitions from $8/d$ and visits all 1,024 ordered pairs. In an infinite run the observations $A\bmod169$ and $B\bmod121$ would nevertheless each have to be nonperiodic on every tail. Agreement across $t$ consecutive periods forces the corresponding denominators at phase 3 to agree modulo $13^{2t+1}$ and $11^{2t+1}$ respectively.
+The [paper on overlapping windows](ProductRuns.md) classifies the pair $(A,B)$ of §25 modulo $11^2 13^2$. Of 112 types possible in a 13-step window, 32 allow the next prescribed step. **Every finite ordering of the 32 continuing types occurs.** A single [constructed denominator](../../lean/OddGreedy/productStart.txt) gives at least 8,206 genuine transitions from $8/d$ and visits all 1,024 ordered pairs. In an infinite run the observations $A\bmod169$ and $B\bmod121$ would nevertheless each have to be nonperiodic on every tail. Agreement across $t$ consecutive periods forces the corresponding denominators at phase 3 to agree modulo $13^{2t+1}$ and $11^{2t+1}$ respectively.
 
 There is a second way to test the indefinite repetition question. Let $P=F_{10}\circ\cdots\circ F_3$ be the eight prescribed rational maps starting at the first 13, where $F_i(x)=x(x+a_{i+1})/a_i$. Define
 $$
@@ -923,7 +923,7 @@ T(z)=\frac{P(205+286z)-205}{286}.
 $$
 For nonnegative integer $z$, once an iterate of $T$ leaves the integers no later iterate can be an integer. Infinite repetition of $W$ is equivalent to infinitely many integer iterates for one such $z$. An isolated integral endpoint can conceal an even denominator in the last period. The proof shows why that failure cannot occur in any earlier period. We have not ruled out an orbit consisting entirely of integers.
 
-[Lean](ProductRuns.lean) checks the tables and the abstract induction. The [independent native replay](ProductWitness.lean) checks the long witness through the adjacent-choice equations. The [paper](ProductRuns.md#4-verification-and-limitations) gives the written proofs, the exact scope of verification and reproduction commands.
+[Lean](../../lean/OddGreedy/ProductRuns.lean) checks the tables and the abstract induction. The [independent native replay](../../lean/OddGreedy/ProductWitness.lean) checks the long witness through the adjacent-choice equations. The [paper](ProductRuns.md#4-verification-and-limitations) gives the written proofs, the exact scope of verification and reproduction commands.
 
 ## 27. Square divisibility and the seventh iterate
 
@@ -937,7 +937,7 @@ L_i=\frac{D_{i+8}+a_i q_i}{q_i^2}.
 $$
 Outside a fixed finite set, the primes dividing these integers occur in exactly one $L_i$ and never in a greedy choice in the run. Counting prime powers, their product has logarithm $(254+o(1))\log D_i$ along long finite prefixes. The proof uses a [theorem of Bugeaud, Evertse and Győry](https://arxiv.org/abs/1708.08290) and gives no explicit threshold.
 
-Two exhaustive searches found five nonnegative $z\le5\cdot10^{32}$ for which $T^7(z)$ is integral. All five fail at $T^8(z)$. This concerns starts $13/(205+286z)$. [Lean](PolynomialSteps.lean) checks both divisibility results under their update hypotheses and the five individual computations. The interval coverage uses the [JavaScript search](polynomialSearch.cjs), [C audit](polynomialAudit.c) and written proof. The existence of an unrestricted infinite orbit remains open.
+Two exhaustive searches found five nonnegative $z\le5\cdot10^{32}$ for which $T^7(z)$ is integral. All five fail at $T^8(z)$. This concerns starts $13/(205+286z)$. [Lean](../../lean/OddGreedy/PolynomialSteps.lean) checks both divisibility results under their update hypotheses and the five individual computations. The interval coverage uses the [JavaScript search](../../experiments/OddGreedy/polynomialSearch.cjs), [C audit](../../experiments/OddGreedy/polynomialAudit.c) and written proof. The existence of an unrestricted infinite orbit remains open.
 
 ## 28. Comparing the two prime products
 
@@ -947,7 +947,7 @@ Their relative sizes carry more information. For $C_i=\prod_{j=0}^7 a_{i+j}^{2^{
 $$
 R_i=\frac{a_i^{256}A_i^{254}}{C_iB_i}.
 $$
-An infinite genuine repetition forces $R_i>1$ for all $i$. From the first failure of a denominator to be a unit at $2,11$ or $13$, every 128 consecutive ratio indices contain a value below $2^{-80}$. Eventually every eight consecutive indices do. The [proof](PrimeGap.md) gives a sharp limiting constant. [Lean](PrimeGap.lean) proves the integer inequality behind the genuine-run bound and checks the finite reductions. [JavaScript](primeGap.cjs) tests exact examples. Forcing even one such low value for every ordinary start is still open.
+An infinite genuine repetition forces $R_i>1$ for all $i$. From the first failure of a denominator to be a unit at $2,11$ or $13$, every 128 consecutive ratio indices contain a value below $2^{-80}$. Eventually every eight consecutive indices do. The [proof](PrimeGap.md) gives a sharp limiting constant. [Lean](../../lean/OddGreedy/PrimeGap.lean) proves the integer inequality behind the genuine-run bound and checks the finite reductions. [JavaScript](../../experiments/OddGreedy/primeGap.cjs) tests exact examples. Forcing even one such low value for every ordinary start is still open.
 
 ## 29. How many starts can avoid a low ratio?
 
@@ -957,11 +957,11 @@ $$
 $$
 The [proof](Fourier13.md) counts all starts satisfying a necessary condition modulo powers of 13. The two inverse branches have normalized derivatives whose quotients separate after a calculation modulo $13^3$. Combining this with a moment estimate gives Fourier decay and a small improvement over the exponent $\log_{13}2=0.270238\ldots$ from counting branches alone.
 
-Combining the interval search of §27 with §28 also gives $R_i<2^{-80}$ for some $i\le186$ for every integer $0\le z\le5\cdot10^{32}$. [Lean](Fourier13.lean) checks the five individual candidates and the finite certificates for the Fourier argument. [JavaScript](fourier13.cjs) compares the tree with direct iteration. The analytic argument remains a written proof. A single exceptional integer would suffice for infinite repetition, and the count still allows one.
+Combining the interval search of §27 with §28 also gives $R_i<2^{-80}$ for some $i\le186$ for every integer $0\le z\le5\cdot10^{32}$. [Lean](../../lean/OddGreedy/Fourier13.lean) checks the five individual candidates and the finite certificates for the Fourier argument. [JavaScript](../../experiments/OddGreedy/fourier13.cjs) compares the tree with direct iteration. The analytic argument remains a written proof. A single exceptional integer would suffice for infinite repetition, and the count still allows one.
 
 ## 30. Joint restrictions at 2, 11 and 13
 
-The [joint search and counting argument](JointPrimes.md) excludes every $0\le z\le10^{38}$ at the checkpoint $D_0=205+286z$. A local condition fails by index 85, so §28 forces $R_i<2^{-80}$ by index 212. The [forward search](jointSieve.c) and [backward audit](jointAudit.c) agree on the 431,992,247 preliminary matches, all intermediate counts and the exact list of 59 finalists. [Lean](JointPrimes.lean) separately checks all 59 at each prime. Exhaustive coverage relies on the C programs and the written proof.
+The [joint search and counting argument](JointPrimes.md) excludes every $0\le z\le10^{38}$ at the checkpoint $D_0=205+286z$. A local condition fails by index 85, so §28 forces $R_i<2^{-80}$ by index 212. The [forward search](../../experiments/OddGreedy/jointSieve.c) and [backward audit](../../experiments/OddGreedy/jointAudit.c) agree on the 431,992,247 preliminary matches, all intermediate counts and the exact list of 59 finalists. [Lean](../../lean/OddGreedy/JointPrimes.lean) separately checks all 59 at each prime. Exhaustive coverage relies on the C programs and the written proof.
 
 In any interval of $X\ge2$ starts, at most $300X^{0.26960}$ can avoid a ratio below $2^{-80}$ through index $4\lceil\log_{13}X\rceil+138$. The exponent improves slightly on §29 while the constant increases. Every finite collection of compatible local choices still has ordinary integer representatives. We have no proof that all infinite branches require unbounded representatives.
 
@@ -984,4 +984,4 @@ Defining $G_0$ by the same quadratic, $G_{s+1}\mid G_s$ for every $s\ge0$. Exact
 
 In $0\le z\le10^{38}$, [two exhaustive enumerations](ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) find exactly eight starts with $G_8=2288$. None has $G_9=2288$. Every start passing through index 67 is among the eight. Six fail at 66 and two at 68. Thus the sharp maximum first failure index is **68**, improving 85 in §30 and giving a low ratio by index 195. The sharp maximum first divisibility index is **60**. Lean checks the eight starts. Coverage of the interval relies on the C searches and the written argument.
 
-A different comparison fixes $i$ and doubles $s$. For a surviving prime $p$, the inequality $v_p(U_{i,2s})<v_p(U_{i,s})$ must occur somewhere in every four periods at 2 and 13 using $s\in\{1,2\}$, and every ten periods at 11 using $s\in\{1,2,4\}$. After failure at $p$ these losses eventually cease at every lag. [Lean](ReturnGcd.lean) proves the integer gcd argument on genuine segments, the binary return check and the combinatorial bounds under their local hypotheses. [JavaScript](returnGcd.cjs) tests the identities and the necessity of lag 4 at 11. The [proof and limitations](ReturnGcd.md) explain why forcing a first decrease of the triple for every integer is still open.
+A different comparison fixes $i$ and doubles $s$. For a surviving prime $p$, the inequality $v_p(U_{i,2s})<v_p(U_{i,s})$ must occur somewhere in every four periods at 2 and 13 using $s\in\{1,2\}$, and every ten periods at 11 using $s\in\{1,2,4\}$. After failure at $p$ these losses eventually cease at every lag. [Lean](../../lean/OddGreedy/ReturnGcd.lean) proves the integer gcd argument on genuine segments, the binary return check and the combinatorial bounds under their local hypotheses. [JavaScript](../../experiments/OddGreedy/returnGcd.cjs) tests the identities and the necessity of lag 4 at 11. The [proof and limitations](ReturnGcd.md) explain why forcing a first decrease of the triple for every integer is still open.
