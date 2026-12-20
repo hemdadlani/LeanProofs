@@ -49,7 +49,7 @@ The denominators can grow too large to write out after only a few steps. Many sc
 | [primeChecks.cjs](OddGreedy/primeChecks.cjs) | Traces small fractions to test identities about cancellation and prime factors shared by denominators. |
 | [primeDelay.cjs](OddGreedy/primeDelay.cjs) | Finds the last possible appearance of each eligible prime up to 10,000 in the chosen denominators of each repeating pattern. It also checks a 12-step example by direct subtraction. |
 | [rationalContinuation.cjs](OddGreedy/rationalContinuation.cjs) | Builds genuine prefixes up to 401 steps long, then shows how the prescribed choices can become fractions while their numerators still obey the prime bounds. |
-| [sixBlocks.cjs](OddGreedy/sixBlocks.cjs) | Searches odd $12<d\le10^{29}$ for six uncancelled periods from $8/d$. It finds one start and checks the residue that forces it to exit. |
+| [sixBlocks.cjs](OddGreedy/sixBlocks.cjs) | Searches odd $`12<d\le10^{29}`$ for six uncancelled periods from $8/d$. It finds one start and checks the residue that forces it to exit. |
 | [pairProducts.cjs](OddGreedy/pairProducts.cjs) | Checks two products of choices modulo powers of 11 and 13 using the denominator recurrence. It also tests the 12-step and 13-step examples by exact subtraction. |
 | [productRuns.cjs](OddGreedy/productRuns.cjs) | Tests overlapping 13-step windows and builds a single fraction whose expansion visits all 1,024 ordered pairs of continuing types. [ProductWitness.lean](../lean/OddGreedy/ProductWitness.lean) independently replays the example. |
 | [checkpoint.cjs](OddGreedy/checkpoint.cjs) | Enumerates one and two periods of the polynomial test, including the case in which an even denominator becomes odd again on the final step. |

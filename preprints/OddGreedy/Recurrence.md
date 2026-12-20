@@ -10,7 +10,7 @@ For the odd greedy Egyptian fraction algorithm, we give a computer-assisted clas
 
 ## 1. Problem and results
 
-Given a reduced positive remainder $a/d<2/3$ with $d$ odd, choose the least odd $q$ with $aq\ge d$ and subtract $1/q$. Below $2/3$ this agrees with the distinct greedy rule started afresh. We work with the ordinary rule, which is also the eventual rule for a nonterminating distinct expansion, as explained in [§11 of the report](report.md). [Erdős problem 282](https://www.erdosproblems.com/282) asks whether the odd algorithm always stops.
+Given a reduced positive remainder $`a/d<2/3`$ with $d$ odd, choose the least odd $q$ with $aq\ge d$ and subtract $1/q$. Below $2/3$ this agrees with the distinct greedy rule started afresh. We work with the ordinary rule, which is also the eventual rule for a nonterminating distinct expansion, as explained in [§11 of the report](report.md). [Erdős problem 282](https://www.erdosproblems.com/282) asks whether the odd algorithm always stops.
 
 We call a finite word primitive if it is not a repetition of a shorter word. A repetition of length $m$ here means $m$ complete periods, including the transition back to the first numerator. The **labels** in the table specify cancellation on each transition as well as the reduced numerators.
 
@@ -28,27 +28,27 @@ We call a finite word primitive if it is not a repetition of a shorter word. A r
 **Theorem 1 (classification).**
 
 1. For every word above and every $m\ge1$, infinitely many reduced inputs realize $m$ periods with the indicated factors.
-2. There is an absolute constant $K$ such that any finite block whose reduced numerators stay in $[2,43]$ has its transition labels partitioned into at most $K$ contiguous pieces. Each piece is either a single transition or a segment of a repetition of one row of the table.
+2. There is an absolute constant $K$ such that any finite block whose reduced numerators stay in $`[2,43]`$ has its transition labels partitioned into at most $K$ contiguous pieces. Each piece is either a single transition or a segment of a repetition of one row of the table.
 3. The table is exhaustive up to rotation for primitive numerator words in this range admitting arbitrarily many repetitions, even if the factors are unspecified. An infinite trajectory eventually staying in this range must have one of the indicated eventual labelled tails.
 
 Thus if a nonterminating trajectory has numerator limsup below 44, the only possible values are $16,34,37,40,43$. In particular 34 is the first ceiling after 16 to permit a new primitive repeating word. All seven uncancelled periods have length eight. This is consistent with the pair-return congruence reported in [Yi Yu's December 2026 preprint](https://aixiv.online/abs/2612.01527). The proof below does not rely on that preprint.
 
-**Theorem 2 (sparsity).** Write $\beta=\log_{19}8=0.7062267400\ldots$. There are absolute constants $C_0,C_1,K'$ such that in any interval of $X\ge2$ consecutive integers, at most
-$$
+**Theorem 2 (sparsity).** Write $\beta=\log_{19}8=0.7062267400\ldots$. There are absolute constants $`C_0,C_1,K'`$ such that in any interval of $X\ge2$ consecutive integers, at most
+```math
 C_1 X^\beta (1+\log X)^{K'}
-$$
-denominators start a run staying in $[2,43]$ for at least $\lceil C_0(1+\log X)\rceil$ transitions. We allow any of the 42 possible initial numerators and require reduced inputs below $2/3$. The bound also applies to infinite confinement **from the start**. The stronger exponent from the [earlier note](Sparsity.md) still applies to ceiling 31. The new bound handles a larger alphabet. We make no density claim for a union over arbitrary, unbounded entry times from outside the alphabet.
+```
+denominators start a run staying in $`[2,43]`$ for at least $\lceil C_0(1+\log X)\rceil$ transitions. We allow any of the 42 possible initial numerators and require reduced inputs below $2/3$. The bound also applies to infinite confinement **from the start**. The stronger exponent from the [earlier note](Sparsity.md) still applies to ceiling 31. The new bound handles a larger alphabet. We make no density claim for a union over arbitrary, unbounded entry times from outside the alphabet.
 
 ## 2. Transition graphs and a finite decomposition
 
-Put $r=aq-d$, $g=\gcd(r,dq)$ and $b=r/g$ at a nonterminal step. The next reduced denominator is $e=dq/g$. The label $(a,b,g)$ has $g$ odd, $a,b$ of opposite parity, $gb<2a$ and $\gcd(a,gb)=1$. We have
-$$
+Put $r=aq-d$, $g=\gcd(r,dq)$ and $b=r/g$ at a nonterminal step. The next reduced denominator is $e=dq/g$. The label $(a,b,g)$ has $g$ odd, $a,b$ of opposite parity, $`gb<2a`$ and $\gcd(a,gb)=1$. We have
+```math
 d=aq-gb,\qquad e=f(d)=\frac{d(d+gb)}{ag}.
-$$
+```
 Two successive labels $(a,b,g),(b,c,h)$ with choices $q,s$ satisfy
-$$
+```math
 s=\frac{aq^2+ghc}{gb}-q. \tag{1}
-$$
+```
 The numerator on the right before division must be a multiple of $2gb$ since $q+s$ is even.
 
 ### 2.1. A rank certificate
@@ -58,9 +58,9 @@ Start with one vertex for every label satisfying the listed constraints in the r
 For an even $M$, attach to each vertex the odd residue of its choice $q$ modulo $M$. Lift an arc by (1) for every eligible odd $q$ modulo $Mgb$. This covers all possibilities since adding $Mgb$ to $q$ preserves the test and the resulting residue of $s$. Compute the strongly connected components of this finite directed graph and number them in topological order. Keep a base arc if some lift stays inside one component.
 
 The essential property is a **rank**, a positive integer on each incident lifted vertex which never decreases along a lifted arc and increases strictly when the base arc is discarded. [recurrence43.cjs](../../experiments/OddGreedy/recurrence43.cjs) checks this independently of the correctness of the component search by enumerating positive denominator representatives
-$$
+```math
 d=3a-gb+2aj,\quad 0\le j<Mgb/2.
-$$
+```
 It forms $q=(d+gb)/a$, $e=dq/g$ and $s=(e+hc)/b$ and tests integrality and oddness. In the implementation the first $gb$ candidates identify the valid congruence classes of $j$ modulo $gb$. Shifting by $gb$ adds $2gb$ to $q$, so preserves validity. The rank comparison is checked on every valid lift. The code bounds the integer arithmetic and uses the same graph and ranks for both enumerations.
 
 If the base graph has $v$ vertices, a lifted path has at most $vM/2$ strict increases. Cutting between the endpoints of each discarded arc therefore divides a genuine path into at most $1+vM/2$ retained subpaths. In an infinite path only a finite prefix is affected. Acyclic transitions may occur far from either end of a finite path. This is why we use a bounded number of pieces rather than asserting a fixed cutoff time.
@@ -106,9 +106,9 @@ The final graph is a disjoint union of ten directed cycles. The code checks all 
 ### 2.3. Two local contradictions
 
 **V.** Start at phase 3, with phases numbered from zero. For the next ten transitions the sum of the 2-adic valuations of $ag$ is 17. It suffices to try the odd initial denominators modulo $2^{18}$. If the current precision is $2^h$, write $v=2^{v_2(a)}$. Test $d+gb\equiv v\bmod 2v$ to obtain an odd quotient. Update using $f$, dividing the modulus by $v$ and inverting the odd part of $ag$. The numbers left after successive tests are
-$$
+```math
 131072,\ 131072,\ 131072,\ 32768,\ 32768,\ 8192,\ 8192,\ 4096,\ 4096,\ 0.
-$$
+```
 Thus a segment of 19 transitions is impossible, allowing up to nine steps to reach phase 3.
 
 **E.** Start immediately after phase 5, where the numerator was 29. Let $y$ be the denominator now at phase 6. The next seven maps up to the next occurrence of 29 have composite $G$ with denominators prime to 29. The eighth step needs $G(y)\equiv-40\pmod{29}$. The roots are $2,5,9,15,21,27$. For every root $G'(y)\equiv0\pmod{29}$, so $G(y)\bmod29^2$ is independent of the lift. In every case $G(y)(G(y)+40)/29\equiv17\pmod{29}$, outside the root list. Two such full periods are impossible. A segment of 23 transitions suffices to contain them.
@@ -122,11 +122,11 @@ An infinite path gives an eventual cyclic tail since every stage has only finite
 
 We need local solutions at each prime dividing twice the product of $ag$ over one period. For other primes no step introduces a denominator in the recurrence, and any prime dividing an output numerator is among the tested primes.
 
-For each tested $p$ we start at a possibly different phase $i$ with the ball $z+p^k\mathbb Z_p$. One can read a ball as a congruence class with all further digits free. At a step, write $x+p^h\mathbb Z_p$ for the current ball, $r=gb$, $u=v_p(a)$, $v=v_p(ag)$ and $t=v_p(2x+r)$. Check all inputs in it satisfy the local conditions. Specifically $h\ge1$, $h\ge u$, $p^u\mid x+r$, and $x$ is a unit if $p\mid a$ or $p=2$. At 2 require $h>u$ and $v_2(x+r)=u$. Test $p^v\mid x(x+r)$. The identity
-$$
+For each tested $p$ we start at a possibly different phase $i$ with the ball $z+p^k\mathbb Z_p$. One can read a ball as a congruence class with all further digits free. At a step, write $x+p^h\mathbb Z_p$ for the current ball, $r=gb$, $u=v_p(a)$, $v=v_p(ag)$ and $t=v_p(2x+r)$. Check all inputs in it satisfy the local conditions. Specifically $h\ge1$, $h\ge u$, $p^u\mid x+r$, and $x$ is a unit if $p\mid a$ or $p=2$. At 2 require $`h>u`$ and $v_2(x+r)=u$. Test $p^v\mid x(x+r)$. The identity
+```math
  f(x+p^h w)=f(x)+\frac{p^h(2x+r)w+p^{2h}w^2}{ag}
-$$
-places the image in the ball of center $f(x)$ and precision $h'=h+\min(h,t)-v$, required to be nonnegative. When $t<h$, this is onto that ball. After removing the common power the map in $w$ has unit linear coefficient and higher coefficient divisible by $p$. Thus the first digit is bijective and each subsequent digit is uniquely liftable by the same unit derivative.
+```
+places the image in the ball of center $f(x)$ and precision $h'=h+\min(h,t)-v$, required to be nonnegative. When $`t<h`$, this is onto that ball. After removing the common power the map in $w$ has unit linear coefficient and higher coefficient divisible by $p$. Thus the first digit is bijective and each subsequent digit is uniquely liftable by the same unit derivative.
 
 Two types of successful return are used.
 
@@ -148,19 +148,19 @@ All ball data are given below as $p:(i,z,k)$. The superscript $+$ denotes forwar
 
 The checks use [cycleWitnesses.cjs](../../experiments/OddGreedy/cycleWitnesses.cjs) and [CycleBoxes.lean](../../lean/OddGreedy/CycleBoxes.lean). For instance, B at 2 starts at phase 3 with $7\bmod16$. The precisions after its eight steps are $7,6,9,8,9,5,6,1$. All steps map onto their indicated balls. In contrast, B at 23 starts at phase 0 with $1\bmod23$ and returns inside it.
 
-For $m$ periods use at least $m+2$ periods locally and restrict each solution to the same phase-zero segment including its endpoint. By the Chinese remainder theorem approximate the resulting local starts simultaneously by a positive integer $d$ as large as desired. At each prime a precision of $2+\sum v_p(ag)$ over the desired transitions suffices, because taking a difference under $f$ loses at most $v_p(ag)$ digits on integral arguments. This preserves every divisibility, parity and unit condition including the endpoint. The rational iterates and quotients are then integral at every prime, hence integers. Choose $d$ so the initial fraction is below $2/3$. Since $0<gb<2a$, the prescribed odd quotient is exactly the greedy choice, and the checked coprimality makes the cancellation exact. This proves Theorem 1.
+For $m$ periods use at least $m+2$ periods locally and restrict each solution to the same phase-zero segment including its endpoint. By the Chinese remainder theorem approximate the resulting local starts simultaneously by a positive integer $d$ as large as desired. At each prime a precision of $2+\sum v_p(ag)$ over the desired transitions suffices, because taking a difference under $f$ loses at most $v_p(ag)$ digits on integral arguments. This preserves every divisibility, parity and unit condition including the endpoint. The rational iterates and quotients are then integral at every prime, hence integers. Choose $d$ so the initial fraction is below $2/3$. Since $`0<gb<2a`$, the prescribed odd quotient is exactly the greedy choice, and the checked coprimality makes the cancellation exact. This proves Theorem 1.
 
 **Worked example.** Start at $19/12234395307558155693$. The numerator list through eight transitions is
-$$
+```math
 19,\ 20,\ 29,\ 20,\ 19,\ 34,\ 25,\ 34,\ 19.
-$$
+```
 Full integer fraction subtraction checks this example and one example of each other row. The script also constructs and independently traces twelve periods per row with shrinking modular precision. These are 96 transitions for each length-eight row and 24 for Z. The trace recovers raw numerators from the actual ceiling choice and checks the gcd before discarding precision.
 
 ## 4. Counting changes of pattern
 
 Here is the issue behind Theorem 2. The initial trajectory may spend an arbitrarily long time in a different period before reaching the period we wish to count. Even one family of sets of density zero for each entry time does not by itself give a density-zero union over all possible entry times.
 
-For an odd prime $p$, a ball of depth $t$ is a class modulo $p^t$ in $\mathbb Z_p$. Say a set has bound $(b,C)$ through depth $R$ when within every ball at depth $t$ it occupies at most $C b^j$ descendant balls at depth $t+j$, whenever $t,j\ge0$ and $t+j\le R$. Here $2\le b<p$ and $C\ge1$. Restricting to subsets preserves the bound and a finite union adds the constants $C$.
+For an odd prime $p$, a ball of depth $t$ is a class modulo $p^t$ in $\mathbb Z_p$. Say a set has bound $(b,C)$ through depth $R$ when within every ball at depth $t$ it occupies at most $C b^j$ descendant balls at depth $t+j$, whenever $t,j\ge0$ and $t+j\le R$. Here $`2\le b<p`$ and $C\ge1$. Restricting to subsets preserves the bound and a finite union adds the constants $C$.
 
 Use the following four primes and uniform branching bounds.
 
@@ -173,12 +173,12 @@ Each retained word has at least one of these primes dividing a numerator. We wil
 ### 4.1. Two elementary transfers
 
 Suppose a map on a subset of $\mathbb Z_p$ satisfies
-$$
+```math
 v_p(f(x)-f(y))=v_p(x-y)+s
-$$
+```
 for distinct arguments, with one fixed integer $s$. Among inputs whose images lie in a target with bound $(b,C)$ through depth $N+\max(0,s)$, we have the same bound through depth $N$. Indeed, within any depth-$t$ ball, distinct occupied subclasses at depth $t+j$ must have distinct output classes at depth $t+j+s$, inside one class of depth $t+s$. Truncate both output depths at zero if negative. If the finer depth is nonpositive there is at most one input subclass by integrality. Otherwise the difference between the truncated depths is at most $j$.
 
-One arbitrary step $f(x)=x(x+r)/(ag)$ transfers a bound through depth $2N$ to depth $N$, multiplying $C$ by at most $1+(p-1)/(b-1)$. For proof let $\gamma=-r/2$. On a ball of depth $t$ missing $\gamma$, the shift is $s=v_p(x-\gamma)-v_p(ag)$ by the difference factor $x+y+r$. It is constant there and at most $t-1$. On a depth-$t$ ball containing $\gamma$, separate the points according to the first digit differing from $\gamma$. For each $\ell=t,\ldots,t+j-1$ the $p-1$ balls at depth $\ell+1$ splitting away from $\gamma$ give at most $(p-1)Cb^{t+j-\ell-1}$ occupied depth-$(t+j)$ classes. The central class adds at most one. Sum the geometric series. All needed target depths are at most $2N$.
+One arbitrary step $f(x)=x(x+r)/(ag)$ transfers a bound through depth $2N$ to depth $N$, multiplying $C$ by at most $1+(p-1)/(b-1)$. For proof let $\gamma=-r/2$. On a ball of depth $t$ missing $\gamma$, the shift is $`s=v_p(x-\gamma)-v_p(ag)`$ by the difference factor $x+y+r$. It is constant there and at most $t-1$. On a depth-$t$ ball containing $\gamma$, separate the points according to the first digit differing from $\gamma$. For each $\ell=t,\ldots,t+j-1$ the $p-1$ balls at depth $\ell+1$ splitting away from $\gamma$ give at most $(p-1)Cb^{t+j-\ell-1}$ occupied depth-$(t+j)$ classes. The central class adds at most one. Sum the geometric series. All needed target depths are at most $2N$.
 
 Repeated application of this last estimate alone would have exponential cost in the number of initial transitions. The next two arguments make the cost uniform over the length of each periodic piece.
 
@@ -212,9 +212,9 @@ In any contiguous piece of length $l$, the initial part up to the first division
 ### 4.3. Periods whose divisions are units at $p$
 
 For a fixed row with $p\nmid ag$ throughout, consider the map on pairs (phase, residue modulo $p$). There are at most $8p$ such pairs, and the forward path is deterministic. At a given phase the critical residue is $\gamma=-r/2\bmod p$. If this pair ever returns to itself it first does so within $p$ periods. For every such return we checked that the return map $R$ satisfies
-$$
+```math
 R(-r/2)\not\equiv-r/2\pmod{p^2}.
-$$
+```
 The center in this test is the rational number $-r/2$ evaluated modulo $p^2$. Here is the exhaustive list of returning critical pairs for the selected primes among the rows with unit divisions.
 
 |Word|Prime|Critical phase|First return in transitions|
@@ -238,18 +238,18 @@ For every selected $p$ and every one of the eight periodic pieces of length $l$,
 
 Consequently a prefix of at most $K$ pieces and $h$ steps costs a bounded factor and requires target depth at most $D(N+h+1)$ for some absolute $D$. Indeed iterate $R\mapsto A(R+l+1)$ at most $K$ times. We may include eight additional singletons by increasing $D$. It is immaterial that the resulting constant is very large.
 
-Put $N_*=\lceil\log_2 X\rceil$. Fix a sufficiently large absolute integer $R_0$. In a decomposition into at most $K$ pieces of a run of length at least $(1+R_0)^K(N_*+1)$, some piece of length $l$ with preceding length $h$ satisfies
-$$
+Put $`N_*=\lceil\log_2 X\rceil`$. Fix a sufficiently large absolute integer $R_0$. In a decomposition into at most $K$ pieces of a run of length at least $`(1+R_0)^K(N_*+1)`$, some piece of length $l$ with preceding length $h$ satisfies
+```math
 l\ge R_0(N_*+h+1).
-$$
-Otherwise the quantity $N_*+h+1$ grows by a factor less than $1+R_0$ at each piece, giving a contradiction. This chosen piece is periodic. Choose a selected prime dividing one of its numerators, for example 13 for W, B and Z, 19 for A and J, 37 for C and D, and 43 for F.
+```
+Otherwise the quantity $`N_*+h+1`$ grows by a factor less than $1+R_0$ at each piece, giving a contradiction. This chosen piece is periodic. Choose a selected prime dividing one of its numerators, for example 13 for W, B and Z, 19 for A and J, 37 for C and D, and 43 for F.
 
-Take $N=\lceil\log_p X\rceil\le N_*$. By §4.2 after at most eight additional steps there are at least $(l-24)/8$ simple segments. Choose $R_0$ large enough that this is at least $D(N+h+9)$. Pull their bound back over the prefix. For a fixed description of the pieces the initial denominators occupy $O(b_p^N)$ classes modulo $p^N$. Since $p^N\ge X$, each contributes at most one integer in the interval. The exponent is bounded by
-$$
+Take $`N=\lceil\log_p X\rceil\le N_*`$. By §4.2 after at most eight additional steps there are at least $(l-24)/8$ simple segments. Choose $R_0$ large enough that this is at least $D(N+h+9)$. Pull their bound back over the prefix. For a fixed description of the pieces the initial denominators occupy $O(b_p^N)$ classes modulo $p^N$. Since $p^N\ge X$, each contributes at most one integer in the interval. The exponent is bounded by
+```math
 \max\{\log_{13}2,\ \log_{19}8,\ \log_{37}10,\ \log_{43}8\}=\log_{19}8.
-$$
+```
 
-Finally truncate a longer run at the stated test length $(1+R_0)^K(N_*+1)$. A description specifies at most $K$ lengths, each $O(1+\log X)$, and for each piece one of a fixed finite list of rows and phases or a singleton label. Thus there are $O((1+\log X)^K)$ descriptions. Summing proves Theorem 2. It gives density zero for the confined starts without interchanging a countable union over entry times with an asymptotic density.
+Finally truncate a longer run at the stated test length $`(1+R_0)^K(N_*+1)`$. A description specifies at most $K$ lengths, each $O(1+\log X)$, and for each piece one of a fixed finite list of rows and phases or a singleton label. Thus there are $O((1+\log X)^K)$ descriptions. Summing proves Theorem 2. It gives density zero for the confined starts without interchanging a countable union over entry times with an asymptotic density.
 
 ## 5. Reproduction and limits
 

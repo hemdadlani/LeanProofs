@@ -4,6 +4,12 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 20 December 2026
+
+### Repository
+
+Switched display equations and Markdown-sensitive inline expressions to [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions). All 5,487 expressions passed local MathJax and KaTeX checks.
+
 ## 19 December 2026
 
 ### Odd greedy Egyptian fractions · Erdős #282

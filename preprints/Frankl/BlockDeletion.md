@@ -6,19 +6,19 @@
 
 Let $F$ be a minimum-cardinality counterexample to Frankl's conjecture.
 Thus $F$ is finite, union-closed, has a nonempty member, and each point
-occurs in at most $k$ of its $2k+1$ members. Fix a triple $T=\{a,b,c\}\in F$.
+occurs in at most $k$ of its $2k+1$ members. Fix a triple $`T=\{a,b,c\}\in F`$.
 Write $D,A,B,C,E,U,V,P$ for the remainder families obtained by stripping
 off the exact intersections $\varnothing,a,b,c,ab,ac,bc,abc$ with $T$,
 respectively. Assume $K=D\cap C$ has size three.
 
 By [the earlier descent](Descent.md), writing $H=\bigcup D$, we have
-$E=\{H,L\}$ with $L\subsetneq H$. Put $W=H\setminus L$. Call a remainder
+$`E=\{H,L\}`$ with $L\subsetneq H$. Put $W=H\setminus L$. Call a remainder
 **high** if it contains $W$, and write $s(S)$ for the number of high
 remainders in a family $S$. In $D,A,B$ every remainder is contained in
 $H$ and either high or disjoint from $W$. Exchange $a,b$ to arrange
-$$
+```math
 l=|A\cap U|\le r=|B\cap V|.
-$$
+```
 The earlier argument gives $r\ge3$.
 
 **Theorem.** In a minimum counterexample, three collisions for $c$
@@ -35,39 +35,39 @@ Set $d=|D|,\gamma=|C|,p=|P|,u=|U|,v=|V|,t=k-p-2$. We use the identities
 and construction in [the previous proof](Descent.md#balancing-after-erasing-c).
 In particular $H$ belongs to all eight layers, $P=D\cup C$ contains
 every layer, $p=d+\gamma-3$, and
-$$
+```math
 |A|+u=|B|+v=t,\qquad \gamma+u+v\le t+2.
-$$
+```
 Every cross pair from $A,B$ covers $L$, and $A\cap B\subseteq E$.
 
-Project away $c$, delete the member $\{a,b\}$, and discard the $a$ copies
+Project away $c$, delete the member $`\{a,b\}`$, and discard the $a$ copies
 of an arbitrary initial segment $I$ of length $r-l$ in an inclusion-respecting
 order of $A\setminus U$. The resulting union-closed family $G$ has layers
-$$
+```math
 P,\quad (A\cup U)\setminus I,\quad B\cup V,\quad P\setminus\{\varnothing\}.
-$$
+```
 Both single-marker layers have size $t-r$. Each marker occurs exactly
 $k'=d+\gamma+t-r-4=k-r-3$ times among the $2k'+1$ members.
 The lists of lost remainders, with multiplicity across lists, are
-$K,E,M_a=(A\cap U)\cup I,M_b=B\cap V$ and one empty remainder.
+$`K,E,M_a=(A\cap U)\cup I,M_b=B\cap V`$ and one empty remainder.
 Only a point of $W$ can exceed $k'$ occurrences, and at least one must
 do so by minimality. Set
-$$
+```math
 s=s(K),\quad z=s(A\cap U)+s(B\cap V),\quad
 \delta=\min_{x\in W}(k-\operatorname{occ}_F(x)).
-$$
+```
 The largest excess in $G$ is exactly
-$$
+```math
 h=\max_{x\in W}\operatorname{occ}_G(x)-k'
   =r+2-s-z-s(I)-\delta\ge1. \tag{1}
-$$
+```
 
 ## How many high remainders are available?
 
 Let $n=s(D\setminus K)$. We have
-$$
+```math
 d\ge t\ge \gamma+l+r-2\ge1+l+r.
-$$
+```
 Indeed $P$ contains $A\cup B$ and the empty remainder, absent from
 both as neither singleton belongs to $F$. Thus
 $p\ge2t-u-v-1\ge t+\gamma-3$.
@@ -82,9 +82,9 @@ a high remainder there since their intersection is contained in $E$.
 They therefore supply at most $n$ occurrences together. Among $U,V$
 at least $l+r-z$ copies omit $x$, by the low members of the collision
 lists. Subtracting $k'$ and using the bound on $u+v$ gives
-$$
+```math
 h\le 3n+2s+z-d-l. \tag{2}
-$$
+```
 
 ## Deletion lemma
 
@@ -109,7 +109,7 @@ $2(\gamma-3)+u+v-l-r\le k'-d-l$ in $G$, since the two overlaps
 are inside $H$. For a point $x\in L$ contained in all chosen remainders,
 at least $2h$ occurrences are deleted, enough to keep it rare.
 For $x\in L$ omitted by a chosen $Q$, let $q$ count its occurrences in
-$K$. The two lists $M_a,M_b$ together cover $x$ at least $r+1$ times
+$K$. The two lists $`M_a,M_b`$ together cover $x$ at least $r+1$ times
 by the cross-pair property and the two copies of $H$. Both members
 of $E$ contain $x$. Consequently $x$ has at least $q$ units of slack
 below $k'$ in $G$.
@@ -119,7 +119,7 @@ below $k'$ in $G$.
 * If $z=2$, every member of $A\cap U$ and $B\cap V$ contains $x$.
   Adjoining $Q$ to any such member gives a high member in the same
   overlap, necessarily $H$. Thus slack is at least $q+l-1$.
-  If $q<3$, choose $R\in K$ omitting $x$. Adjoining $R$ to any member
+  If $`q<3`$, choose $R\in K$ omitting $x$. Adjoining $R$ to any member
   of $A$ gives a member of $A\cap U$ by using its $D$ and $C$ copies
   separately. Thus every member of $A$ contains $x$, and likewise
   every member of $B$. The slack is then at least $q+r-1\ge r$.
@@ -131,22 +131,22 @@ The deletion lemma with $m\le2$ now gives a smaller counterexample.
 Thus $s=1$ requires $h\ge2$.
 
 For **any** $r$ with $z=2$, we claim
-$$
+```math
 2h>l+2\quad\text{or}\quad (s>1\text{ and }2h>r). \tag{3}
-$$
+```
 Otherwise $2h\le l+2$. Equations (1) and (2) give
 $h\le r-s$ and $3n\ge h+l+d-2s-2\ge 2h+2l-2$.
 For $l\ge2$ this implies $n\ge h$, since $h\le(l+2)/2\le2l-2$.
 For $l=1$ we have $h=1$ and $3n\ge2$, also sufficient.
 The deletion lemma now keeps all points rare. Indeed $m\le l+2\le d+l$.
 For omitted points in $L$ with $q=3$ the slack is at least $l+2$,
-and $q<3$ requires $s>1$, giving slack at least $r\ge m$.
+and $`q<3`$ requires $`s>1`$, giving slack at least $r\ge m$.
 This contradicts minimality and proves (3).
 
 Finally take $r=3$. Then $h\le 5-s-z$, with $s\ge1$ and $z\ge2$.
-If $s>1$ then $h=1,z=2$, contradicting (3). If $s=1$ then
+If $`s>1`$ then $h=1,z=2$, contradicting (3). If $s=1$ then
 $h\ge2$, forcing $h=2,z=2,s(I)=\delta=0$. Equation (3) gives $l=1$.
-Thus $A\cap U=\{H\}$. But $I$ contains two low members and $K$ contains
+Thus $`A\cap U=\{H\}`$. But $I$ contains two low members and $K$ contains
 two low members. Choose $Q\in I$ and a low $R\in K$. Since $R$ has
 both a $D$ and a $C$ copy, $Q\cup R$ lies in $A\cap U$. It misses
 the nonempty block $W$, contradicting $Q\cup R=H$. This proves the
@@ -154,20 +154,20 @@ theorem.
 
 ## Restrictions at the next overlap
 
-**Corollary.** For any $r$, if $s<3$ then $l\ge2$. At $r=4$ we have
+**Corollary.** For any $r$, if $`s<3`$ then $l\ge2$. At $r=4$ we have
 $l\ge2$ unconditionally, and the only possible triples $(s,z,h)$ are
-$$
+```math
 (1,2,3),\qquad (1,3,2),\qquad (2,3,1).
-$$
+```
 At least one point of $W$ occurs exactly $k$ times in $F$, and every
 allowed $I$ consists entirely of low remainders.
 
-**Proof.** If $s<3$, choose a low $R\in K$. When $l=1$, the same
+**Proof.** If $`s<3`$, choose a low $R\in K$. When $l=1$, the same
 union argument with $R$ forces every member of $A$ to be high, as
-$A\cap U=\{H\}$. Then $s(I)=r-1$ and (1) gives $h\le0$, impossible.
+$`A\cap U=\{H\}`$. Then $s(I)=r-1$ and (1) gives $h\le0$, impossible.
 
 Now take $r=4$. If $s=3$, (1) forces $z=2,h=1$, contrary to (3).
-Thus $l\ge2$. For $z=2$, (3) now forces $2h>4$, so (1) gives
+Thus $l\ge2$. For $z=2$, (3) now forces $`2h>4`$, so (1) gives
 $h=3,s=1$. For $z\ge3$, we have $s+z+h\le6$ and $s=1$ requires
 $h\ge2$. These leave exactly the other two listed possibilities.
 Each triple sums to six, so (1) gives $\delta=s(I)=0$ for every
@@ -175,7 +175,7 @@ allowed choice of $I$. $\square$
 
 ### A forced chain when the excess is one
 
-Suppose $r=4$ and $(s,z,h)=(2,3,1)$. Write $K=\{R,J,H\}$ with $R$
+Suppose $r=4$ and $(s,z,h)=(2,3,1)$. Write $`K=\{R,J,H\}`$ with $R$
 low and $J$ high. Then $R\subsetneq J\subsetneq H$. Moreover, every
 inclusion-minimal high $Q$ in $D\setminus K$ satisfies $Q\subsetneq J$
 and occurs in at least one single-marker layer of $G$.

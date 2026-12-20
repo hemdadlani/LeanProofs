@@ -4,9 +4,9 @@
 
 The project studies the **numerators of the reduced remainders**. A central example is the repeating sequence
 
-$$
+```math
 W=(8,11,16,13,16,11,8,13).
-$$
+```
 
 We can choose a different starting denominator for each requested number of repetitions. Whether **one fixed denominator** can make this continue forever remains open here. The reports distinguish finite experiments, computer-assisted arguments and results checked in Lean.
 
@@ -16,7 +16,7 @@ We can choose a different starting denominator for each requested number of repe
 - [Counting long runs](Sparsity.md) explains how rare the starting denominators are for long repetitions of $W$.
 - [Classification through numerator 43](Recurrence.md) gives the eight basic patterns that can repeat arbitrarily many times within that range.
 - [Prime factors in a repeating pattern](PrimeDelay.md) bounds how late a prime can first divide a chosen denominator and explains the cutoff at step 751 for $W$ and primes up to 10,000.
-- [Can prime factors rule out an infinite run?](PrimeTest.md) shows why these bounds alone miss failures of integrality. A separate search excludes an infinite run starting at phase zero from $8/d$ for odd $12<d\le10^{29}$.
+- [Can prime factors rule out an infinite run?](PrimeTest.md) shows why these bounds alone miss failures of integrality. A separate search excludes an infinite run starting at phase zero from $8/d$ for odd $`12<d\le10^{29}`$.
 - [The 13-step test](report.md#25-two-products-of-choices-and-a-sharp-13-step-test) uses four choices to rule out an infinite family of starts after exactly 12 transitions. [PairProducts.lean](../../lean/OddGreedy/PairProducts.lean) proves the required congruences from the exact denominator updates.
 - [Overlapping windows](ProductRuns.md) shows why every finite ordering of 32 continuing residue pairs is possible. It also gives a polynomial test for an infinite repetition and an [8,206-step example](../../lean/OddGreedy/productStart.txt).
 - [Square divisibility and the polynomial search](Polynomial.md) proves a restriction on every integral jump and excludes integer orbits for $0\le z\le5\cdot10^{32}$, starting at $13/(205+286z)$. [PolynomialSteps.lean](../../lean/OddGreedy/PolynomialSteps.lean) checks the divisibility lemmas and the five seventh-iterate examples.
