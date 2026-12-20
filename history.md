@@ -2,21 +2,47 @@
 
 [Home](README.md) · [Contents](CONTENTS.md)
 
+Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
+
 ## 19 December 2026
 
-- [Sharp windows](preprints/OddGreedy/DropWindows.md) reduces the comparison at 11 to seven periods.
-- [Six exterior points](preprints/Frankl/SixExterior.md) and [seven exterior points](preprints/Frankl/SevenExterior.md) extend the Frankl special case. [Odd traces](preprints/Frankl/OddTraces.md) gives a separate reduction for odd families.
+### Odd greedy Egyptian fractions · Erdős #282
 
-## Collection layout
+- [Sharp windows](preprints/OddGreedy/DropWindows.md) reduced the comparison window at 11 from ten periods to seven.
+- [Fixed starts](preprints/OddGreedy/FixedStarts.md) showed that every passing prefix allows arbitrarily long finite repetitions of $W$ before failure. Whether a single integer can sustain $W$ forever remains open.
+- [Fourier decay at 11](preprints/OddGreedy/Fourier11.md) improved the attainable ratio of extra periods to starting height from $1/2999$ to $1/321$, even in a prescribed residue class modulo any number coprime to 286. The [independent audit](experiments/OddGreedy/fourier11Audit.cjs) confirmed 4,096 passing words at 11 through four periods.
 
-Manuscripts now live in [preprints](preprints/), formal proofs in [lean](lean/) and computational checks in [experiments](experiments/). The Lake configuration stays at the root. Earlier revisions used a single OddGreedy folder for all three kinds of material.
+### Frankl’s union-closed sets conjecture
+
+- Extended the five-point result to [six](preprints/Frankl/SixExterior.md), [seven](preprints/Frankl/SevenExterior.md) and [eight exterior points](preprints/Frankl/EightExterior.md). The eight-point proof uses two finite searches, including the [low-average case](preprints/Frankl/LowTraces.md). [Lean](lean/Frankl/EightExterior.lean) checks the arithmetic assuming the search bounds.
+- [Comparable members](preprints/Frankl/Comparable.md) removed the exterior size limit when a nonempty disjoint member of size at most seven is comparable by inclusion with every other disjoint member.
+- [Odd traces](preprints/Frankl/OddTraces.md) excluded two collisions in a minimum counterexample. For three collisions, [the first descent](preprints/Frankl/Descent.md) forced two nested remainders. [Deleting several remainders](preprints/Frankl/BlockDeletion.md) then raised the required maximum overlap from three to four.
+
+### Repository
+
+Organized the [catalogue](CONTENTS.md) by research question, added the formal conjecture names to the [home page](README.md) and separated [manuscripts](preprints/), [Lean proofs](lean/) and [experiments](experiments/). The Lake configuration stayed at the root.
 
 ## 18 December 2026
+
+### Odd greedy Egyptian fractions · Erdős #282
 
 - [A decreasing gcd](preprints/OddGreedy/ReturnGcd.md) established 68 as the sharp maximum first failure index for checkpoint starts through $10^{38}$. The [earlier joint sieve](preprints/OddGreedy/JointPrimes.md) gave an upper bound of 85 over the same interval.
 - [Fourier decay](preprints/OddGreedy/Fourier13.md) bounded the number of possible exceptional starts. The [prime product comparison](preprints/OddGreedy/PrimeGap.md) distinguished genuine trajectories from failed rational continuations.
 - [Overlapping windows](preprints/OddGreedy/ProductRuns.md) led to a polynomial test and [square divisibility results](preprints/OddGreedy/Polynomial.md).
 
+## 17 December 2026
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- Added the [research report](preprints/OddGreedy/report.md), [bounds on long runs](preprints/OddGreedy/Sparsity.md) and a [classification of periodic patterns through numerator 43](preprints/OddGreedy/Recurrence.md).
+- Investigated [when prime factors first appear](preprints/OddGreedy/PrimeDelay.md) and [why some prime tests can keep passing after failure](preprints/OddGreedy/PrimeTest.md).
+
 ## 15 December 2026
 
-The [initial collection](https://github.com/hemdadlani/LeanProofs/tree/af5fe65) included the [Frankl formalizations](lean/Frankl/README.md) and the [modular arithmetic example](lean/Counterexamples.lean).
+### Frankl’s union-closed sets conjecture
+
+The [initial collection](https://github.com/hemdadlani/LeanProofs/tree/af5fe65) included the [Frankl formalizations](lean/Frankl/README.md).
+
+### Modular arithmetic
+
+Added the [Lean example of zero divisors modulo 20](lean/Counterexamples.lean).

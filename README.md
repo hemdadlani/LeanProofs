@@ -15,7 +15,7 @@ A collection of mathematical research notes, Lean 4 proofs and reproducible comp
 - [Preprints](preprints/) contains the research manuscripts in Markdown.
 - [Lean proofs](lean/README.md) explains how to check the formal results.
 - [Experiments](experiments/README.md) describes the programs and how to reproduce the computations.
-- [History](history.md) records research milestones and changes to the collection.
+- [History](history.md) tracks daily progress by conjecture and links to the proofs and checks.
 
 ## Verification
 
