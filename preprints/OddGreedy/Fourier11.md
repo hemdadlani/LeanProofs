@@ -48,14 +48,27 @@ For example, modulo 12 we have $d=4$, $q=3$ and $s=0$. Exactly the six classes r
 
 ### Counting classes at unequal local depths
 
-**Corollary.** Let $`m=q\,2^{2+10b}11^u13^v`$ with $b,u,v\ge0$ integers and $\gcd(q,M)=1$. Put
+**Corollary.** Let $`m=q\,2^e11^u13^v`$ with nonnegative integer exponents and $\gcd(q,M)=1$. Put
 ```math
-s=\max(b,\lceil u/2\rceil,\lceil v/2\rceil),\qquad
-C=2\cdot16^b\,4^{\lceil u/2\rceil}2^{\lfloor u/2\rfloor}2^v.
+s=\max(0,\lceil(e-2)/10\rceil,\lceil u/2\rceil,\lceil v/2\rceil),
+```
+```math
+b(e)=\#\{1\le i\le e:i\bmod10\in\{1,4,6,8\}\},\qquad
+C=2^{b(e)}4^{\lceil u/2\rceil}2^{\lfloor u/2\rfloor}2^v.
 ```
 Exactly $qC$ residue classes modulo $m$ admit arbitrarily late finite failures. Every such class has the same $J=2B^s/C$ in the preceding bounds.
 
-**Proof.** Project the passing residues at depth $s$ onto the three local factors. The [binary lifting law](ReturnGcd.md#32-exact-distribution-of-the-first-decrease) gives two roots modulo four and sixteen choices per ten further bits. At 11 the [branches below](#2-branches-at-11) give alternately four and two choices per digit, starting with four. At 13 the [binary inverse tree](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) gives two per digit. The isometric coordinate changes preserve the lengths of common digit prefixes. The Chinese remainder theorem therefore gives $C$ local classes, each with equally many extensions among the $2B^s$ passing residues since each branching count depends only on the level. All $q$ choices at the remaining factor are allowed by the preceding corollary. $\square$
+**Proof.** Project the passing residues at depth $s$ onto the three local factors. At 2 the two roots $2,3$ modulo four separate at the first bit of $z$, numbering bits from one at the least significant end. Each further period has four free signs by the [binary lifting law](ReturnGcd.md#32-exact-distribution-of-the-first-decrease). We locate the first bit distinguishing each sign.
+
+The four pairs of steps in a period lose $3,2,2,3$ binary digits of agreement on fixed branches by the [pair calculation](ProductRuns.md#22-the-prime-2). The first branch is fixed by the incoming sign modulo eight. The other three signs select the inputs to pairs two, three and four, and the last sign selects the output modulo eight. Each sign distinguishes two odd classes differing modulo four, hence at their first differing sign two paths have difference of valuation one in that pair input or final output. The preceding pairs have lost $3,5,7,10$ digits respectively. In period $j$ counted from zero add $10j$ for previous periods and subtract one in passing from $D_0$ to $z$, since $D_0=205+286z$. Thus the first differing **bit positions** in $z$ are
+```math
+10j+4,\quad 10j+6,\quad 10j+8,\quad 10j+11.
+```
+Together with the initial bit these give exactly the positions counted by $b(e)$ through bit $e$. Each sign sequence extends freely, so every projected class has the same number of extensions. This includes $e=0$, with a single class.
+
+At 11 the [branches below](#2-branches-at-11) give alternately four and two choices per digit, starting with four. At 13 the [binary inverse tree](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) gives two per digit. The isometric coordinate changes preserve the lengths of common digit prefixes. The Chinese remainder theorem therefore gives $C$ local classes, each with equally many extensions among the $2B^s$ passing residues since each branching count depends only on the level. All $q$ choices at the remaining factor are allowed by the preceding corollary. $\square$
+
+The [binary depth check](../../experiments/OddGreedy/binaryDepths.cjs) iterates the denominator recurrence directly for one and two periods. It verifies the counts and equal extension multiplicities at every binary precision through 12 and 22 bits respectively.
 
 ## 2. Branches at 11
 
