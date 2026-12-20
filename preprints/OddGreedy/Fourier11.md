@@ -29,6 +29,23 @@ is between $\frac12 B^{i-r}R^{-k}/q$ and $\frac43 B^{i-r}R^{-k}/q$.
 
 In particular, taking the least allowed $i$ as $k$ increases gives starts with $(\tau-h)/h\to1/321$ in every fixed compatible progression. Thus even a bound $\tau\le(1+\lambda)h+O(1)$ on finite first failures with $\lambda<1/321$ cannot hold there. The estimates give no upper bound for the first failure of a specified start.
 
+### A finite test for any modulus
+
+**Corollary.** For any modulus $m\ge1$, write $m=dq$ where $d$ contains exactly the prime powers of $m$ supported on $2,11,13$. Let $s$ be the least nonnegative index with $d\mid L_s$, and $a$ the least nonnegative integer with $q\le M^a$. For a residue $c\bmod m$ count
+$$
+J=\#\{0\le u<L_s:G_s(u)=2288,\ u\equiv c\pmod d\}.
+$$
+If $J=0$, every nonnegative start in the class fails by depth $s$. Otherwise, for each $k\ge1$ and $i\ge s+321(k+1)+322a+193$, the number of starts in the class with $h(z)=i$ and $\tau(z)=i+k+1$ lies between
+$$
+\frac{J}{2q} B^{i-s}R^{-k}\quad\text{and}\quad
+\frac{4J}{3q} B^{i-s}R^{-k}.
+$$
+Thus arbitrarily late finite failures in a progression are decidable by a single finite level of the tree.
+
+**Proof.** Any start in the class passing depth $s$ reduces modulo $L_s$ to one of the $J$ representatives by [periodicity of the test](FixedStarts.md#1-the-question-for-a-fixed-integer). This proves the first case. In the second case all starts counted must pass depth $s$ since $i+k+1>s$. For each representative, the congruence modulo $d$ is automatic, so only the condition modulo $q$ remains. Apply the theorem at $r=s$ and add the bounds over the disjoint classes modulo $L_s$. The lower bound is positive. $\square$
+
+For example, modulo 12 we have $d=4$, $q=3$ and $s=0$. Exactly the six classes reducing to 2 or 3 modulo 4 admit arbitrarily late finite failures.
+
 ## 2. Branches at 11
 
 Here $p=11$ and $v=v_p$. At indices $4l+2$ write $j=l\bmod2$, $e=e_j$ with $(e_0,e_1)=(8,16)$, and $x_l=(D_{4l+2}+e)/p$. For $F_{a,b}(u)=u(u+b)/a$ put
