@@ -14,6 +14,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 - A [finite test for any modulus](preprints/OddGreedy/Fourier11.md#a-finite-test-for-any-modulus) now distinguishes progressions with a uniform failure bound from those admitting arbitrarily late finite failures. The written proof uses the Fourier estimate above.
 
+- [Counting classes at unequal local depths](preprints/OddGreedy/Fourier11.md#counting-classes-at-unequal-local-depths) gives an exact count for arbitrary powers of 11 and 13 when the exponent of 2 is $2+10b$ for a nonnegative integer $b$.
+
 ### Frankl’s union-closed sets conjecture
 
 - Extended the five-point result to [six](preprints/Frankl/SixExterior.md), [seven](preprints/Frankl/SevenExterior.md) and [eight exterior points](preprints/Frankl/EightExterior.md). The eight-point proof uses two finite searches, including the [low-average case](preprints/Frankl/LowTraces.md). [Lean](lean/Frankl/EightExterior.lean) checks the arithmetic assuming the search bounds.
@@ -21,6 +23,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - [Odd traces](preprints/Frankl/OddTraces.md) excluded two collisions in a minimum counterexample. For three collisions, [the first descent](preprints/Frankl/Descent.md) forced two nested remainders. [Deleting several remainders](preprints/Frankl/BlockDeletion.md) then raised the required maximum overlap from three to four.
 
 - At [overlap four](preprints/Frankl/BlockDeletion.md#restrictions-at-the-next-overlap), only three parameter triples remain possible. [Lean](lean/Frankl/BlockDeletion.lean) checks the arithmetic under the counting and union hypotheses.
+
+- A [forced chain](preprints/Frankl/BlockDeletion.md#a-forced-chain-when-the-excess-is-one) further restricts the $(2,3,1)$ case. The written argument uses the deletion lemma to show the three collision remainders must be strictly nested.
 
 ### Repository
 
