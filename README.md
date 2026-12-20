@@ -19,6 +19,10 @@ A collection of mathematical research notes, Lean 4 proofs and reproducible comp
 
 ## Verification
 
+[Research checks](.github/workflows/verify.yml) run on pull requests and pushes to `main`. The workflow builds the three Lake targets, runs standalone Lean files, checks for common proof placeholders and explicit axiom declarations, and runs [selected computations and document checks](scripts/verify.cjs). Run `node scripts/verify.cjs` from the repository root to repeat the latter checks. They cover local file links and fenced blocks. Large C searches are separate.
+
+Significant research changes start as draft pull requests. Record the claim, assumptions, independent review and remaining gaps in the [review template](.github/pull_request_template.md). Review theorem dependencies separately, including any use of `native_decide`. Passing automation alone cannot establish a written proof or its novelty.
+
 Each manuscript states which arguments are written proofs, which calculations depend on external programs, and which statements Lean checks. In particular, the two exhaustive searches for the [step-68 bound](preprints/OddGreedy/ReturnGcd.md) use C. Lean verifies the eight individual candidates they found.
 
 For a first check, run these commands from the repository root with the [pinned Lean toolchain](lean-toolchain) and Node.js 20.
