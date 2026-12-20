@@ -231,7 +231,9 @@ Thus if $Q$ had no $b$ copy, our balancing deletion would have removed a member
 of $B$ containing $x$, a contradiction. Since $Q$ omits $x$, it lies
 in $V\setminus B$, as claimed.
 
-These are necessary conditions. The case $r\ge4$ remains unresolved.
+At overlap four, [excess one](ChainClosure.md) and [excess two](ExcessTwo.md)
+are now excluded. [Excess three](ExcessThree.md) requires a strict chain.
+This case and larger overlaps remain open here.
 The linked Lean file checks the arithmetic through the three parameter
 triples. The forced chain, the choice of side, the deletion construction
 and the earlier descent rely on written arguments. No claim of priority is made.

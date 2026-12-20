@@ -73,5 +73,26 @@ a contradiction. Again $J\in B$. Thus $J$ is the low member
 of $E$ by taking the union of its two labelled copies. This proves
 $J=L$. $\square$
 
-The argument is a written deduction. It does not exclude the case
-where the low maximum is $L$.
+## A frequency cost of the chain
+
+Fix any critical point $w$ of $W$ in the original family, which exists
+by the [overlap-four corollary](BlockDeletion.md#restrictions-at-the-next-overlap).
+For every $x\in L\setminus R$ there are at least two distinct remainders
+in $C\setminus D$ containing $w$ and omitting $x$. In particular $\gamma\ge5$.
+
+Indeed, $L$ occurs in all eight layers. It belongs to $D,C,A,B$ by
+the chain and the preceding proof, and taking unions gives the other
+four labels. Thus at least eight members contain $x$ but omit $w$.
+Since $w$ occurs $k$ times and $x$ at most $k$ times, at least eight
+members contain $w$ but omit $x$.
+
+No remainder $Y$ of the latter kind belongs to $D$. Otherwise $Y\cup R$
+would be high in $K$, hence equal to $H$, despite missing $x$.
+As every layer lies in $P=D\cup C$, all these remainders belong to
+$C\setminus D$. None belongs to $A$ or $B$, since union with its
+$C$ copy would put it in a single-marker overlap, whose only high
+member is $H$. Here any member of $A$ or $B$ meeting $W$ is high.
+Neither member of $E$ qualifies. Only $C,U,V,P$ remain, so each
+remainder accounts for at most four of the eight required occurrences.
+
+The argument is a written deduction. It leaves the chain case open.

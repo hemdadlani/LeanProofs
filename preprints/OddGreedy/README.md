@@ -11,6 +11,7 @@ W=(8,11,16,13,16,11,8,13).
 We can choose a different starting denominator for each requested number of repetitions. Whether **one fixed denominator** can make this continue forever remains open here. The reports distinguish finite experiments, computer-assisted arguments and results checked in Lean.
 
 - [Fixed starts](FixedStarts.md) shows why every passing prefix allows arbitrarily long finite runs without changing the representative. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
+- [Arbitrary progressions](Progressions.md) bounds the possible infinite starts in any arithmetic progression and shows that three distinct equally spaced starts cannot all survive.
 - [Sharp windows](DropWindows.md) reduces the 11-adic bound from ten periods to seven and gives examples showing that each width is necessary for the specified comparisons.
 - [Research report](report.md) covers the conjecture, earlier work, proofs and experiments. See §11 for $W$ and §21 for the sharp frequency bounds.
 - [Counting long runs](Sparsity.md) explains how rare the starting denominators are for long repetitions of $W$.

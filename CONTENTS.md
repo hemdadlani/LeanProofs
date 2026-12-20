@@ -36,6 +36,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Sharp windows for return numerators](preprints/OddGreedy/DropWindows.md) | Reduces the window at 11 from ten periods to seven and gives finite witnesses for all three primes. | [Lean](lean/OddGreedy/DropWindows.lean) · [Witness checks](experiments/OddGreedy/dropWindows.cjs) |
 | [Fixed representatives](preprints/OddGreedy/FixedStarts.md) | Every passing prefix has descendants that hold their value for arbitrarily many periods before failing. | [Lean arithmetic](lean/OddGreedy/FixedStarts.lean) |
 | [Fourier decay at 11](preprints/OddGreedy/Fourier11.md) | Gives longer finite delays in any prescribed residue class modulo a number coprime to 286. | [Lean arithmetic](lean/OddGreedy/Fourier11.lean) · [Branches](experiments/OddGreedy/fourier11.cjs) · [Independent audit](experiments/OddGreedy/fourier11Audit.cjs) |
+| [Arbitrary progressions](preprints/OddGreedy/Progressions.md) | Bounds possible infinite starts by $17X^{0.26959}$ among $X$ terms and excludes nonconstant short averages. | [Lean arithmetic](lean/OddGreedy/Progressions.lean) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -50,6 +51,8 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Erasing one point of a rare triple](preprints/Frankl/OddTraces.md) | Reduces a hypothetical odd counterexample with two lost images by at least six members. | [Lean counting lemmas](lean/Frankl/OddTraceCounts.lean) |
 | [Three collisions](preprints/Frankl/Descent.md) | Restricts three collisions in a minimum counterexample to two nested remainders with critical markers. | [Lean arithmetic](lean/Frankl/Descent.lean) |
 | [Deleting several remainders](preprints/Frankl/BlockDeletion.md) | With three collisions, at least one of the two single-marker overlaps must have size four or larger. | [Lean counting and union lemmas](lean/Frankl/BlockDeletion.lean) |
+| [Excess one](preprints/Frankl/ChainClosure.md) and [excess two](preprints/Frankl/ExcessTwo.md) | Excludes two of the three parameter triples at overlap four. | [Lean closure argument](lean/Frankl/ChainClosure.lean) · [Lean arithmetic](lean/Frankl/ExcessTwo.lean) |
+| [Excess three](preprints/Frankl/ExcessThree.md) | Forces a strict chain and at least five remainders in the layer labelled $c$. | Written proof |
 
 ### Formal results
 

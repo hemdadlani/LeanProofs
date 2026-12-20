@@ -18,11 +18,15 @@ The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../p
 
 The [comparable-member theorem](../../preprints/Frankl/Comparable.md) allows arbitrarily many exterior points under an inclusion hypothesis. [Deleting several remainders](../../preprints/Frankl/BlockDeletion.md) raises the required overlap in the three-collision case from three to four.
 
+At overlap four the [excess-one argument](../../preprints/Frankl/ChainClosure.md) and [excess-two argument](../../preprints/Frankl/ExcessTwo.md) leave only excess three. The Lean files check the final closure argument and selected numerical implications.
+
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
 lean lean/Frankl/EightExterior.lean
 lean lean/Frankl/Descent.lean
 lean lean/Frankl/BlockDeletion.lean
+lean lean/Frankl/ChainClosure.lean
+lean lean/Frankl/ExcessTwo.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
