@@ -44,7 +44,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | --- | --- | --- |
 | [Six exterior points](preprints/Frankl/SixExterior.md) | Extends the five-point theorem by counting traces in two ways. | [Trace checks](experiments/Frankl/sixExterior.cjs) |
 | [Seven exterior points](preprints/Frankl/SevenExterior.md) | Forces every triple of a counterexample to have a disjoint member of size at least eight. | [Lean arithmetic](lean/Frankl/SevenExterior.lean) · [Independent check](experiments/Frankl/sevenExterior.cjs) |
-| [Eight exterior points](preprints/Frankl/EightExterior.md) and [small average traces](preprints/Frankl/LowTraces.md) | Raises the required disjoint member size to nine by two finite searches. | [High means](experiments/Frankl/eightExterior.cjs) · [Low means](experiments/Frankl/lowTraces.cjs) |
+| [Eight exterior points](preprints/Frankl/EightExterior.md) and [small average traces](preprints/Frankl/LowTraces.md) | Raises the required disjoint member size to nine by two finite searches. | [Lean arithmetic](lean/Frankl/EightExterior.lean) · [High means](experiments/Frankl/eightExterior.cjs) · [Low means](experiments/Frankl/lowTraces.cjs) |
 | [Erasing one point of a rare triple](preprints/Frankl/OddTraces.md) | Reduces a hypothetical odd counterexample with two lost images by at least six members. | [Lean counting lemmas](lean/Frankl/OddTraceCounts.lean) |
 | [Three collisions](preprints/Frankl/Descent.md) | Restricts three collisions in a minimum counterexample to two nested remainders with critical markers. | [Lean arithmetic](lean/Frankl/Descent.lean) |
 

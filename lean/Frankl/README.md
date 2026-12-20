@@ -18,6 +18,7 @@ The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../p
 
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
+lean lean/Frankl/EightExterior.lean
 lean lean/Frankl/Descent.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~

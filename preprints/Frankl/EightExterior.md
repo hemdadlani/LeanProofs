@@ -94,13 +94,15 @@ The exhaustive check finds no family satisfying (2), proving the proposition. $\
 
 ## Reproduction and scope
 
-Run the script from the repository root with Node.js.
+The [Lean arithmetic checks](../../lean/Frankl/EightExterior.lean) verify the trace bounds, the outside weight estimate, the pruning inequality and the final contradiction given the search bounds in both parts. The combinatorial reductions and finite searches remain separate. Run these checks from the repository root.
 
 ~~~sh
 node experiments/Frankl/eightExterior.cjs
+node experiments/Frankl/lowTraces.cjs
+lean lean/Frankl/EightExterior.lean
 ~~~
 
-It checks all 90 union-closed trace families on $B$ containing the top. For the bounds affine in $k$ on each side of $6$, it checks $3k=14,18,28$ by integer arithmetic. The search then visits the following nodes, including roots and rejected nodes.
+The first script checks all 90 union-closed trace families on $B$ containing the top. For the bounds affine in $k$ on each side of $6$, it checks $3k=14,18,28$ by integer arithmetic. The search then visits the following nodes, including roots and rejected nodes.
 
 | $t$ | Triple types | Nodes |
 |---:|---:|---:|
