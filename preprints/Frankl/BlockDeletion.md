@@ -152,6 +152,27 @@ both a $D$ and a $C$ copy, $Q\cup R$ lies in $A\cap U$. It misses
 the nonempty block $W$, contradicting $Q\cup R=H$. This proves the
 theorem.
 
+## Restrictions at the next overlap
+
+**Corollary.** For any $r$, if $s<3$ then $l\ge2$. At $r=4$ we have
+$l\ge2$ unconditionally, and the only possible triples $(s,z,h)$ are
+$$
+(1,2,3),\qquad (1,3,2),\qquad (2,3,1).
+$$
+At least one point of $W$ occurs exactly $k$ times in $F$, and every
+allowed $I$ consists entirely of low remainders.
+
+**Proof.** If $s<3$, choose a low $R\in K$. When $l=1$, the same
+union argument with $R$ forces every member of $A$ to be high, as
+$A\cap U=\{H\}$. Then $s(I)=r-1$ and (1) gives $h\le0$, impossible.
+
+Now take $r=4$. If $s=3$, (1) forces $z=2,h=1$, contrary to (3).
+Thus $l\ge2$. For $z=2$, (3) now forces $2h>4$, so (1) gives
+$h=3,s=1$. For $z\ge3$, we have $s+z+h\le6$ and $s=1$ requires
+$h\ge2$. These leave exactly the other two listed possibilities.
+Each triple sums to six, so (1) gives $\delta=s(I)=0$ for every
+allowed choice of $I$. $\square$
+
 These are necessary conditions. The case $r\ge4$ remains unresolved.
 The linked Lean file checks the numerical deductions from
 the counting hypotheses. The set-theoretic construction and the earlier

@@ -51,4 +51,17 @@ theorem lowPair {α : Type} (A D C U : (α → Prop) → Prop)
     (hqx : ¬ q x) (hrx : ¬ r x) : False :=
   (high _ (joinD q r hq hd) (joinC q r hq hc)).elim hqx hrx
 
+-- When l = 1 and K has a low member, lowPair forces all three
+-- discarded remainders to be high. The remaining cases use (1) and (3).
+theorem four (h l s z trim deficit : Nat)
+    (hh : 1 ≤ h) (hl : 1 ≤ l) (hs : 1 ≤ s) (hz : 2 ≤ z)
+    (hex : h + s + z + trim + deficit = 6)
+    (hone : s = 1 → 2 ≤ h)
+    (hmany : z = 2 → 2*h > l + 2 ∨ (s > 1 ∧ 2*h > 4))
+    (pair : l = 1 → s < 3 → trim = 3) :
+    2 ≤ l ∧ s ≤ 2 ∧ trim = 0 ∧ deficit = 0 ∧
+    ((s = 1 ∧ z = 2 ∧ h = 3 ∧ l ≤ 3) ∨
+     (s = 1 ∧ z = 3 ∧ h = 2) ∨ (s = 2 ∧ z = 3 ∧ h = 1)) := by
+  omega
+
 end BlockDeletion
