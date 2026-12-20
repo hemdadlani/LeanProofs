@@ -46,6 +46,17 @@ Thus arbitrarily late finite failures in a progression are decidable by a single
 
 For example, modulo 12 we have $d=4$, $q=3$ and $s=0$. Exactly the six classes reducing to 2 or 3 modulo 4 admit arbitrarily late finite failures.
 
+### Counting classes at unequal local depths
+
+**Corollary.** Let $m=q\,2^{2+10b}11^u13^v$ with $b,u,v\ge0$ integers and $\gcd(q,M)=1$. Put
+$$
+s=\max(b,\lceil u/2\rceil,\lceil v/2\rceil),\qquad
+C=2\cdot16^b\,4^{\lceil u/2\rceil}2^{\lfloor u/2\rfloor}2^v.
+$$
+Exactly $qC$ residue classes modulo $m$ admit arbitrarily late finite failures. Every such class has the same $J=2B^s/C$ in the preceding bounds.
+
+**Proof.** Project the passing residues at depth $s$ onto the three local factors. The [binary lifting law](ReturnGcd.md#32-exact-distribution-of-the-first-decrease) gives two roots modulo four and sixteen choices per ten further bits. At 11 the [branches below](#2-branches-at-11) give alternately four and two choices per digit, starting with four. At 13 the [binary inverse tree](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) gives two per digit. The isometric coordinate changes preserve the lengths of common digit prefixes. The Chinese remainder theorem therefore gives $C$ local classes, each with equally many extensions among the $2B^s$ passing residues since each branching count depends only on the level. All $q$ choices at the remaining factor are allowed by the preceding corollary. $\square$
+
 ## 2. Branches at 11
 
 Here $p=11$ and $v=v_p$. At indices $4l+2$ write $j=l\bmod2$, $e=e_j$ with $(e_0,e_1)=(8,16)$, and $x_l=(D_{4l+2}+e)/p$. For $F_{a,b}(u)=u(u+b)/a$ put
