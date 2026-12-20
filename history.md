@@ -12,11 +12,15 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - [Fixed starts](preprints/OddGreedy/FixedStarts.md) showed that every passing prefix allows arbitrarily long finite repetitions of $W$ before failure. Whether a single integer can sustain $W$ forever remains open.
 - [Fourier decay at 11](preprints/OddGreedy/Fourier11.md) improved the attainable ratio of extra periods to starting height from $1/2999$ to $1/321$, even in a prescribed residue class modulo any number coprime to 286. The [independent audit](experiments/OddGreedy/fourier11Audit.cjs) confirmed 4,096 passing words at 11 through four periods.
 
+- A [finite test for any modulus](preprints/OddGreedy/Fourier11.md#a-finite-test-for-any-modulus) now distinguishes progressions with a uniform failure bound from those admitting arbitrarily late finite failures. The written proof uses the Fourier estimate above.
+
 ### Frankl’s union-closed sets conjecture
 
 - Extended the five-point result to [six](preprints/Frankl/SixExterior.md), [seven](preprints/Frankl/SevenExterior.md) and [eight exterior points](preprints/Frankl/EightExterior.md). The eight-point proof uses two finite searches, including the [low-average case](preprints/Frankl/LowTraces.md). [Lean](lean/Frankl/EightExterior.lean) checks the arithmetic assuming the search bounds.
 - [Comparable members](preprints/Frankl/Comparable.md) removed the exterior size limit when a nonempty disjoint member of size at most seven is comparable by inclusion with every other disjoint member.
 - [Odd traces](preprints/Frankl/OddTraces.md) excluded two collisions in a minimum counterexample. For three collisions, [the first descent](preprints/Frankl/Descent.md) forced two nested remainders. [Deleting several remainders](preprints/Frankl/BlockDeletion.md) then raised the required maximum overlap from three to four.
+
+- At [overlap four](preprints/Frankl/BlockDeletion.md#restrictions-at-the-next-overlap), only three parameter triples remain possible. [Lean](lean/Frankl/BlockDeletion.lean) checks the arithmetic under the counting and union hypotheses.
 
 ### Repository
 
