@@ -18,6 +18,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Repository
 
+Added a [pull request template](.github/pull_request_template.md) and [automated verification](.github/workflows/verify.yml) for Lean builds, selected computations and document checks.
+
 Switched display equations and Markdown-sensitive inline expressions to [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions). All 5,487 expressions passed local MathJax and KaTeX checks.
 
 ## 19 December 2026
