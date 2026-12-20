@@ -172,7 +172,10 @@ From the repository root run
 
 ~~~sh
 node experiments/OddGreedy/fourier11.cjs
+node experiments/OddGreedy/fourier11Audit.cjs
 lean lean/OddGreedy/Fourier11.lean
 ~~~
 
-The script checks the roots, derivative comparisons and eighth moments. Lean checks the large integer comparisons and depth inequalities. The analytic and counting arguments are written proofs using the linked earlier results. No priority or optimality claim is made. The required depth grows with the prescribed block length, so one cannot take an infinite zero block at a fixed depth in this argument.
+The first script checks the roots, derivative comparisons and eighth moments. The [independent audit](../../experiments/OddGreedy/fourier11Audit.cjs) starts from the denominator recurrence and tests all 121 lifts of each passing 11-coordinate through four periods. It finds $8,64,512,4096$ distinct passing words respectively, with eight children per parent. This tests the local encoding at finite depth.
+
+Lean checks the large integer comparisons and depth inequalities. The analytic and counting arguments are written proofs using the linked earlier results. No priority or optimality claim is made. The required depth grows with the prescribed block length, so one cannot take an infinite zero block at a fixed depth in this argument.
