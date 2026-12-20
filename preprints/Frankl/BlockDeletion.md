@@ -173,6 +173,25 @@ $h\ge2$. These leave exactly the other two listed possibilities.
 Each triple sums to six, so (1) gives $\delta=s(I)=0$ for every
 allowed choice of $I$. $\square$
 
+### A forced chain when the excess is one
+
+Suppose $r=4$ and $(s,z,h)=(2,3,1)$. Write $K=\{R,J,H\}$ with $R$
+low and $J$ high. Then $R\subsetneq J\subsetneq H$. Moreover, every
+inclusion-minimal high $Q$ in $D\setminus K$ satisfies $Q\subsetneq J$
+and occurs in at least one single-marker layer of $G$.
+
+Indeed, (2) gives $3n\ge d+l-6\ge3$, so such a $Q$ exists. Apply the
+deletion lemma with this $Q$ first. We have $m\le2$, and the new family
+cannot be a smaller counterexample. The markers, the points of $W$,
+the exterior points and the points of $L\cap Q$ all stay rare by the
+lemma. Thus some $x\in L\setminus Q$ must have slack strictly below
+$m$ in $G$. Its slack is at least $q$, the number of members of $K$
+containing it, and $q\ge1$ since $x\in H$. Hence $m=2$ and $q=1$.
+The former forces at least one single-marker copy of $Q$. The latter
+means both $R$ and $J$ omit $x$. Now $Q\cup J$ and $R\cup J$ are
+high members of $K$ omitting $x$, so both equal $J$. The inclusions
+are strict since $Q\notin K$ and the three members of $K$ are distinct.
+
 These are necessary conditions. The case $r\ge4$ remains unresolved.
 The linked Lean file checks the numerical deductions from
 the counting hypotheses. The set-theoretic construction and the earlier
