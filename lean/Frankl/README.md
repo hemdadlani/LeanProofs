@@ -14,10 +14,11 @@ For example, if B is {1, 2, 3}, the disjoint members could all be subsets of {4,
 
 ## Written extensions
 
-The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../preprints/Frankl/SevenExterior.md) arguments strengthen the disjoint member bound to eight. [Odd traces](../../preprints/Frankl/OddTraces.md) gives a separate compression result. The standalone files below check selected steps. Run them from the repository root.
+The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../preprints/Frankl/SevenExterior.md) arguments strengthen the disjoint member bound to eight. The [computer-assisted eight-point argument](../../preprints/Frankl/EightExterior.md) raises it to nine. [Odd traces](../../preprints/Frankl/OddTraces.md) gives a separate compression result, extended in [Three collisions](../../preprints/Frankl/Descent.md). The standalone files below check selected steps. Run them from the repository root.
 
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
+lean lean/Frankl/Descent.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 

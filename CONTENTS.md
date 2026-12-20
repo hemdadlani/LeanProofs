@@ -34,6 +34,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Joint restrictions](preprints/OddGreedy/JointPrimes.md) | Combines 2, 11 and 13 to exclude starts through $10^{38}$ in the checkpoint coordinate. | [Lean](lean/OddGreedy/JointPrimes.lean) · [Forward search](experiments/OddGreedy/jointSieve.c) · [Audit](experiments/OddGreedy/jointAudit.c) |
 | [A decreasing gcd](preprints/OddGreedy/ReturnGcd.md) | Determines the sharp first failure bound of 68 in that interval. The unrestricted case remains open. | [Lean](lean/OddGreedy/ReturnGcd.lean) · [Checks](experiments/OddGreedy/returnGcd.cjs) · [Reproduction](preprints/OddGreedy/ReturnGcd.md#52-reproduction-and-verification-boundary) |
 | [Sharp windows for return numerators](preprints/OddGreedy/DropWindows.md) | Reduces the window at 11 from ten periods to seven and gives finite witnesses for all three primes. | [Lean](lean/OddGreedy/DropWindows.lean) · [Witness checks](experiments/OddGreedy/dropWindows.cjs) |
+| [Fixed representatives](preprints/OddGreedy/FixedStarts.md) | Every passing prefix has descendants that hold their value for arbitrarily many periods before failing. | [Lean arithmetic](lean/OddGreedy/FixedStarts.lean) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -43,7 +44,9 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | --- | --- | --- |
 | [Six exterior points](preprints/Frankl/SixExterior.md) | Extends the five-point theorem by counting traces in two ways. | [Trace checks](experiments/Frankl/sixExterior.cjs) |
 | [Seven exterior points](preprints/Frankl/SevenExterior.md) | Forces every triple of a counterexample to have a disjoint member of size at least eight. | [Lean arithmetic](lean/Frankl/SevenExterior.lean) · [Independent check](experiments/Frankl/sevenExterior.cjs) |
+| [Eight exterior points](preprints/Frankl/EightExterior.md) and [small average traces](preprints/Frankl/LowTraces.md) | Raises the required disjoint member size to nine by two finite searches. | [High means](experiments/Frankl/eightExterior.cjs) · [Low means](experiments/Frankl/lowTraces.cjs) |
 | [Erasing one point of a rare triple](preprints/Frankl/OddTraces.md) | Reduces a hypothetical odd counterexample with two lost images by at least six members. | [Lean counting lemmas](lean/Frankl/OddTraceCounts.lean) |
+| [Three collisions](preprints/Frankl/Descent.md) | Restricts three collisions in a minimum counterexample to two nested remainders with critical markers. | [Lean arithmetic](lean/Frankl/Descent.lean) |
 
 ### Formal results
 
