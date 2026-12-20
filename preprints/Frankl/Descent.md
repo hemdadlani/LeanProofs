@@ -222,9 +222,8 @@ was already at frequency at most $k'-2$. The unlabelled $H$ survives
 because $Q\notin K$. We have produced a smaller counterexample, a
 contradiction.
 
-The test leaves a gap when both single-marker lists have many remainders
-inside $L$. We have neither ruled out that case nor established that a
-counterexample can realize it.
+The [follow-up argument](BlockDeletion.md) excludes $r=3$ by deleting
+several remainders. The case $r\ge4$ remains open here.
 
 The [Lean file](../../lean/Frankl/Descent.lean) checks the numerical
 implications under their stated hypotheses. The constructions and their

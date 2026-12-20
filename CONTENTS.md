@@ -49,6 +49,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Comparable disjoint members](preprints/Frankl/Comparable.md) | Proves abundance for arbitrarily many exterior points when a nonempty disjoint member of size at most seven is comparable with all the others. | [Trace arithmetic](experiments/Frankl/comparable.cjs) |
 | [Erasing one point of a rare triple](preprints/Frankl/OddTraces.md) | Reduces a hypothetical odd counterexample with two lost images by at least six members. | [Lean counting lemmas](lean/Frankl/OddTraceCounts.lean) |
 | [Three collisions](preprints/Frankl/Descent.md) | Restricts three collisions in a minimum counterexample to two nested remainders with critical markers. | [Lean arithmetic](lean/Frankl/Descent.lean) |
+| [Deleting several remainders](preprints/Frankl/BlockDeletion.md) | With three collisions, at least one of the two single-marker overlaps must have size four or larger. | [Lean counting and union lemmas](lean/Frankl/BlockDeletion.lean) |
 
 ### Formal results
 

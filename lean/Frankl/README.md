@@ -16,10 +16,13 @@ For example, if B is {1, 2, 3}, the disjoint members could all be subsets of {4,
 
 The [six-point](../../preprints/Frankl/SixExterior.md) and [seven-point](../../preprints/Frankl/SevenExterior.md) arguments strengthen the disjoint member bound to eight. The [computer-assisted eight-point argument](../../preprints/Frankl/EightExterior.md) raises it to nine. [Odd traces](../../preprints/Frankl/OddTraces.md) gives a separate compression result, extended in [Three collisions](../../preprints/Frankl/Descent.md). The standalone files below check selected steps. Run them from the repository root.
 
+The [comparable-member theorem](../../preprints/Frankl/Comparable.md) allows arbitrarily many exterior points under an inclusion hypothesis. [Deleting several remainders](../../preprints/Frankl/BlockDeletion.md) raises the required overlap in the three-collision case from three to four.
+
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
 lean lean/Frankl/EightExterior.lean
 lean lean/Frankl/Descent.lean
+lean lean/Frankl/BlockDeletion.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
