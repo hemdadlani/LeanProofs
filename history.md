@@ -6,6 +6,14 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ## 20 December 2026
 
+### Odd greedy Egyptian fractions · Erdős #282
+
+- Extended the [count of residue classes admitting arbitrarily late finite failures](preprints/OddGreedy/Fourier11.md#counting-classes-at-unequal-local-depths) to every positive modulus. The [binary check](experiments/OddGreedy/binaryDepths.cjs) verified counts and equal multiplicities through two periods.
+
+### Frankl’s union-closed sets conjecture
+
+- In the [overlap-four case with excess one](preprints/Frankl/BlockDeletion.md#which-side-carries-the-minimal-high-remainders), a written argument forces all minimal high remainders outside $K$ in $D$ onto the same side and gives $\gamma\ge6$.
+
 ### Repository
 
 Switched display equations and Markdown-sensitive inline expressions to [GitHub’s math syntax](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions). All 5,487 expressions passed local MathJax and KaTeX checks.
