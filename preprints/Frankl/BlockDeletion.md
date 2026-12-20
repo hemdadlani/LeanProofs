@@ -192,7 +192,46 @@ means both $R$ and $J$ omit $x$. Now $Q\cup J$ and $R\cup J$ are
 high members of $K$ omitting $x$, so both equal $J$. The inclusions
 are strict since $Q\notin K$ and the three members of $K$ are distinct.
 
+### Which side carries the minimal high remainders?
+
+In the same case, after interchanging the sides if their overlaps
+have equal size, every minimal high $Q$ above lies in $V\setminus B$.
+Moreover $B\cap V$ has three low members in $C\setminus D$, so
+$\gamma\ge6$.
+
+To see this, fix any such $Q$. If it occurs in just one single-marker
+layer, make the balancing deletion on the other side by choosing
+a minimal remainder from $(A\setminus U)\setminus I$ or $B\setminus V$,
+respectively, whenever possible. These differences are downsets
+in their single-marker layers by union closure. If the relevant
+difference is empty, use any minimal remainder.
+
+Take the resulting witness $x$ above. Its slack is exactly one, and
+it cannot occur in any deleted copy. Since $q=1$, equality in the
+cross-pair estimate forces one loss list to contain $x$ only at $H$
+and the other to contain it throughout. Call these the first and
+second sides. Every member of the second original single-marker
+family contains $x$ by the cross-pair property. On the first side
+there is an overlap member other than $H$ since $l\ge2$. It omits
+$x$, so adjoining $J\in D$ produces a high overlap member omitting
+$x$. Thus the first side carries the unique proper high overlap
+member, independently of the choice of $Q$ or balancing deletion.
+
+All low members of $D$ lie in $R$, since adjoining $R$ gives a low
+member of $K$. They therefore omit $x$. The trimming list $I$ consists
+of low members of $D$, so the second side cannot be side $a$ unless
+$I$ is empty. We may therefore label the second side $b$, exchanging
+equal sides if needed. The three proper members of $B\cap V$ are
+low and contain $x$, so they lie in $P\setminus D=C\setminus D$.
+This gives $\gamma\ge6$, hence
+```math
+|B\setminus V|=t-v-r\ge\gamma+u-2-r\ge2.
+```
+Thus if $Q$ had no $b$ copy, our balancing deletion would have removed a member
+of $B$ containing $x$, a contradiction. Since $Q$ omits $x$, it lies
+in $V\setminus B$, as claimed.
+
 These are necessary conditions. The case $r\ge4$ remains unresolved.
-The linked Lean file checks the numerical deductions from
-the counting hypotheses. The set-theoretic construction and the earlier
-descent are written proofs. No claim of priority is made.
+The linked Lean file checks the arithmetic through the three parameter
+triples. The forced chain, the choice of side, the deletion construction
+and the earlier descent rely on written arguments. No claim of priority is made.
