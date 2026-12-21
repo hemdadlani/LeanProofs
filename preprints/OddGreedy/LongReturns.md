@@ -189,9 +189,14 @@ $\log|P_s(-D_i-b)|=d_s\log D_i+O_s(1)$. This gives no numerical cutoff.
 The following bound requires no external theorem or infinite orbit.
 Suppose the denominators through $8t$ are odd integers. At $i=0$ put
 $X_u=D_{8u}$, $N_u=X_u+X_0+16$, $m_u=v_2(N_u)$. For integers
-$2\le s<t$ with $s\nmid t$ we have
+$1\le s<t$ put $g=\gcd(s,t)$. Then
 ```math
-\boxed{\min(m_s,m_t)\le10t+\log_2 N_{\lfloor s/2\rfloor}.}
+\boxed{\min(m_s,m_t)\le m_g+10(t-g)\le\log_2 N_g+10(t-g).}
+```
+In particular distinct prime lags use only $m_1$. For multiples we
+also have the exact rule
+```math
+s\mid t,\quad m_s>10(t-s)\quad\Longrightarrow\quad m_t=m_s-10(t-s).
 ```
 If both $m_s\ge\epsilon\log_2 N_s$ and $m_t\ge\epsilon\log_2 N_t$
 for two distinct prime lags $s<t$ and $\epsilon>0$, then
@@ -213,12 +218,35 @@ from $X_h-X_0$ and at least one at each of the $4u-1$ later steps
 whose next letter is even, since the numerator multiplier is the
 sum of two odd denominators and that even letter.
 
-Write $M=\min(m_s,m_t)$ and $r=t\bmod s\ne0$. Stepping down from
-$t$ to $r$ in strides of $s$ gives $m_r\ge M-10(t-s)$ since each
-comparison above uses $h=s$ and $u\le t-s$. If $r>s/2$, take
-$h=r,u=s-r$ in the same inequality to get
-$m_{s-r}\ge M-10(t-s)-10(s-r)$. Thus for $j=\min(r,s-r)$,
-$M-10t\le m_j\le\log_2 N_{\lfloor s/2\rfloor}$ by growth.
+Set $F_j=m_j+10j$. Taking $h=a,u=b-a$ for $a<b$ gives
+$F_{b-a}\ge\min(F_a,F_b)-10a$ by the valuation inequality for sums.
+Replace the larger index by the difference until both equal $g$.
+Each subtraction reduces the index sum by $a$ and the minimum of
+the two $F$ values by at most $10a$. Thus
+```math
+\min(m_s,m_t)+10s\le\min(F_s,F_t)\le F_g+10(s+t-2g),
+```
+which proves the bound.
+
+For the exact rule suppose $m_h\ge10u$. Then $X_h-X_0$ has valuation
+one since the inputs are odd and their sum is divisible by four.
+The difference valuations after the eight successive steps in period
+$j$, starting at $j=0$, equal $m_h-10j$ plus the offsets
+```math
+(1,-3,-2,-5,-4,-7,-6,-10).
+```
+Indeed the first step uses the factor $N_h$. At all later steps
+the multiplier numerator is odd for an odd next letter and has
+valuation one for an even next letter, since the inputs agree
+modulo four and that letter is 8 or 16. Inductively the displayed
+offsets give valuation at least three before each such even-letter
+step, justifying the agreement. Thus $v_2(N_{h+u}-N_u)=m_h-10u$.
+Equality $m_h=10u$ is impossible since the endpoints are odd.
+
+For $t=ks$ take $h=s,u=(k-1)s$. Induction starting at $k=1$
+gives $m_{(k-1)s}=m_s-10(k-2)s$ for $k\ge2$ under the stated
+hypothesis. This exceeds the valuation of the difference, proving
+the rule by the strict minimum property.
 $\square$
 
 ## Verification and limits
@@ -231,7 +259,7 @@ testing lags from 2 through $p-1$ and discarding returns at proper
 divisors. It finds 4,272 prime-lag hits and 2,054 composite-lag hits,
 of which 3,399 and 1,618 respectively have distinct reflected inputs.
 The binary test uses an initial denominator satisfying
-$2^{96}\mid N_1$ locally and checks the next six comparisons.
+$m_1=96$ locally and checks the next six exact valuations.
 These are finite tests. The arguments above are written proofs, with no Lean
 formalization or claim of priority. Large new prime factors are
 compatible with rapid denominator growth, so this does not force a

@@ -8,6 +8,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Odd greedy Egyptian fractions · Erdős #282
 
+- Tightened the [binary gap](preprints/OddGreedy/LongReturns.md#a-finite-gap-for-powers-of-two) using the gcd of the lags and proved an exact rule for multiples. The [local replay](experiments/OddGreedy/longReturns.cjs) checks six exact valuation drops.
 - [Long reflected returns](preprints/OddGreedy/LongReturns.md) assigns prime divisors by entry step and exact period. Written proofs cover prime lags at a fixed step, each fixed lag of at least two periods on long finite segments, and a binary gap. [Finite checks](experiments/OddGreedy/longReturns.cjs) test the modular argument and binary comparisons.
 - A [written leading digit law](preprints/OddGreedy/Progressions.md#differences-across-unrelated-prefixes) makes $x+2y+4z$ injective on triples of possible infinite survivors. The [recurrence check](experiments/OddGreedy/fourier13.cjs) tests all 4,095 local splits through depth 12.
 - [Arbitrary progressions](preprints/OddGreedy/Progressions.md) bounds possible infinite starts by $17X^{0.26959}$ for every positive step and rules out three equally spaced survivors. Lean checks arithmetic and the last modular step. The Fourier argument is written.
@@ -15,6 +16,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- Excluded $z=2$ for both remaining [overlap-five cases](preprints/Frankl/FifthOverlap.md#both-remaining-cases-need-a-further-high-overlap-copy) by comparing inclusion orders. [Lean](lean/Frankl/FifthOverlap.lean) checks the final frequency inequalities.
 - The [second high member argument](preprints/Frankl/FifthOverlap.md) forces $s\ge2$ at overlap five, and for $r\ge6$ when $z=2$ and $l\ge r-3$. The set argument is written. [Lean](lean/Frankl/FifthOverlap.lean) checks the supply, balancing and final inequalities.
 - Excluded [excess three](preprints/Frankl/ExcessThree.md#forcing-two-copies-on-side-b), the last case at overlap four. In a minimum counterexample three collisions now force an overlap of at least five. The deletion and layer arguments are written proofs. [Lean](lean/Frankl/ExcessThree.lean) checks the balancing and frequency arithmetic.
 - Raised the [excess-three bound](preprints/Frankl/ExcessThree.md#six-additional-occurrences) from five to seven members of $C$ by a written frequency count. At equality $C\setminus D$ has maximum $R\cup W$.
