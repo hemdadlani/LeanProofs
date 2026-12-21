@@ -20,6 +20,8 @@ The [comparable-member theorem](../../preprints/Frankl/Comparable.md) allows arb
 
 At overlap four the [excess-one argument](../../preprints/Frankl/ChainClosure.md), [excess-two argument](../../preprints/Frankl/ExcessTwo.md) and [excess-three argument](../../preprints/Frankl/ExcessThree.md) exclude all remaining cases. Thus three collisions in a minimum counterexample force an overlap of at least five. The Lean files check a closure argument and selected numerical implications.
 
+At overlap five, [a second high member](../../preprints/Frankl/FifthOverlap.md) must occur among the three shared remainders. The same conclusion holds for larger overlaps differing by at most three when each overlap has just one high member.
+
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
 lean lean/Frankl/EightExterior.lean
@@ -28,6 +30,7 @@ lean lean/Frankl/BlockDeletion.lean
 lean lean/Frankl/ChainClosure.lean
 lean lean/Frankl/ExcessTwo.lean
 lean lean/Frankl/ExcessThree.lean
+lean lean/Frankl/FifthOverlap.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
