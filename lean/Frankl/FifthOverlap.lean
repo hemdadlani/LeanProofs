@@ -49,4 +49,17 @@ theorem impossible (r l h a b d g qU qV low N : Nat)
   unfold Range at scope
   omega
 
+-- At overlap five with z = 2, one side must occur twice in every
+-- initial segment of length h. Check the two resulting counts.
+theorem sideB (g u q qU qV lowA lowB : Nat)
+    (hg : 3 ≤ g) (hq : q + 1 ≤ g + qV) (hu : qU ≤ u)
+    (ha : g + 1 + qV ≤ lowA) (hb : g + u ≤ lowB + 4)
+    (hf : 3 * lowA + lowB ≤ 2 * q + qU + qV + 2) : False := by omega
+
+theorem sideA (g u l h q qU qV : Nat)
+    (hs : g + u ≤ h + 5) (hl : h ≤ l + 1)
+    (hq : q + 1 ≤ g + qU) (hu : qU + l ≤ u)
+    (ha : qU ≤ q) (hb : qV ≤ q)
+    (hf : 26 ≤ 2 * q + qU + qV + 2) : False := by omega
+
 end FifthOverlap

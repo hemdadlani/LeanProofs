@@ -179,6 +179,103 @@ cases. $\square$
 The [Lean file](../../lean/Frankl/FifthOverlap.lean) checks the supply
 inequalities in the two cases for $J$, the balancing arithmetic and
 the final contradiction under the indicated counting hypotheses.
-The layer and deletion arguments are written proofs. The cases
-$s\ge2$ and the remaining configurations at larger overlaps are
-outside the scope of this argument.
+The layer and deletion arguments are written proofs.
+
+## Both remaining cases need a further high overlap copy
+
+**Corollary.** At $r=5$ we also have $z\ge3$. Thus at least one
+of the two overlaps contains a high member other than $H$.
+
+Suppose $z=2$. By the theorem $s=2$ or $3$. By (1) and (3) of
+[block deletion](BlockDeletion.md#consequences), if $s=2$ then
+$l\ge2$ and $h=3$, while if $s=3$ then $h=2$ and $l=1$.
+In both cases $h=5-s$, $\delta=0$ and every permitted trim is low.
+We have $n\ge h$ by (2), since
+$3n\ge h+l+d-2s-2$ and $d\ge l+5+s$.
+
+### A common side for every order
+
+Fix a trim. Order the high members of $D\setminus K$ respecting
+inclusion. Delete all copies of the first $h$ in $G$, balancing
+as in the [deletion lemma](BlockDeletion.md#deletion-lemma).
+Let $i,j$ count these remainders on sides $a,b$ before balancing.
+The threshold drops by $m=h+\max(i,j)\le2h$. By minimality some
+point $y\in L$ omitted by a chosen remainder violates the new
+threshold. Indeed the lemma handles all other points, since
+$d+l\ge2h$.
+
+If all of $K$ contains $y$, the lemma gives slack at least
+$l+2\ge h+1$ before deletion. Some member of the trim must omit $y$,
+since otherwise the two full loss lists, $K$ and $E$ lose
+$10+3+2$ occurrences against a threshold drop of eight. Thus every
+member of $B$ contains $y$ by cross coverage. If some member of $K$
+omits $y$, the lemma gives the same containment and slack at least
+five. Hence always $\max(i,j)\ge2$, and **none of the chosen
+remainders belongs to $B$**. Even one containing $y$ would lose
+at least two copies, sufficient since $h+3\ge2h$.
+
+No initial segment of length $h-1$ can have copies on both sides.
+Otherwise delete that shorter segment and balance as before. With
+side counts $i',j'\ge1$ the drop is $m'=h-1+\max(i',j')$.
+Every point of $W$ loses at least $2(h-1)+i'+j'\ge m'+h$ copies.
+Omitted points of $L$ have slack at least $h+1\ge m'$, and all
+other points are handled as before. The unlabelled $H$ survives,
+contradicting minimality.
+
+Consequently exactly one side has at least two copies among the
+first $h$, since that side must already occur among the first $h-1$.
+This side is independent of the order. Swapping adjacent incomparable
+members either preserves the first $h$ as a set or preserves the first
+$h-1$, which already identify the side. To connect any two orders,
+move the desired first member to the front across incomparable members
+and repeat on the remaining list.
+
+### Two frequency contradictions
+
+Take a proper high member $J'$ of $K$, some $x\in H\setminus J'$
+and a critical $w\in W$. Every member of $A,B$ contains $x$ since
+adjoining the two copies of $J'$ gives a high overlap member, hence
+$H$. Count the $q$ remainders with $w$ but without $x$, and their
+$q_U,q_V$ copies as above. They are absent from $A,B,E$. Only
+the $s-1$ proper high members of $K$ can supply duplicate $D,C$
+copies, so
+```math
+N_{x,w}\le N_{w,x}\le2q+q_U+q_V+s-1.
+```
+
+**Side $b$.** Every first $h$ contains at least two members of $V$,
+since none belongs to $B$. High members of $D\setminus K$ outside
+$V$ form a downset by union with unlabelled members. Ordering them
+first bounds their number by $h-2$. Thus
+$q\le(\gamma-3)+(s-1)+(h-2)+q_V=\gamma-1+q_V$.
+Proper high members of $A,B$ lie in $D\setminus K$ since a $C$
+copy would put them in their own overlap. At most $v-5-q_V$ of
+these in $A$ lie in $V$, excluding the disjoint $B\cap V$ and the
+$q_V$ copies. None in $B$ lies in $V$. The low counts therefore obey
+```math
+a_0\ge t-u-1-(h-2)-(v-5-q_V)\ge\gamma+1+q_V,
+\qquad b_0\ge t-v-1-(h-2)\ge\gamma+u-4.
+```
+Counting three labels per low member of $A$ and the separate $B$
+labels gives $N_{x,w}\ge3a_0+b_0>2\gamma+3q_V+u\ge N_{w,x}$,
+impossible.
+
+**Side $a$.** Now $i\ge2$ and $j\le1$. If $|B\setminus V|\ge h-1$,
+take as many balancing deletions as possible from this untouched
+downset. At least $\min(i-j,h-1)\ge i-1$ of them contain the
+resulting witness $y$, which already has slack at least $h+1$. This contradicts
+the drop $h+i$. Hence $\gamma+u-7\le t-v-5\le h-2$.
+
+High members of $D\setminus K$ missing $x$ and outside $U$ form
+a downset with no side $a$ copy. It has size at most $h-2$.
+Thus $q\le\gamma-1+q_U\le\gamma-1+u-l\le5$,
+since $q_U$ excludes $A\cap U$ and $l\ge h-1$. Hence $N_{w,x}\le22$.
+But the loss lists have four low members each and share at most
+$L$. Their seven or more distinct low remainders contribute at
+least three labels each, plus four extra $V$ copies on side $b$
+and the $E$ copy of $L$. This gives $N_{x,w}\ge26$, the last
+contradiction. $\square$
+
+This leaves $(s,z)=(2,3),(2,4),(3,3)$ at overlap five by (1).
+The [Lean checks](../../lean/Frankl/FifthOverlap.lean) cover the
+numerical contradictions. The common-side argument is written.
