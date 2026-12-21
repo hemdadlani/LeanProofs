@@ -1,8 +1,14 @@
-# The low chain at excess three
+# Excluding excess three at overlap four
 
 [Block deletion](BlockDeletion.md) · [Overlap four](BlockDeletion.md#restrictions-at-the-next-overlap)
 
-Use the earlier notation with $r=4$ and $(s,z,h)=(1,2,3)$. Write
+**Theorem.** Under the [overlap-four hypotheses](BlockDeletion.md#restrictions-at-the-next-overlap)
+the triple $(s,z,h)=(1,2,3)$ is impossible. Together with the exclusions
+of [excess one](ChainClosure.md) and [excess two](ExcessTwo.md), this
+forces the larger overlap $r$ to be at least five whenever there are
+exactly three collisions in a minimum-cardinality counterexample.
+
+Suppose to the contrary that $r=4$ and $(s,z,h)=(1,2,3)$. Write
 $R,J$ for the two low members of $K$, ordered by inclusion. This
 ordering exists because their union is again low in $K$. Every low
 member of $D$ is contained in $J$ by union with $J$.
@@ -112,7 +118,7 @@ Thus the required number of occurrences containing $w$ but omitting
 $x$ rises to at least fourteen. The four-copy bound gives at least
 four distinct remainders as claimed.
 
-**Equality restriction.** If $\gamma=7$, every member of $C\setminus D$
+**Equality restriction (optional).** If $\gamma=7$, every member of $C\setminus D$
 contains every critical point of $W$ and is disjoint from $L\setminus R$.
 This follows by applying the bound to every such pair $w,x$, since
 $|C\setminus D|=4$. In particular every low member of $A,B$ belongs
@@ -136,4 +142,78 @@ point, hence equals $H$. Thus $W\subseteq Y\subseteq R\cup W$.
 Taking the union with $R$ gives $R\cup W$ in $C$, outside $K$
 since it meets $W$ and misses $L\setminus R$.
 
-The argument is a written deduction. It leaves the chain case open.
+## Forcing two copies on side b
+
+Return to arbitrary $\gamma\ge7$. Fix the trim $I$ and any initial
+triple of high remainders in $D\setminus K$. Let $i,j$ count the
+members of this triple occurring on sides $a,b$ respectively in $G$.
+By the [witness argument](#a-witness-for-every-initial-triple) none
+belongs to $B$. In particular $j$ counts exactly those belonging to
+$V$. We claim that $j\ge2$.
+
+Otherwise the same argument gives $i\ge2$, since $m=3+\max(i,j)\ge5$.
+In the deletion lemma choose the $i-j$ balancing deletions on side
+$b$ from $B\setminus V$. Indeed this downset is untouched by the
+triple and has size
+```math
+|B\setminus V|=t-v-4\ge\gamma+u-6\ge3,
+```
+using $u\ge l\ge2$. Successively deleting minimal members of the
+downset therefore suffices. The witness for **this choice** of
+deletions belongs to every member of $B$ by the same trim argument.
+Its slack before deletion was at least four and it loses at least
+$i-j$ occurrences. Since $4+i-j\ge3+i=m$, it cannot violate the new
+threshold. This proves the claim.
+
+The high members of $D\setminus K$ outside $V$ form a downset among
+these high remainders. Indeed any smaller member in $V$ would put the
+larger one in $V$ by union with the unlabelled larger member. Ordering
+this downset first now shows that **at most one high member of
+$D\setminus K$ lies outside $V$**.
+
+## Charging the copies in the two marked layers
+
+Fix $w,x$ as in [the frequency count](#a-frequency-cost-of-the-chain).
+Let $q$ be the number of remainders in $C\setminus D$ containing $w$
+but omitting $x$, with $q_U,q_V$ counting those also in $U,V$
+respectively. In the original family the number of occurrences of
+$w$ without $x$ is
+```math
+2q+q_U+q_V\le 3(\gamma-3)+\min(q_U,q_V).
+```
+Indeed only the four layers $C,P,U,V$ can contribute, and $q\le\gamma-3$.
+
+Every high member of $A$ or $B$ other than $H$ belongs to
+$D\setminus K$, since a copy in $C$ would put it in its own overlap,
+whose only high member is $H$. Thus $B$ has at most one such high
+member, since it must be outside $V$. On side $a$, at most one is
+outside $V$, and inside $V$ at most $v-4-q_V$ are possible. Indeed
+the four members of $B\cap V$ and the $q_V$ counted remainders are
+disjoint and unavailable, the latter being outside $D$.
+
+Let $a_0,b_0$ count low members of $A,B$ respectively other than $L$.
+Subtracting $H,L$ and the proper high members gives
+```math
+\begin{aligned}
+a_0 &\ge t-u-2-(1+v-4-q_V)\ge\gamma-1+q_V,\\
+b_0 &\ge t-v-2-1\ge\gamma+u-5\ge\gamma-3+q_U.
+\end{aligned}
+```
+Here $t\ge\gamma+u+v-2$ and $u\ge l+q_U\ge2+q_U$ since the
+counted remainders are absent from $A$.
+
+Cross coverage forces either all of $A$ or all of $B$ to contain
+$x$. Each low member counted on that side contributes at least three
+occurrences of $x$ without $w$ as before, in addition to the eight
+copies of $L$. Hence there are at least
+```math
+8+3\min(a_0,b_0)\ge8+3(\gamma-3)+3\min(q_U,q_V)
+```
+such occurrences. This strictly exceeds the upper bound for $w$
+without $x$, contrary to criticality of $w$. $\square$
+
+The [Lean checks](../../lean/Frankl/ExcessThree.lean) verify the supply
+of balancing deletions, the numerical implication forcing $j\ge2$ and
+the final frequency contradiction given the layer counts. The set
+arguments are written proofs. Larger overlaps and families with more
+than three collisions remain open here.

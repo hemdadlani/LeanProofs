@@ -52,7 +52,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Three collisions](preprints/Frankl/Descent.md) | Restricts three collisions in a minimum counterexample to two nested remainders with critical markers. | [Lean arithmetic](lean/Frankl/Descent.lean) |
 | [Deleting several remainders](preprints/Frankl/BlockDeletion.md) | With three collisions, at least one of the two single-marker overlaps must have size four or larger. | [Lean counting and union lemmas](lean/Frankl/BlockDeletion.lean) |
 | [Excess one](preprints/Frankl/ChainClosure.md) and [excess two](preprints/Frankl/ExcessTwo.md) | Excludes two of the three parameter triples at overlap four. | [Lean closure argument](lean/Frankl/ChainClosure.lean) · [Lean arithmetic](lean/Frankl/ExcessTwo.lean) |
-| [Excess three](preprints/Frankl/ExcessThree.md) | Forces a strict chain and at least five remainders in the layer labelled $c$. | Written proof |
+| [Excess three](preprints/Frankl/ExcessThree.md) | Excludes the last case at overlap four, forcing an overlap of at least five under the three-collision hypothesis. | [Lean arithmetic](lean/Frankl/ExcessThree.lean) |
 
 ### Formal results
 
