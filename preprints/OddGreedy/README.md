@@ -12,6 +12,7 @@ We can choose a different starting denominator for each requested number of repe
 
 - [Fixed starts](FixedStarts.md) shows why every passing prefix allows arbitrarily long finite runs without changing the representative. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
 - [Arbitrary progressions](Progressions.md) bounds the possible infinite starts in any arithmetic progression and shows that three distinct equally spaced starts cannot all survive.
+- [Long reflected returns](LongReturns.md) assigns separate prime factors to the step of entry and the cycle length modulo each prime. It also bounds how closely two large powers of two can occur at distinct prime lags.
 - [Sharp windows](DropWindows.md) reduces the 11-adic bound from ten periods to seven and gives examples showing that each width is necessary for the specified comparisons.
 - [Research report](report.md) covers the conjecture, earlier work, proofs and experiments. See §11 for $W$ and §21 for the sharp frequency bounds.
 - [Counting long runs](Sparsity.md) explains how rare the starting denominators are for long repetitions of $W$.
