@@ -70,6 +70,35 @@ Indeed, suppose all pass through this index. The [inverse tree at 13](Fourier13.
 ```
 This is impossible for $1\le m\le k\le12$. The argument ceases to contradict the congruence when $m=13$. It gives no example of thirteen surviving starts.
 
+## Differences across unrelated prefixes
+
+**Leading digit law.** Let $d=z-z'\ne0$ and $a=v_{13}(d)$. If both starts pass through index $4(a+1)+1$, then
+```math
+\frac{d}{13^a}\equiv \pm 3\cdot7^{\lfloor a/2\rfloor}\pmod{13}.
+```
+In particular the two possible leading digits depend only on the valuation, even when comparing pairs from different parts of the tree.
+
+**Proof.** Use the [forward polynomials and root table](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) and write $\Delta_k=x_k(z)-x_k(z')$, so $\Delta_0=22d$. Whenever $13\mid\Delta_k$ with $k<a$, the polynomial difference quotient gives
+```math
+13\Delta_{k+1}=\Delta_k U_k,\qquad
+U_k\equiv H'_{k\bmod 2}(x_k(z))\equiv
+\begin{cases}
+\pm9 & k\text{ even},\\
+\pm6 & k\text{ odd}
+\end{cases}\pmod{13}.
+```
+Indeed the two roots in each phase have opposite derivatives modulo 13. Each $U_k$ is a unit, so induction gives $v_{13}(\Delta_k)=a-k$ through $k=a$. At that point the roots differ, giving $\Delta_a\equiv\pm1$ in even phase and $\pm4$ in odd phase. Dividing by the accumulated units proves the law since $22^{-1}\equiv3$, $(9\cdot6)^{-1}\equiv7$ and $4/9\equiv-1$ modulo 13. This includes $a=0$ with an empty product.
+
+**Consequences.** Let $S$ be the set of starts passing forever and $`D=(S-S)\setminus\{0\}`$. Then the six sets $D,2D,3D,4D,5D,6D$ are pairwise disjoint. Indeed $id=je$ for $d,e\in D$ and $1\le i,j\le6$ forces equal valuations and then $i\equiv\pm j\pmod{13}$, hence $i=j$.
+
+The law also controls three differences at once. The map
+```math
+S^3\longrightarrow\mathbb Z,\qquad (x,y,z)\longmapsto x+2y+4z
+```
+is injective. For two distinct triples take $a$ minimal among the valuations of their nonzero coordinate differences. Divide the difference of their images by $13^a$ and reduce modulo 13. The law gives a common nonzero factor times a signed sum of a nonempty subset of $1,2,4$. The largest included weight exceeds the sum of the smaller ones, so the absolute value of this signed sum is between 1 and 7. Thus the image difference has valuation exactly $a$. The same proof works for finite passage through $4(a+1)+1$, since differences of higher valuation contribute zero without using the law.
+
 ## Verification and limits
 
-The [Lean file](../../lean/OddGreedy/Progressions.lean) checks the binary discrepancy, constants, coprime horizon bound and final modular obstruction. Run `lean lean/OddGreedy/Progressions.lean` at the repository root. The Fourier proof and the reduction to two digits are written arguments. These bounds still permit isolated survivors and do not settle termination.
+[The direct recurrence check](../../experiments/OddGreedy/fourier13.cjs) tests the predicted digit at every split through depth 12. Run `node experiments/OddGreedy/fourier13.cjs` from the repository root. This tests the local tree at 13 alone.
+
+The [Lean file](../../lean/OddGreedy/Progressions.lean) checks the binary discrepancy, constants, coprime horizon bound and modular obstruction for short averages. Run `lean lean/OddGreedy/Progressions.lean` at the repository root. The Fourier proof, the reduction to two digits and the leading digit law with its consequences are written arguments. These bounds still permit isolated survivors and do not settle termination.
