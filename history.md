@@ -8,6 +8,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Odd greedy Egyptian fractions · Erdős #282
 
+- [Long reflected returns](preprints/OddGreedy/LongReturns.md) assigns prime divisors by entry step and exact period. Written proofs cover prime lags at a fixed step, each fixed lag of at least two periods on long finite segments, and a binary gap. [Finite checks](experiments/OddGreedy/longReturns.cjs) test the modular argument and binary comparisons.
 - A [written leading digit law](preprints/OddGreedy/Progressions.md#differences-across-unrelated-prefixes) makes $x+2y+4z$ injective on triples of possible infinite survivors. The [recurrence check](experiments/OddGreedy/fourier13.cjs) tests all 4,095 local splits through depth 12.
 - [Arbitrary progressions](preprints/OddGreedy/Progressions.md) bounds possible infinite starts by $17X^{0.26959}$ for every positive step and rules out three equally spaced survivors. Lean checks arithmetic and the last modular step. The Fourier argument is written.
 - Extended the [count of residue classes admitting arbitrarily late finite failures](preprints/OddGreedy/Fourier11.md#counting-classes-at-unequal-local-depths) to every positive modulus. The [binary check](experiments/OddGreedy/binaryDepths.cjs) verified counts and equal multiplicities through two periods.
