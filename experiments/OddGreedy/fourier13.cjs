@@ -108,6 +108,21 @@ for (let n=1; n<=12; n++) {
   }
   assert.equal(classes.length,1<<n)
   assert.deepEqual(new Set(classes),predicted)
+  // Compare the two children of every prefix in the direct recurrence.
+  // Every pair first separates at exactly one such split.
+  const children=new Map()
+  for (const z of classes) {
+    const prefix=z%(q/P)
+    if (!children.has(prefix)) children.set(prefix,[])
+    children.get(prefix).push(z)
+  }
+  const digit=3n*7n**BigInt(Math.floor((n-1)/2))%P
+  assert.equal(children.size,2**(n-1))
+  for (const pair of children.values()) {
+    assert.equal(pair.length,2)
+    const gap=mod((pair[1]-pair[0])/(q/P),P)
+    assert(gap===digit || gap===P-digit)
+  }
   total+=classes.length
   if ([4,8,12].includes(n)) {
     // Descriptive only. This floating-point sum is not used in the proof.
