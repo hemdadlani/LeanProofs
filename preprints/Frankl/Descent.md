@@ -223,7 +223,8 @@ because $Q\notin K$. We have produced a smaller counterexample, a
 contradiction.
 
 The [follow-up argument](BlockDeletion.md) excludes $r=3$ by deleting
-several remainders. The case $r\ge4$ remains open here.
+several remainders. The [last case at overlap four](ExcessThree.md)
+is also excluded, leaving $r\ge5$.
 
 The [Lean file](../../lean/Frankl/Descent.lean) checks the numerical
 implications under their stated hypotheses. The constructions and their

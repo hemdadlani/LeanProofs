@@ -14,6 +14,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- Excluded [excess three](preprints/Frankl/ExcessThree.md#forcing-two-copies-on-side-b), the last case at overlap four. In a minimum counterexample three collisions now force an overlap of at least five. The deletion and layer arguments are written proofs. [Lean](lean/Frankl/ExcessThree.lean) checks the balancing and frequency arithmetic.
 - Raised the [excess-three bound](preprints/Frankl/ExcessThree.md#six-additional-occurrences) from five to seven members of $C$ by a written frequency count. At equality $C\setminus D$ has maximum $R\cup W$.
 - Excluded [excess one](preprints/Frankl/ChainClosure.md) and [excess two](preprints/Frankl/ExcessTwo.md) at overlap four, with Lean checks of selected steps. The remaining [excess-three case](preprints/Frankl/ExcessThree.md) requires a strict chain and at least five members of the $C$ layer by a written counting argument.
 - In the [overlap-four case with excess one](preprints/Frankl/BlockDeletion.md#which-side-carries-the-minimal-high-remainders), a written argument forces all minimal high remainders outside $K$ in $D$ onto the same side and gives $\gamma\ge6$.
