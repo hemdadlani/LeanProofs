@@ -85,13 +85,16 @@ for (let bits=2; bits<=110; bits++) {
   assert(roots.length>0)
 }
 const x=roots[0]
-// Keep four additional bits for each of the six comparisons.
-let y=advance(x,134)
-assert.equal((x+y+16n)%(2n**96n),0n)
+// Six comparisons need four spare bits each, plus one for exactness.
+let y=advance(x,135)
+assert.equal((x+y+16n)%(2n**97n),2n**96n)
 for (let u=1; u<=6; u++) {
-  const left=advance(y,134-14*u)
+  const left=advance(y,135-14*u)
   assert(left!==null)
-  assert.equal((left-y)%2n**BigInt(96-10*u),0n)
+  const bit=2n**BigInt(96-10*u)
+  assert.equal((left+x+16n)%(2n*bit),bit)
+  assert.notEqual((left-y)%(2n*bit),0n)
+  assert.equal((left-y)%bit,0n)
   y=left
 }
 console.log({binaryStart:x,roots:roots.length})
