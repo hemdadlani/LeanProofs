@@ -55,6 +55,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excess one](preprints/Frankl/ChainClosure.md) and [excess two](preprints/Frankl/ExcessTwo.md) | Excludes two of the three parameter triples at overlap four. | [Lean closure argument](lean/Frankl/ChainClosure.lean) · [Lean arithmetic](lean/Frankl/ExcessTwo.lean) |
 | [Excess three](preprints/Frankl/ExcessThree.md) | Excludes the last case at overlap four, forcing an overlap of at least five under the three-collision hypothesis. | [Lean arithmetic](lean/Frankl/ExcessThree.lean) |
 | [A second high member](preprints/Frankl/FifthOverlap.md) | At overlap five, at least two of the three shared remainders contain the full block $W$. Also covers a class of larger overlaps. | [Lean arithmetic](lean/Frankl/FifthOverlap.lean) |
+| [Overlap at least six](preprints/Frankl/OverlapSix.md) | Excludes overlap five by treating [three high members](preprints/Frankl/ThreeHigh.md) and two high members with [excess one](preprints/Frankl/ExcessOneFive.md) or [excess two](preprints/Frankl/TwoHigh.md). | [Lean arithmetic](lean/Frankl/OverlapSix.lean) |
 
 ### Formal results
 

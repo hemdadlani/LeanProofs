@@ -277,5 +277,6 @@ and the $E$ copy of $L$. This gives $N_{x,w}\ge26$, the last
 contradiction. $\square$
 
 This leaves $(s,z)=(2,3),(2,4),(3,3)$ at overlap five by (1).
+The [next argument](OverlapSix.md) excludes all three pairs.
 The [Lean checks](../../lean/Frankl/FifthOverlap.lean) cover the
 numerical contradictions. The common-side argument is written.
