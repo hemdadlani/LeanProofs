@@ -4,6 +4,16 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 22 December 2026
+
+### Frankl’s union-closed sets conjecture
+
+- In the three-collision setting, [excess one at any overlap](preprints/Frankl/UniformExcess.md) requires all three collisions to be high and at least four high overlap copies. A [written case split](preprints/Frankl/SixSplit.md) rules out excess one at overlap six. [Lean](lean/Frankl/UniformExcess.lean) checks the numerical implications. Larger excesses remain open at six.
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- Derived the [next strict record index](preprints/OddGreedy/LongReturns.md#the-exact-next-record-index) from earlier binary valuations, assuming the odd-integer segment continues. The written argument has [4,037,461 finite checks](experiments/OddGreedy/longReturns.cjs) through lag five. The new rule has no Lean proof yet.
+
 ## 21 December 2026
 
 ### Odd greedy Egyptian fractions · Erdős #282

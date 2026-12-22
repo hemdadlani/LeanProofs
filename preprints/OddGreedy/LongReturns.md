@@ -333,6 +333,37 @@ Consequently $m_{t-s}=m_t$. Repeat while the larger lag exceeds
 $s$, since subtracting $s$ preserves the gcd and weakens the
 required lower bound on $m_s$.
 
+### The exact next record index
+
+Suppose the denominators are odd integers through $8T$ and
+$F_s=m_s+10s$ is a strict record among the positive lags through
+$s\le T$. Using only those first $s$ values, start with
+$b=\lfloor F_s/10\rfloor+1$. Take $b$ and the following candidates,
+and let $j$ be their minimum.
+
+```math
+r+\frac{F_s-F_r}{10},\qquad
+1\le r<s,\qquad F_r\equiv F_s\pmod{10s}.
+```
+
+**If $j\le T$, the next strict record is exactly at $j$.** Otherwise
+there is no later record through $T$. Even the intervening valuations
+are determined. For $s<t<j$ with $t\le T$, put $R=F_s-10t$ and
+$r=t\bmod s$. Then $m_t=R$ if $r=0$, and $m_t=\min(m_r,R)$ otherwise.
+
+**Proof.** At any $s<t\le T$ with $t\ge b$ we have $F_t>F_s$.
+For $t<b$, $R\ge0$, and equality is impossible by the parity
+argument with $h=s,u=t-s$. If $r=0$, the exact rule for multiples
+gives $m_t=R$. For $r>0$, telescope $N_t-N_r$ in strides of $s$.
+The last difference has valuation $R$ by exact propagation, and
+each earlier one has strictly larger valuation. Thus
+$v_2(N_t-N_r)=R$. When $m_r\ne R$ we get the stated minimum and
+$F_t\le F_s$. When $m_r=R$, adding two odd parts gives $m_t>R$,
+so $F_t>F_s$. This tie is equivalent to $10(t-r)=F_s-F_r$.
+The congruence and strict record assumption give exactly the
+listed candidates, each strictly between $s$ and $b$. The first
+exceedance is the next record. $\square$
+
 ### Sharpness on genuine finite runs
 
 For every $s<t$ with $s\nmid t$, there are arbitrarily long genuine
@@ -405,7 +436,11 @@ of the full position graph.
 It also exhausts the first 20 reflected bits followed by a one
 and 20 zeros. Comparing these words with their shifts tests the
 stronger implication and the record rule for all ten lag pairs
-through five. This additional test uses the sign formula directly.
+through five. It checks 4,037,461 next-record predictions starting
+at records before lag five, including 66,648 new records earlier
+than $b$ within the test horizon and 46,333 predictions beyond
+that horizon. For the latter it verifies absence through lag five.
+This additional test uses the sign formula directly.
 These are finite tests. [Lean](../../lean/OddGreedy/LongReturns.lean)
 checks the subtractive induction giving the strict gcd threshold and
 the two exact values under the comparison and multiples hypotheses. Run

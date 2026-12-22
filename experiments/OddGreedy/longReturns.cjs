@@ -177,6 +177,7 @@ const weight=[1]
 for (let i=0; i<20; ++i) weight.push(weight[i]+[3,2,2,3][i%4])
 const vals=Array(6), records=Array(6)
 let pairs=0, predictions=0
+let nextRecords=0, early=0, beyond=0
 for (let word=1<<20; word<1<<21; ++word) {
   let best=0
   for (let j=1; j<=5; ++j) {
@@ -185,6 +186,25 @@ for (let word=1<<20; word<1<<21; ++word) {
     const score=vals[j]+10*j
     records[j]=score>best
     best=Math.max(score,best)
+  }
+  for (let s=1; s<5; ++s) if (records[s]) {
+    nextRecords++
+    const score=vals[s]+10*s, b=Math.floor(score/10)+1
+    let next=b
+    for (let r=1; r<s; ++r) {
+      const gap=score-(vals[r]+10*r)
+      if (gap%(10*s)===0) next=Math.min(next,r+gap/10)
+    }
+    let actual=s+1
+    while (actual<=5 && !records[actual]) {
+      const R=score-10*actual, r=actual%s
+      assert(R>0)
+      assert.equal(vals[actual],r ? Math.min(vals[r],R) : R)
+      actual++
+    }
+    assert.equal(actual,Math.min(6,next))
+    if (next>5) beyond++
+    else if (next<b) early++
   }
   for (let t=2; t<=5; ++t) for (let s=1; s<t; ++s) {
     pairs++
@@ -201,4 +221,4 @@ for (let word=1<<20; word<1<<21; ++word) {
     }
   }
 }
-console.log({pairs,predictions})
+console.log({pairs,predictions,nextRecords,early,beyond})
