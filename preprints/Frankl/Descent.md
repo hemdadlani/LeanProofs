@@ -224,7 +224,8 @@ contradiction.
 
 The [follow-up argument](BlockDeletion.md) excludes $r=3$ by deleting
 several remainders. The [last case at overlap four](ExcessThree.md)
-is also excluded, leaving $r\ge5$.
+is also excluded. The [overlap-five analysis](OverlapSix.md) raises
+the lower bound to six.
 
 The [Lean file](../../lean/Frankl/Descent.lean) checks the numerical
 implications under their stated hypotheses. The constructions and their

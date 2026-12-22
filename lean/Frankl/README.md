@@ -22,6 +22,8 @@ At overlap four the [excess-one argument](../../preprints/Frankl/ChainClosure.md
 
 At overlap five, [a second high member](../../preprints/Frankl/FifthOverlap.md) must occur among the three shared remainders. The same conclusion holds for larger overlaps differing by at most three when each overlap has just one high member.
 
+The [three remaining cases](../../preprints/Frankl/OverlapSix.md) rule out overlap five entirely. In a minimum counterexample, exactly three collisions for one marker of a triple now force at least six pairs on one of the other two sides.
+
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
 lean lean/Frankl/EightExterior.lean
@@ -31,6 +33,7 @@ lean lean/Frankl/ChainClosure.lean
 lean lean/Frankl/ExcessTwo.lean
 lean lean/Frankl/ExcessThree.lean
 lean lean/Frankl/FifthOverlap.lean
+lean lean/Frankl/OverlapSix.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
