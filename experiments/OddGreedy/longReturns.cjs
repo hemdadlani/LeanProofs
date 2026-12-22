@@ -98,3 +98,107 @@ for (let u=1; u<=6; u++) {
   y=left
 }
 console.log({binaryStart:x,roots:roots.length})
+
+// Lift a prescribed sign word backwards, one input bit per output
+// bit. The first sign is for the reflected input, so flip it back.
+function lift(word) {
+  let out=1n, bits=1
+  for (let j=word.length-1; j>=0; --j) {
+    const b=BigInt(a(2*j)), e=BigInt(a(2*j+1))
+    const sign=word[j] ^ Number(j===0)
+    let z=e===16n ? 7n : 1n
+    if (Number(z%4n===3n)!==sign) z=e-z
+    // Pair output is z(z+e)(z(z+e)+143)/(e b^2).
+    const residual=()=>{
+      const f=z*(z+e)
+      return f*(f+143n)/e-out*b*b
+    }
+    for (let k=1; k<bits; ++k) {
+      if ((residual()>>BigInt(k))&1n) z+=e<<BigInt(k-1)
+    }
+    assert.equal(residual()%(1n<<BigInt(bits)),0n)
+    bits+=e===16n ? 3 : 2
+    out=z
+  }
+  return out
+}
+
+// A connected-component search on the original positions, independent
+// of the proof by deleting two vertices from a smaller cycle.
+function prefix(p,q,n) {
+  const bits=Array(n).fill(0), stack=[n-p]
+  while (stack.length) {
+    const i=stack.pop()
+    if (i<0 || i>=n || bits[i]) continue
+    bits[i]=1
+    stack.push(i-p,i+p,i-q,i+q)
+  }
+  assert.equal(bits[n-q],0)
+  return bits
+}
+
+function replay(word,t) {
+  const start=lift(word)
+  let z=start
+  const heights=[null]
+  for (let j=1; j<=t; ++j) {
+    z=advance(z,14*(t-j+1)+20*t+64)
+    assert(z!==null)
+    const n=z+start+16n
+    const v=(n & -n).toString(2).length-1
+    assert(v<20*t+64)
+    heights.push(v)
+  }
+  return heights
+}
+
+let synchronized=0, sharp=0
+for (let t=2; t<=12; ++t) for (let s=1; s<t; ++s) {
+  let g=s, h=t
+  while (h) [g,h]=[h,g%h]
+  const size=4*(s+t-g)
+  const m=replay([...Array(size).fill(0),1],t)
+  for (const j of [g,s,t]) assert.equal(m[j]+10*j,1+10*(s+t-g))
+  synchronized++
+  if (g===s) continue
+  const w=prefix(4*s,4*t,size-1)
+  for (const [short,long] of [[s,t],[t,s]]) {
+    const v=replay([...w,w[size-1-4*long]],t)
+    assert.equal(v[short],10*(s+t-g-short)-2)
+    assert(v[long]>10*(s+t-g-long))
+    sharp++
+  }
+}
+console.log({synchronized,sharp})
+
+// Exhaust the first 20 reflected signs, followed by a one and
+// 20 zeros. Every shift by 4...20 has a mismatch by position 20.
+const weight=[1]
+for (let i=0; i<20; ++i) weight.push(weight[i]+[3,2,2,3][i%4])
+const vals=Array(6), records=Array(6)
+let pairs=0, predictions=0
+for (let word=1<<20; word<1<<21; ++word) {
+  let best=0
+  for (let j=1; j<=5; ++j) {
+    const diff=word^(word>>>(4*j))
+    vals[j]=weight[31-Math.clz32(diff & -diff)]
+    const score=vals[j]+10*j
+    records[j]=score>best
+    best=Math.max(score,best)
+  }
+  for (let t=2; t<=5; ++t) for (let s=1; s<t; ++s) {
+    pairs++
+    let g=s,h=t
+    while (h) [g,h]=[h,g%h]
+    if (vals[s]<10*(t-g)-1) continue
+    if (vals[t]>=10*(s-g)-1) {
+      assert.equal(vals[s]+10*s,vals[g]+10*g)
+      assert.equal(vals[t]+10*t,vals[g]+10*g)
+    }
+    if (records[s]) {
+      assert.equal(vals[t],t%s ? vals[t%s] : vals[s]-10*(t-s))
+      if (t%s) predictions++
+    }
+  }
+}
+console.log({pairs,predictions})

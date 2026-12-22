@@ -249,6 +249,143 @@ hypothesis. This exceeds the valuation of the difference, proving
 the rule by the strict minimum property.
 $\square$
 
+## When two large valuations determine each other
+
+Keep the odd-integer hypothesis through step $8t$ and set $g=\gcd(s,t)$
+for $1\le s<t$. We have the equivalence
+```math
+\begin{aligned}
+&m_s>10(t-g)\quad\text{and}\quad m_t>10(s-g)\\
+&\hspace{22mm}\Longleftrightarrow\\
+&m_g>10(s+t-2g).
+\end{aligned}
+```
+Whenever they hold, $m_g$ determines **both** values by
+```math
+\boxed{m_s+10s=m_t+10t=m_g+10g.}
+```
+Thus for coprime lags the two large valuations must lie on the
+same line determined by the first return. This improves the preceding
+gcd inequality in the large-valuation range.
+
+**Proof.** The second condition gives the displayed equalities by
+the exact rule for multiples, and hence the first condition.
+Conversely induct on the sum of the two lags, allowing equal lags
+as the trivial base case. The difference estimate above gives
+```math
+m_{t-s}\ge\min(m_t,m_s-10(t-s))>10(s-g).
+```
+Also $m_s>10((t-s)-g)$. The lags $s,t-s$ have the same gcd and
+satisfy the induction hypotheses, in either order. Hence
+$m_g=m_s+10(s-g)>10(s+t-2g)$, as required. $\square$
+
+### Predicting returns after a record
+
+Still assume only an odd-integer segment through step $8t$.
+The following implication reaches two units lower in each valuation
+than the strict thresholds above. Recall $F_j=m_j+10j$.
+```math
+m_s\ge10(t-g)-1,\quad m_t\ge10(s-g)-1
+\quad\Longrightarrow\quad F_s=F_t=F_g.
+```
+
+First, $m_h=10u-1$ is impossible if $h+u\le t$ and $h,u\ge1$.
+Indeed the offset calculation above still works. Before each step
+after the first with an even next letter, the input difference
+has valuation at least two, enough for agreement modulo four.
+The predicted final valuation would be $-1$, impossible for integers.
+
+Induct on $s+t$. If $g=s$, this exclusion and the earlier parity
+argument with $h=s,u=t-s$ force $m_s>10(t-s)$, so the exact rule
+for multiples applies. Otherwise,
+```math
+m_{t-s}\ge\min(m_t,m_s-10(t-s))\ge10(s-g)-1.
+```
+Since $m_s\ge10((t-s)-g)-1$, the smaller pair $s,t-s$ satisfies
+the two hypotheses in the appropriate order. Its indices are distinct
+because $s\nmid t$. Thus $F_s=F_g$, giving
+$m_g\ge10(s+t-2g)-1>10(t-g)$ since $s>g$. The exact rule applied
+to $g,t$ finishes the induction.
+
+In particular if $F_t>F_s$, then $m_s\le10(t-g)-2$, since otherwise
+$F_t>F_s\ge10(s+t-g)-1$ would force equality. Thus a new record
+must wait until
+```math
+t\ge g+\left\lceil\frac{m_s+2}{10}\right\rceil.
+```
+
+For a fixed start, suppose $F_s$ is a strict record among positive
+lags through $s$. Whenever $t>s$ and $m_s\ge10(t-g)-1$ we can predict
+the exact value from the first $s$ returns as follows.
+```math
+m_t=
+\begin{cases}
+m_s-10(t-s), & s\mid t,\\
+m_{t\bmod s}, & s\nmid t.
+\end{cases}
+```
+The divisible case follows from the base case above. Otherwise
+$F_g<F_s$, so $m_t\le10(s-g)-2$. The difference estimate gives
+```math
+v_2(N_t-N_{t-s})\ge m_s-10(t-s)\ge10(s-g)-1>m_t.
+```
+Consequently $m_{t-s}=m_t$. Repeat while the larger lag exceeds
+$s$, since subtracting $s$ preserves the gcd and weakens the
+required lower bound on $m_s$.
+
+### Sharpness on genuine finite runs
+
+For every $s<t$ with $s\nmid t$, there are arbitrarily long genuine
+finite runs with
+```math
+m_s=10(t-g)-2,\qquad m_t>10(s-g),
+```
+and also runs with
+```math
+m_s>10(t-g),\qquad m_t=10(s-g)-2.
+```
+In either case the displayed equalities for the three shifted values
+fail. These are the nearest attainable misses once the prefix extends
+through step $8(s+t-g)$. The construction uses the period threshold
+from [Fine and Wilf](https://doi.org/10.1090/S0002-9939-1965-0174934-9).
+We give the binary argument directly.
+
+Write one bit for each even-index denominator, recording its residue
+modulo four. Flip only the initial bit. This gives the sign word $y$
+of the trajectory starting from $-X_0-16$, since reflection preserves
+the first output. Its shift by $4j$ starts at $X_j$, so their initial
+difference has valuation $m_j$. By the [binary pair law](ProductRuns.md#22-the-prime-2),
+each matching bit costs the corresponding weight in the repeating list
+$(3,2,2,3)$, while a first mismatching bit means valuation one there.
+Thus $m_j$ is one plus the total weight before that mismatch. Agreement
+for $4k$ bits gives $m_j\ge10k+1$. A mismatch among these bits gives
+at most $10k-2$, with equality at the last bit.
+
+Put $p=4s,\ q=4t,\ d=4g$ and $n=p+q-d-1$. We construct a word
+on positions $0,\ldots,n-1$ having periods $p,q$ but with different
+bits at $n-p$ and $n-q$. Connect positions at distances $p$ or $q$.
+It suffices to separate the two positions into different connected
+components, since one can assign a constant bit on each component.
+
+Both positions have residue $d-1$ modulo $d$. On that residue class
+write the indices as $d-1+dk$, with $0\le k\le A+B-3$,
+$A=s/g$ and $B=t/g$. The edges are differences $A,B$.
+This graph is the cycle with step $A$ modulo $A+B$, with its last
+two numbered vertices removed. Indeed $\gcd(A,B)=1$, and steps
+$\pm A$ modulo $A+B$ give precisely the indicated differences.
+The two removed vertices are nonadjacent since $A,B\ge2$.
+The neighbors of the removed vertex $A+B-2$ are $A-2,B-2$,
+now in different components. These represent $n-q,n-p$.
+
+Set the next bit $y_n$ to either of these two bits. One period
+extends by one position while the other fails there. Thus one
+comparison matches its entire required prefix, and the other
+misses at its last bit. This proves both claims by the weight rule.
+Any additional bits may be prescribed. Undoing the initial flip and
+using [free lifting at all three primes](ProductRuns.md#23-joining-the-periods)
+realizes each finite choice by a genuine run, with a potentially
+different start for each length.
+
 ## Verification and limits
 
 Run `node experiments/OddGreedy/longReturns.cjs` from the repository
@@ -260,7 +397,21 @@ divisors. It finds 4,272 prime-lag hits and 2,054 composite-lag hits,
 of which 3,399 and 1,618 respectively have distinct reflected inputs.
 The binary test uses an initial denominator satisfying
 $m_1=96$ locally and checks the next six exact valuations.
-These are finite tests. The arguments above are written proofs, with no Lean
-formalization or claim of priority. Large new prime factors are
+For every $1\le s<t\le12$ the script lifts a prescribed sign word
+backwards and replays the denominator recurrence at 2. It checks
+66 synchronized pairs and 86 sharp misses, two per non-divisor pair.
+The test constructs the latter by searching the connected components
+of the full position graph.
+It also exhausts the first 20 reflected bits followed by a one
+and 20 zeros. Comparing these words with their shifts tests the
+stronger implication and the record rule for all ten lag pairs
+through five. This additional test uses the sign formula directly.
+These are finite tests. [Lean](../../lean/OddGreedy/LongReturns.lean)
+checks the subtractive induction giving the strict gcd threshold and
+the two exact values under the comparison and multiples hypotheses. Run
+`lean lean/OddGreedy/LongReturns.lean` from the repository root.
+The valuation inputs, strengthened implication, record predictions,
+sharpness construction and prime estimates are written proofs.
+No priority claim is made. Large new prime factors are
 compatible with rapid denominator growth, so this does not force a
 failure of the three local conditions.
