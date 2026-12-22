@@ -21,7 +21,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | Manuscript | Main result | Supporting materials |
 | --- | --- | --- |
 | [Prime delays](preprints/OddGreedy/PrimeDelay.md) | Bounds the first occurrence of a prime divisor. | [Lean](lean/OddGreedy/PrimeDelay.lean) · [Checks](experiments/OddGreedy/primeDelay.cjs) |
-| [Long reflected returns](preprints/OddGreedy/LongReturns.md) | Separates prime products by entry step and exact period, including composite lags on long finite runs. | [Finite checks](experiments/OddGreedy/longReturns.cjs) |
+| [Long reflected returns](preprints/OddGreedy/LongReturns.md) | Separates prime products by entry step and exact period and gives sharp thresholds for two large binary valuations. | [Lean induction](lean/OddGreedy/LongReturns.lean) · [Finite checks](experiments/OddGreedy/longReturns.cjs) |
 | [Limits of prime tests](preprints/OddGreedy/PrimeTest.md) | Shows how prime restrictions can persist after an invalid choice. | [Lean](lean/OddGreedy/PrimeTest.lean) · [Examples](experiments/OddGreedy/rationalContinuation.cjs) |
 | [Overlapping windows](preprints/OddGreedy/ProductRuns.md) | Realizes arbitrary finite strings of continuing observations and derives a polynomial test. | [Lean](lean/OddGreedy/ProductRuns.lean) · [Construction](experiments/OddGreedy/productRuns.cjs) |
 | [Square divisibility](preprints/OddGreedy/Polynomial.md) | Factors polynomial jumps and studies two families of primes. | [Lean](lean/OddGreedy/PolynomialSteps.lean) · [Audit](experiments/OddGreedy/polynomialAudit.c) |

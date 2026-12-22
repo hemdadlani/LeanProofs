@@ -4,6 +4,12 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 21 December 2026
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Two large binary valuations](preprints/OddGreedy/LongReturns.md#when-two-large-valuations-determine-each-other) determine each other through the gcd of the lags. [Lean](lean/OddGreedy/LongReturns.lean) checks the induction from valuation hypotheses. A written construction proves sharpness, with [finite replays](experiments/OddGreedy/longReturns.cjs) through lag twelve.
+
 ## 20 December 2026
 
 ### Odd greedy Egyptian fractions · Erdős #282
