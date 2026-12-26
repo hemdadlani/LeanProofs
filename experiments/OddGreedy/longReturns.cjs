@@ -177,7 +177,7 @@ const weight=[1]
 for (let i=0; i<20; ++i) weight.push(weight[i]+[3,2,2,3][i%4])
 const vals=Array(6), records=Array(6)
 let pairs=0, predictions=0
-let nextRecords=0, early=0, beyond=0
+let nextRecords=0, transitions=0, early=0, windowSharp=0, beyond=0
 for (let word=1<<20; word<1<<21; ++word) {
   let best=0
   for (let j=1; j<=5; ++j) {
@@ -193,7 +193,10 @@ for (let word=1<<20; word<1<<21; ++word) {
     let next=b
     for (let r=1; r<s; ++r) {
       const gap=score-(vals[r]+10*r)
-      if (gap%(10*s)===0) next=Math.min(next,r+gap/10)
+      if (gap%(10*s)===0) {
+        assert(10*r+vals[r]<=vals[s])
+        next=Math.min(next,r+gap/10)
+      }
     }
     let actual=s+1
     while (actual<=5 && !records[actual]) {
@@ -203,8 +206,24 @@ for (let word=1<<20; word<1<<21; ++word) {
       actual++
     }
     assert.equal(actual,Math.min(6,next))
-    if (next>5) beyond++
-    else if (next<b) early++
+    if (actual>5) {
+      beyond++
+      continue
+    }
+    transitions++
+    if (vals[s]<=10) assert.equal(actual,b)
+    if (actual<b) {
+      early++
+      const r=actual%s
+      assert(r>0)
+      let g=s,h=actual
+      while (h) [g,h]=[h,g%h]
+      assert.equal(vals[r],score-10*actual)
+      assert(vals[r]<=10*(s-g)-2)
+      assert.equal(b-actual,1+Math.floor(vals[r]/10))
+      assert(b-actual<=s-g)
+      if (b-actual===s-g) windowSharp++
+    }
   }
   for (let t=2; t<=5; ++t) for (let s=1; s<t; ++s) {
     pairs++
@@ -221,4 +240,5 @@ for (let word=1<<20; word<1<<21; ++word) {
     }
   }
 }
-console.log({pairs,predictions,nextRecords,early,beyond})
+assert.equal(nextRecords,transitions+beyond)
+console.log({pairs,predictions,nextRecords,transitions,early,windowSharp,beyond})

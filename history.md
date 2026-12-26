@@ -4,6 +4,16 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 25 December 2026
+
+### Frankl’s union-closed sets conjecture
+
+- [Excluded the chain](preprints/Frankl/ChainExcessTwo.md) for two high collisions and excess two at every overlap size. The deletion proof is written. [Lean](lean/Frankl/ChainExcessTwo.lean) checks supply, low counts and slack. The incomparable case remains at six.
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- Bounded [how early the next record can occur](preprints/OddGreedy/RecordWindow.md). The [finite replay](experiments/OddGreedy/longReturns.cjs) found equality in 21,938 early transitions. The proof is written.
+
 ## 22 December 2026
 
 ### Frankl’s union-closed sets conjecture
