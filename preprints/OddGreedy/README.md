@@ -10,7 +10,7 @@ W=(8,11,16,13,16,11,8,13).
 
 We can choose a different starting denominator for each requested number of repetitions. Whether **one fixed denominator** can make this continue forever remains open here. The reports distinguish finite experiments, computer-assisted arguments and results checked in Lean.
 
-- [Fixed starts](FixedStarts.md) shows why every passing prefix allows arbitrarily long finite runs without changing the representative. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
+- [Fixed starts](FixedStarts.md) shows that every passing prefix has deeper descendants whose own representatives stay unchanged for arbitrarily long finite runs. The original representative may fail immediately. For example, $G_0(2)=2288$ but $G_1(2)=1$. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
 - [Arbitrary progressions](Progressions.md) bounds the possible infinite starts in any arithmetic progression and shows that three distinct equally spaced starts cannot all survive.
 - [Long reflected returns](LongReturns.md) assigns separate prime factors to the step of entry and the cycle length modulo each prime. It also bounds how closely two large powers of two can occur at distinct prime lags.
 - [Sharp windows](DropWindows.md) reduces the 11-adic bound from ten periods to seven and gives examples showing that each width is necessary for the specified comparisons.

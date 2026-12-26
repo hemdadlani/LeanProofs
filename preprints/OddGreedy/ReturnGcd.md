@@ -270,6 +270,13 @@ The following table lists every start in the interval with $G_8=2288$. Indices s
 | 75012275407244732464755023057498535066 | 66 | 1 | 60 |
 | 99175679879643136993493709267588134435 | 68 | 1 | 60 |
 
+The first nonunit need not mark an invalid greedy choice. In rows
+2 and 7 the [direct choice replay](../../scripts/audit.cjs) gives
+$13\mid q_{65}$, $2\nmid q_{65}$ and $11\nmid q_{65}$.
+Since $D_{65}$ is a unit at all three primes, the odd choice with
+$16q_{65}-D_{65}=11$ is greedy and the numerator 11 survives
+reduction. The new denominator fails the 13-unit test at index 66.
+
 The two longest examples have a common obstruction. In the first and last rows, $D_{67}\equiv3\bmod16$, so the prescribed choice $`q_{67}=(D_{67}+13)/8`$ is even. In table order the gcds of these two choices with 286 are 2 and 22. This is the first invalid choice in each run. Lean checks the two gcds. JavaScript independently checks the residues of $D_{67}$.
 
 **Why the table suffices.** Passing through 67 implies $`r_{0,8}=13,\ r_{1,8}=16,\ r_{2,8}=11`$ by (1), using the updates at 64, 65 and 66. Thus it implies $G_8=2288$. If $`G_8<2288`$, a missing odd prime or a missing factor 2 gives $r_{56,1}=1$, $r_{58,1}=1$ or $r_{57,1}=1$. The remaining possibility is that the binary factor is 8. Then $D_{65}$ is a unit at 2 and $`v_2(D_{65}+11)=3`$, so $D_{66}$ has negative valuation, giving $r_{59,1}=1$. Thus every start omitted from the table has $f\le67$ and $j\le59$. On the eight listed starts $f$ and $j$ are checked individually. Monotonicity excludes a maximal $G_9$ for all omitted starts as well. This proves the claims once the enumeration is justified.

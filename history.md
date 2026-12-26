@@ -6,11 +6,19 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ## 26 December 2026
 
+### Repository
+
+- [Audited both research programs](AUDIT.md), added [cross-checks](scripts/audit.cjs) and included the return, gcd and record replays in [routine verification](scripts/verify.cjs). The audit distinguishes AI review, finite computations and formal implications.
+
 ### Frankl’s union-closed sets conjecture
+
+- [Lean examples](lean/Frankl/TraceCredit.lean) check that the numerical assumptions permit equality at 42. They do not construct a family. All three projections of the 27-member two-loss example passed the [finite check](scripts/audit.cjs).
 
 - Excluded the [empty opposite difference](preprints/Frankl/EmptyDifference.md) at every overlap size. For exactly two high collisions and excess two, [repeated traces](preprints/Frankl/TraceCredit.md) raise the required overlap from nine to 42. The structural proofs are written. [Lean](lean/Frankl/TraceCredit.lean) checks four numerical implications.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- Clarified the [fixed-start quantifiers](preprints/OddGreedy/README.md) and [first nonunit index](preprints/OddGreedy/ReturnGcd.md). An [independent modular replay](experiments/OddGreedy/recordAudit.cjs) checked 524,800 record comparisons on one long finite trajectory.
 
 - Constructed [finite runs with simultaneous lookup scores](preprints/OddGreedy/RecordWindow.md#both-scores-can-occur-together) where ignoring the upper score gives an arbitrarily large delay. The proof is written and the [replay](experiments/OddGreedy/longReturns.cjs) checks 24 binary lifts.
 
