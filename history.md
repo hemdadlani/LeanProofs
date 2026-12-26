@@ -8,9 +8,13 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
-- [Excluded the chain](preprints/Frankl/ChainExcessTwo.md) for two high collisions and excess two at every overlap size. The deletion proof is written. [Lean](lean/Frankl/ChainExcessTwo.lean) checks supply, low counts and slack. The incomparable case remains at six.
+- For two high collisions and excess two, the [common layer](preprints/Frankl/CommonLayer.md) and [frequency comparison](preprints/Frankl/Incomparable.md) force at least seven high overlap copies and overlap at least nine. [Lean](lean/Frankl/CommonLayer.lean) checks arithmetic only. The structural arguments are written.
+
+- [Excluded the chain](preprints/Frankl/ChainExcessTwo.md) for two high collisions and excess two at every overlap size. The deletion proof is written. [Lean](lean/Frankl/ChainExcessTwo.lean) checks supply, low counts and slack.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- Reduced the next-record prediction to [two score lookups](preprints/OddGreedy/RecordWindow.md#two-exact-score-lookups). The [finite replay](experiments/OddGreedy/longReturns.cjs) checks 274,960 comparisons and finds eight early transitions requiring the upper score. The proof is written.
 
 - Bounded [how early the next record can occur](preprints/OddGreedy/RecordWindow.md). The [finite replay](experiments/OddGreedy/longReturns.cjs) found equality in 21,938 early transitions. The proof is written.
 

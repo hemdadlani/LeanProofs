@@ -16,3 +16,38 @@ The [finite replay](../../experiments/OddGreedy/longReturns.cjs) through
 lag five checks 3,991,128 observed transitions. Of 66,648 early
 transitions, 21,938 attain equality in the window bound. This tests
 the reflected words, without claiming an infinite odd-integer run.
+
+## Two exact score lookups
+
+Keep the odd-integer hypothesis through $8T$. Even without assuming
+that $s$ is a record, for $1\le s<t\le T$ with $10t\le F_s$ we have
+$$
+F_t>F_s\quad\Longleftrightarrow\quad F_{t-s}=m_s.
+$$
+Indeed [exact propagation](LongReturns.md#a-finite-gap-for-powers-of-two)
+gives $v_2(N_t-N_{t-s})=F_s-10t$. Adding $N_{t-s}$ to this difference
+exceeds that valuation exactly when the two valuations agree, since
+two odd parts sum to an even integer.
+
+Now let $s$ be a strict record and write $m_s=10sq+\rho$ with
+$0\le\rho<10s$. Maintain the first positive lag for each exact score
+seen before $s$. The following ordered lookups determine the next
+record if it lies within the horizon.
+
+1. If $10s+\rho$ occurred first at $r$, return $qs+r$.
+2. Otherwise if $\rho$ occurred first at $r$, return $(q+1)s+r$.
+3. Otherwise return $b=\lfloor F_s/10\rfloor+1$.
+
+If the answer exceeds $T$, there is no further record through $T$.
+For proof, the [gcd bound](LongReturns.md#predicting-returns-after-a-record)
+applied to $F_s>F_r$ gives $m_r\le10(s-\gcd(r,s))-2$ for every
+$1\le r<s$. Thus $0<F_r<20s$. The two scores listed are the only
+possibilities congruent to $F_s$ modulo $10s$. Substitution into the
+[next record rule](LongReturns.md#the-exact-next-record-index)
+gives the stated indices. The first group always precedes the second
+since $r<s$, and is empty for $q=0$ by strictness.
+
+The same replay checks 274,960 comparisons for the equivalence and
+4,037,461 predictions through lag five for the lookup rule. Of the
+66,648 observed early transitions, eight require the first lookup
+and 66,640 use the second. Thus both lookups matter in this model.
