@@ -22,7 +22,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | --- | --- | --- |
 | [Prime delays](preprints/OddGreedy/PrimeDelay.md) | Bounds the first occurrence of a prime divisor. | [Lean](lean/OddGreedy/PrimeDelay.lean) · [Checks](experiments/OddGreedy/primeDelay.cjs) |
 | [Long reflected returns](preprints/OddGreedy/LongReturns.md) | Separates prime products by entry step and period, gives sharp thresholds for two binary valuations and predicts the [next record](preprints/OddGreedy/LongReturns.md#the-exact-next-record-index). | [Lean induction](lean/OddGreedy/LongReturns.lean) · [Finite checks](experiments/OddGreedy/longReturns.cjs) |
-| [Early record window](preprints/OddGreedy/RecordWindow.md) | Bounds how early the next record can occur using the gcd of the two lags. | [Finite checks](experiments/OddGreedy/longReturns.cjs) |
+| [Early record window](preprints/OddGreedy/RecordWindow.md) | Bounds the advance and shows [why the upper score matters](preprints/OddGreedy/RecordWindow.md#both-scores-can-occur-together). | [Finite checks](experiments/OddGreedy/longReturns.cjs) |
 | [Limits of prime tests](preprints/OddGreedy/PrimeTest.md) | Shows how prime restrictions can persist after an invalid choice. | [Lean](lean/OddGreedy/PrimeTest.lean) · [Examples](experiments/OddGreedy/rationalContinuation.cjs) |
 | [Overlapping windows](preprints/OddGreedy/ProductRuns.md) | Realizes arbitrary finite strings of continuing observations and derives a polynomial test. | [Lean](lean/OddGreedy/ProductRuns.lean) · [Construction](experiments/OddGreedy/productRuns.cjs) |
 | [Square divisibility](preprints/OddGreedy/Polynomial.md) | Factors polynomial jumps and studies two families of primes. | [Lean](lean/OddGreedy/PolynomialSteps.lean) · [Audit](experiments/OddGreedy/polynomialAudit.c) |
@@ -60,6 +60,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excess one at arbitrary overlap](preprints/Frankl/UniformExcess.md) | Restricts the high members for any overlap and excludes excess one [at overlap six](preprints/Frankl/SixSplit.md). | [Lean arithmetic](lean/Frankl/UniformExcess.lean) |
 | [Excess two at arbitrary overlap](preprints/Frankl/ChainExcessTwo.md) | Excludes nested collisions when exactly two are high and the excess is two. | [Lean arithmetic](lean/Frankl/ChainExcessTwo.lean) |
 | [Incomparable collisions](preprints/Frankl/Incomparable.md) | A [common layer](preprints/Frankl/CommonLayer.md) forces overlap at least nine when exactly two collisions are high and the excess is two. | [Lean arithmetic](lean/Frankl/CommonLayer.lean) |
+| [Repeated traces](preprints/Frankl/TraceCredit.md) | Excludes an [empty opposite difference](preprints/Frankl/EmptyDifference.md) and raises the bound from nine to 42 for two high collisions at excess two. | [Lean arithmetic](lean/Frankl/TraceCredit.lean) |
 
 ### Formal results
 
