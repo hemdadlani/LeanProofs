@@ -171,6 +171,25 @@ for (let t=2; t<=12; ++t) for (let s=1; s<t; ++s) {
 }
 console.log({synchronized,sharp})
 
+// Both lookup scores occur. Compare each prediction with a direct scan.
+let simultaneous=0
+for (let k=1; k<=8; ++k) for (let q=1; q<=3; ++q) {
+  const s=5*k, lower=(q+1)*s+1, upper=q*s+3*k
+  const word=Array.from({length:4*k*(5*(q+1)+2)},(_,i)=>
+    [1,0,1,1,0][Math.floor(i/(4*k))%5])
+  word.fill(1,word.length-4*k)
+  const m=replay(word,lower)
+  const F=m.map((v,j)=>v+10*j)
+  assert.equal(m[s],10*q*s+10*k+1)
+  assert.equal(Math.max(...F.slice(1,s)),60*k+1)
+  assert.equal(F.indexOf(60*k+1),3*k)
+  assert.equal(F.indexOf(10*k+1),1)
+  assert.equal(F.findIndex(v=>v>F[s]),upper)
+  assert.equal(lower-upper,2*k+1)
+  simultaneous++
+}
+console.log({simultaneous})
+
 // Exhaust the first 20 reflected signs, followed by a one and
 // 20 zeros. Every shift by 4...20 has a mismatch by position 20.
 const weight=[1]

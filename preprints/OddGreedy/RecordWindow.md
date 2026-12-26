@@ -51,3 +51,43 @@ The same replay checks 274,960 comparisons for the equivalence and
 4,037,461 predictions through lag five for the lookup rule. Of the
 66,648 observed early transitions, eight require the first lookup
 and 66,640 use the second. Thus both lookups matter in this model.
+
+## Both scores can occur together
+
+The cost of ignoring the upper score can be arbitrarily large, even
+when the lower lookup succeeds. For any integers $k,q\ge1$, put
+$s=5k$. There are arbitrarily long genuine finite runs where $s$ is
+a strict record and the lower lookup alone predicts the next record
+**$2k+1$ lags too late**.
+
+Use the [reflected sign construction](LongReturns.md#sharpness-on-genuine-finite-runs).
+Repeat the five symbols $1,0,1,1,0$, writing each symbol as $4k$
+identical bits. Number the symbols from zero. At symbol $5(q+1)+1$
+change the zero to a one. We need the word only through this change.
+By the weight rule a first mismatch after $4d$ bits gives valuation
+$10d+1$. At shift $4s$ the first mismatch occurs after $4(qs+k)$
+bits, so $m_s=10qs+10k+1$.
+
+For earlier lags $r$, compare the shifted word with the first three
+symbols $1,0,1$. The following table gives the number $d$ of matching
+four-bit blocks before the first mismatch.
+
+| Lag | $d$ |
+| --- | --- |
+| $0<r<k$ | $k-r$ |
+| $k\le r<2k$ | $0$ |
+| $2k\le r<3k$ | $k$ |
+| $r=3k$ | $3k$ |
+| $3k<r<4k$ | $4k-r$ |
+| $4k\le r<5k$ | $0$ |
+
+At $3k$ the fourth symbols differ. Hence the largest earlier score
+is $F_{3k}=60k+1<F_s$, and $F_1=10k+1$ even for $k=1$.
+With $\rho=10k+1$, the upper lookup returns $qs+3k$, while the
+lower one returns $(q+1)s+1$. Their difference is $2k+1$.
+Free lifting as in the linked construction realizes any sufficiently
+long finite extension, with the start allowed to vary.
+
+The [binary replay](../../experiments/OddGreedy/longReturns.cjs)
+checks all 24 choices $1\le k\le8$, $1\le q\le3$ by lifting and
+scanning the resulting scores directly.
