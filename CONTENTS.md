@@ -59,6 +59,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Overlap at least six](preprints/Frankl/OverlapSix.md) | Excludes overlap five by treating [three high members](preprints/Frankl/ThreeHigh.md) and two high members with [excess one](preprints/Frankl/ExcessOneFive.md) or [excess two](preprints/Frankl/TwoHigh.md). | [Lean arithmetic](lean/Frankl/OverlapSix.lean) |
 | [Excess one at arbitrary overlap](preprints/Frankl/UniformExcess.md) | Restricts the high members for any overlap and excludes excess one [at overlap six](preprints/Frankl/SixSplit.md). | [Lean arithmetic](lean/Frankl/UniformExcess.lean) |
 | [Excess two at arbitrary overlap](preprints/Frankl/ChainExcessTwo.md) | Excludes nested collisions when exactly two are high and the excess is two. | [Lean arithmetic](lean/Frankl/ChainExcessTwo.lean) |
+| [Incomparable collisions](preprints/Frankl/Incomparable.md) | A [common layer](preprints/Frankl/CommonLayer.md) forces overlap at least nine when exactly two collisions are high and the excess is two. | [Lean arithmetic](lean/Frankl/CommonLayer.lean) |
 
 ### Formal results
 

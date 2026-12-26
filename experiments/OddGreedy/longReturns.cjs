@@ -178,6 +178,7 @@ for (let i=0; i<20; ++i) weight.push(weight[i]+[3,2,2,3][i%4])
 const vals=Array(6), records=Array(6)
 let pairs=0, predictions=0
 let nextRecords=0, transitions=0, early=0, windowSharp=0, beyond=0
+let comparisons=0, lowerHits=0, upperHits=0
 for (let word=1<<20; word<1<<21; ++word) {
   let best=0
   for (let j=1; j<=5; ++j) {
@@ -190,6 +191,15 @@ for (let word=1<<20; word<1<<21; ++word) {
   for (let s=1; s<5; ++s) if (records[s]) {
     nextRecords++
     const score=vals[s]+10*s, b=Math.floor(score/10)+1
+    const q=Math.floor(vals[s]/(10*s)), rho=vals[s]%(10*s)
+    let lower=0,upper=0
+    for (let r=1; r<s; ++r) {
+      const old=vals[r]+10*r
+      assert(old<20*s)
+      if (!lower && old===rho) lower=r
+      if (!upper && old===rho+10*s) upper=r
+    }
+    const lookup=upper ? q*s+upper : lower ? (q+1)*s+lower : b
     let next=b
     for (let r=1; r<s; ++r) {
       const gap=score-(vals[r]+10*r)
@@ -206,6 +216,7 @@ for (let word=1<<20; word<1<<21; ++word) {
       actual++
     }
     assert.equal(actual,Math.min(6,next))
+    assert.equal(actual,Math.min(6,lookup))
     if (actual>5) {
       beyond++
       continue
@@ -213,6 +224,8 @@ for (let word=1<<20; word<1<<21; ++word) {
     transitions++
     if (vals[s]<=10) assert.equal(actual,b)
     if (actual<b) {
+      if (upper) upperHits++
+      else lowerHits++
       early++
       const r=actual%s
       assert(r>0)
@@ -227,6 +240,10 @@ for (let word=1<<20; word<1<<21; ++word) {
   }
   for (let t=2; t<=5; ++t) for (let s=1; s<t; ++s) {
     pairs++
+    if (10*(t-s)<=vals[s]) {
+      comparisons++
+      assert.equal(vals[t]+10*t>vals[s]+10*s,vals[t-s]+10*(t-s)===vals[s])
+    }
     let g=s,h=t
     while (h) [g,h]=[h,g%h]
     if (vals[s]<10*(t-g)-1) continue
@@ -241,4 +258,6 @@ for (let word=1<<20; word<1<<21; ++word) {
   }
 }
 assert.equal(nextRecords,transitions+beyond)
-console.log({pairs,predictions,nextRecords,transitions,early,windowSharp,beyond})
+assert.equal(early,lowerHits+upperHits)
+console.log({pairs,predictions,nextRecords,transitions,early,windowSharp,beyond,
+  comparisons,lowerHits,upperHits})
