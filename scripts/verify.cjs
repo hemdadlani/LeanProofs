@@ -31,7 +31,9 @@ for (const file of files) {
 }
 
 const scripts = files.filter(f => /^experiments\/Frankl\/.*\.cjs$/.test(f))
-for (const name of ['binaryDepths', 'fourier11', 'fourier11Audit', 'dropWindows', 'wordCounts']) {
+scripts.push('scripts/audit.cjs')
+for (const name of ['binaryDepths', 'fourier11', 'fourier11Audit', 'dropWindows', 'wordCounts',
+  'longReturns', 'recordAudit', 'returnGcd']) {
   scripts.push('experiments/OddGreedy/' + name + '.cjs')
 }
 for (const file of scripts) {

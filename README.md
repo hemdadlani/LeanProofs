@@ -11,6 +11,8 @@ A collection of mathematical research notes, Lean 4 proofs and reproducible comp
 
 ## Navigating the collection
 
+- [Research audit](AUDIT.md) traces the main arguments, records independent checks and identifies what remains unverified.
+
 - [Contents](CONTENTS.md) groups results by question and links each manuscript to its supporting files.
 - [Preprints](preprints/) contains the research manuscripts in Markdown.
 - [Lean proofs](lean/README.md) explains how to check the formal results.

@@ -178,8 +178,11 @@ From the repository root in PowerShell with the project's Lean toolchain, use th
 ~~~powershell
 $env:ELAN_HOME="$PWD\.elan"
 .\.elan\bin\lean lean/OddGreedy/JointPrimes.lean
+if ($LASTEXITCODE -ne 0) { throw "Lean check failed" }
 .\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS experiments/OddGreedy/jointSieve.c -o .lake/jointSieveList.exe
+if ($LASTEXITCODE -ne 0) { throw "Forward compile failed" }
 .\.elan\bin\leanc -O3 -std=c11 -Wall -DPRINT_FINALISTS experiments/OddGreedy/jointAudit.c -o .lake/jointAuditList.exe
+if ($LASTEXITCODE -ne 0) { throw "Backward compile failed" }
 .\.lake\jointSieveList.exe | Set-Content -Encoding ascii .lake/jointSieveList.txt
 if ($LASTEXITCODE -ne 0) { throw "Forward sieve failed" }
 .\.lake\jointAuditList.exe | Set-Content -Encoding ascii .lake/jointAuditList.txt
@@ -187,12 +190,14 @@ if ($LASTEXITCODE -ne 0) { throw "Backward audit failed" }
 $src=Get-Content -Raw lean/OddGreedy/JointPrimes.lean
 $expected=[regex]::Matches($src,'[0-9]{30,}') | ForEach-Object { $_.Value } | Sort-Object
 if ($expected.Count -ne 59) { throw "Wrong number of Lean inputs" }
+$counts="4194304,2097152,64,4096,431992247,1887315,59,0"
 foreach ($name in @('.lake/jointSieveList.txt','.lake/jointAuditList.txt')) {
   $rows=Get-Content -LiteralPath $name
   $found=$rows | Where-Object { $_ -match '^[0-9]{30,}$' } | Sort-Object
   if (($found.Count -ne 59) -or (Compare-Object $expected $found)) { throw "Mismatched finalists" }
-  Write-Output "$name matches all 59 Lean inputs"
-  $rows | Where-Object { $_ -notmatch '^[0-9]{30,}$' }
+  $stats=$rows | Where-Object { $_ -notmatch '^[0-9]{30,}$' }
+  if (($stats -join ',') -ne $counts) { throw "Mismatched counts" }
+  Write-Output "$name matches all counts and 59 Lean inputs"
 }
 ~~~
 

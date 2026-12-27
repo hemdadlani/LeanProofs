@@ -37,4 +37,13 @@ theorem overlap (A B N r ly a b δ g uy q c d i f j m : Nat)
     (hi : N+6+2*c+4*i+ly ≤ 2*g+3*q+4*a+uy) :
     17+f+2*j ≤ m ∧ 38 ≤ a ∧ 42 ≤ r := by omega
 
+-- Audit: the numerical hypotheses alone permit equality at 42.
+-- These examples instantiate the implications, not a set family.
+example : 42 = 42 ∧ 3 < 42 ∧ 2*3+2*42+2*3 ≤ 20+2*38+1+2 ∧
+    42 < 20+38 ∧ 17 ≤ 20 ∧ 21 ≤ 42 := by
+  apply repeated 20 42 130 42 42 3 38 2 0 3 57 0 0 0 19 1 20 <;> decide
+
+example : 17+1+2*1 ≤ 20 ∧ 38 ≤ 38 ∧ 42 ≤ 42 := by
+  apply overlap 20 42 130 42 3 38 2 0 3 57 0 0 0 19 1 1 20 <;> decide
+
 end TraceCredit
