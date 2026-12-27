@@ -26,6 +26,8 @@ The [excess-one proof](../../preprints/Frankl/UniformExcess.md) restricts all ov
 
 The [three remaining cases](../../preprints/Frankl/OverlapSix.md) rule out overlap five entirely. In a minimum counterexample, exactly three collisions for one marker of a triple now force at least six pairs on one of the other two sides.
 
+For arbitrary overlaps, [excess one](../../preprints/Frankl/UniformExcess.md) and [the chain exclusion](../../preprints/Frankl/ChainExcessTwo.md) leave a narrower question when exactly two of the three collisions are high. At excess two, [replacing a single copy](../../preprints/Frankl/Blockers.md) and [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md) force overlap at least 132. This bound is conditional on these additional hypotheses. The argument for larger overlaps remains open here.
+
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
 lean lean/Frankl/EightExterior.lean
@@ -37,6 +39,11 @@ lean lean/Frankl/ExcessThree.lean
 lean lean/Frankl/FifthOverlap.lean
 lean lean/Frankl/OverlapSix.lean
 lean lean/Frankl/UniformExcess.lean
+lean lean/Frankl/ChainExcessTwo.lean
+lean lean/Frankl/CommonLayer.lean
+lean lean/Frankl/TraceCredit.lean
+lean lean/Frankl/Blockers.lean
+lean lean/Frankl/PartialDeletion.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
