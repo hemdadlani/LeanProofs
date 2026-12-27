@@ -6,6 +6,10 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ## 27 December 2026
 
+### Frankl’s union-closed sets conjecture
+
+- For three collisions with exactly two high and excess two, [the forced split](preprints/Frankl/Blockers.md) and a [general deletion test](preprints/Frankl/PartialDeletion.md) raise the necessary overlap from 42 to $4\gamma+92\ge132$, where $\gamma$ counts the members meeting the triple only at the erased marker. [Lean](lean/Frankl/Blockers.lean) proves two closure lemmas and [checks](lean/Frankl/PartialDeletion.lean) block restriction and arithmetic. The full counting and minimality arguments are written.
+
 ### Odd greedy Egyptian fractions · Erdős #282
 
 - [Return ratios](preprints/OddGreedy/ReturnRatios.md) extend the one-period test to every lag. A genuine infinite run would force a limit inferior of one at each fixed lag. The uniform bound after failure and the sharp 33-period window are written arguments. [Lean](lean/OddGreedy/ReturnRatios.lean) checks the residue tables, the reflection argument assuming nonperiodicity and the scaled minimum.

@@ -62,6 +62,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excess two at arbitrary overlap](preprints/Frankl/ChainExcessTwo.md) | Excludes nested collisions when exactly two are high and the excess is two. | [Lean arithmetic](lean/Frankl/ChainExcessTwo.lean) |
 | [Incomparable collisions](preprints/Frankl/Incomparable.md) | A [common layer](preprints/Frankl/CommonLayer.md) forces overlap at least nine when exactly two collisions are high and the excess is two. | [Lean arithmetic](lean/Frankl/CommonLayer.lean) |
 | [Repeated traces](preprints/Frankl/TraceCredit.md) | Excludes an [empty opposite difference](preprints/Frankl/EmptyDifference.md) and raises the bound from nine to 42 for two high collisions at excess two. | [Lean arithmetic](lean/Frankl/TraceCredit.lean) |
+| [A forced split](preprints/Frankl/Blockers.md) | A [deletion test](preprints/Frankl/PartialDeletion.md) forces at least six partial remainders and raises the required overlap to 132 when exactly two collisions are high and the excess is two. | [Closure and counts](lean/Frankl/Blockers.lean) · [Block restriction and arithmetic](lean/Frankl/PartialDeletion.lean) |
 
 ### Formal results
 
