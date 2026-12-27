@@ -63,6 +63,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Incomparable collisions](preprints/Frankl/Incomparable.md) | A [common layer](preprints/Frankl/CommonLayer.md) forces overlap at least nine when exactly two collisions are high and the excess is two. | [Lean arithmetic](lean/Frankl/CommonLayer.lean) |
 | [Repeated traces](preprints/Frankl/TraceCredit.md) | Excludes an [empty opposite difference](preprints/Frankl/EmptyDifference.md) and raises the bound from nine to 42 for two high collisions at excess two. | [Lean arithmetic](lean/Frankl/TraceCredit.lean) |
 | [A forced split](preprints/Frankl/Blockers.md) | A [deletion test](preprints/Frankl/PartialDeletion.md) forces at least six partial remainders and raises the required overlap to 132 when exactly two collisions are high and the excess is two. | [Closure and counts](lean/Frankl/Blockers.lean) · [Block restriction and arithmetic](lean/Frankl/PartialDeletion.lean) |
+| [Restricting high traces](preprints/Frankl/TraceRestriction.md) | A uniform frequency bound excludes two boundary values and raises the conditional overlap bound to 134. | [Lean](lean/Frankl/TraceRestriction.lean) · [Four-point experiment](experiments/Frankl/traceWeights.cjs) |
 
 ### Formal results
 

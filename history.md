@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Restricting high traces](preprints/Frankl/TraceRestriction.md) rules out two boundary values and strengthens the conditional overlap bound to $4\gamma+94\ge134$. [Lean](lean/Frankl/TraceRestriction.lean) checks closure and arithmetic. The frequency counts and use of minimality are written. A [four-point search](experiments/Frankl/traceWeights.cjs) tests a stronger proposed inequality.
+
 - For three collisions with exactly two high and excess two, [the forced split](preprints/Frankl/Blockers.md) and a [general deletion test](preprints/Frankl/PartialDeletion.md) raise the necessary overlap from 42 to $4\gamma+92\ge132$, where $\gamma$ counts the members meeting the triple only at the erased marker. [Lean](lean/Frankl/Blockers.lean) proves two closure lemmas and [checks](lean/Frankl/PartialDeletion.lean) block restriction and arithmetic. The full counting and minimality arguments are written.
 
 ### Odd greedy Egyptian fractions · Erdős #282
