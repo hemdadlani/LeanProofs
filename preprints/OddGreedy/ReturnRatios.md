@@ -26,7 +26,8 @@ H_{i,s}=R_{i,s}^{1/\lambda}.
 At lag one $H_{i,1}=R_{i,1}$ is exactly the earlier $R_i$,
 since $N_{i,1}=q_i^2 L_i$ and its outside part includes $A_i^2$.
 
-**Theorem.** On a genuine infinite run $H_{i,s}>1$ everywhere.
+**Theorem, genuine case.** Suppose the run is genuine forever.
+Then $H_{i,s}>1$ everywhere.
 For every fixed $s\ge1$,
 ```math
 \liminf_{i\to\infty}H_{i,s}
@@ -36,7 +37,7 @@ For any sequence of positive integer lags $s_j\to\infty$,
 ```math
 \lim_{j\to\infty}\min_{t\in\{3,7\}} H_{8j+t,s_j}=1.
 ```
-If even one prime fails, then for every sufficiently large $n$ and **all** $s\ge1$,
+**Failure case.** If even one prime fails, then for every sufficiently large $n$ and **all** $s\ge1$,
 ```math
 \min_{0\le t<8}H_{n+t,s}
 \le (1+16/D_n)^{256}\,\kappa\,8^{1/\lambda-1},
@@ -59,8 +60,9 @@ by the geometric sum. The lower estimate $D_{i+8s}>D_i^d/C_i^\lambda$
 gives the upper bound since $d/\lambda\le256$.
 For the reverse estimate use $a_j(D_{j+1}+h)<(D_j+a_{j+1})^2$
 whenever $h<a_{j+1}q_j$. Take $h=a_{j+2}$ until the last step,
-then $h=D_i+b$. This last choice works since
-$16q_{i+8s-1}>D_{i+8s-1}\ge D_iq_i>16q_i>D_i+b$.
+then $h=D_i+b$. Write $u=i+8s-1$. Since
+$q_u>D_u/16\ge D_iq_i/16>q_i$, the last choice satisfies
+$a_{u+1}q_u=a_i q_u>a_i q_i=D_i+b$.
 Iterating proves the strict inequality on the left.
 
 ## Genuine runs
@@ -75,7 +77,10 @@ in period $j$ take the forms
 | 13 | $(U,1,V,11)$ | $`U\in\{6,9\}`$ and $`V\in\{4,11\}`$ |
 | 11 | $(9,A,B,C)$ | $`(A,B)\in\{(3,9),(6,9),(1,2),(8,2)\}`$ and $`C\in\{4,5\}`$ |
 
-Each tuple identifies one continuing row at that prime.
+Each tuple identifies one continuing row at that prime. Here a
+continuing period includes the endpoint congruence $D_{8j+8}\equiv205\bmod286$
+as well as the unit conditions throughout. For a comparison on a finite
+run we require these conditions through the later of the two periods.
 At phases 3 and 7 the next letter is 13, so 13 cannot divide either sum.
 If 11 divides both sums, the row at $j+s$ has
 $(A',B',C')=(9-A,B,9-C)$.

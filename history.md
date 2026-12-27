@@ -4,6 +4,12 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 27 December 2026
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Return ratios](preprints/OddGreedy/ReturnRatios.md) extend the one-period test to every lag. A genuine infinite run would force a limit inferior of one at each fixed lag. The uniform bound after failure and the sharp 33-period window are written arguments. [Lean](lean/OddGreedy/ReturnRatios.lean) checks the residue tables, the reflection argument assuming nonperiodicity and the scaled minimum.
+
 ## 26 December 2026
 
 ### Repository
