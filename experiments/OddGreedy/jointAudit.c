@@ -4,6 +4,7 @@ extern int putchar(int);
 typedef unsigned long long U;
 typedef unsigned __int128 W;
 _Static_assert(sizeof(U)==8 && sizeof(W)==16,"word sizes");
+/* main and both backward builders return zero on success. */
 #define VERIFY(b) do { if (!(b)) return 1; } while (0)
 static void digits(W x) {
     if (x>=10) digits(x/10);
@@ -66,7 +67,7 @@ static int back2(void) {
     VERIFY(m==2*P);
     U t=inv2(143);
     for (unsigned j=0;j<N;j++) bins[0][j]=(((bins[0][j]-205)/2)*t)&(P-1);
-    return 1;
+    return 0;
 }
 
 /* Solve H_j(x)=13*y as in Fourier13.md. Precompute through six digits,
@@ -145,7 +146,7 @@ static int back13(void) {
         while (x%22) x+=q;
         roots[i]=x/22;
     }
-    return 1;
+    return 0;
 }
 /* Compute the 11-adic choices before multiplying by the current
    denominator. All moduli are at most 11^17. */
@@ -205,7 +206,8 @@ int main(void) {
     W Q=powi(13,DEPTH), L=Q*H, X=powi(10,38);
     U invQ=inv2((U)Q), invH=inv2(H), invL=invQ*invH, mask=P-1;
     U inv11=reciprocal(Q%H,H);
-    VERIFY(back2() && back13());
+    VERIFY(back2()==0);
+    VERIFY(back13()==0);
     for (int k=1;k<=17;k++) for (U b=8;b<=16;b++)
         if (b!=11) units[k][b]=reciprocal(b,(U)powi(11,k));
     for (U b=11;b<=13;b+=2) {

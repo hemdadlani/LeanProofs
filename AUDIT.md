@@ -6,8 +6,9 @@ not external peer review or a certification of originality.
 
 **Verdict.** We found no fatal implication error on the reviewed routes
 to the conditional Frankl bound or the odd greedy record rule. We found
-two reporting ambiguities on odd greedy, corrected below. The most
-important missing results are structural. Neither route forces an
+two reporting ambiguities and a shared C error-handling defect in the
+odd greedy work. The corrected searches gave the same results.
+The most important missing results are structural. Neither route forces an
 arbitrary counterexample into the special configuration being studied.
 
 ## Frankl
@@ -18,8 +19,13 @@ arbitrary counterexample into the special configuration being studied.
   actual families. If the members disjoint from a triple are contained
   in a common set of at most five points, an abundant point exists in
   the triple or that set. The [extension to eight](preprints/Frankl/EightExterior.md)
-  uses a written reduction and finite checks. We reran the scripts
-  but did not independently reconstruct every enumeration in that extension.
+  uses a written reduction and finite checks. Alongside the repository
+  scripts, a separate AI pass enumerated labelled triples and grouped
+  them into 23 types. It also reconstructed 245 eligible bases in the
+  [low-mean search](preprints/Frankl/LowTraces.md) using a different
+  order and closure implementation. It found no violation. Both
+  approaches rely on the same reduction and configuration theorems.
+  We did not independently reconstruct the entire earlier seven-point proof.
 * [conjecture_iff_oddTwoOutside](lean/Frankl/FranklOddGlobal.lean)
   gives a genuine equivalence. Its restricted assertion concerns **all**
   odd families satisfying the rare-triple and two-loss hypotheses.
@@ -35,10 +41,9 @@ arbitrary counterexample into the special configuration being studied.
 
 ### Dependency check for the bound 42
 
-1. [Descent](preprints/Frankl/Descent.md) starts with a smallest
-   counterexample **containing a chosen triple** in the sense that
-   global cardinality is minimized first and the existence of the
-   triple is then assumed. Counting marker occurrences gives
+1. [Descent](preprints/Frankl/Descent.md) minimizes cardinality
+   **over all counterexamples** and only then assumes the existence
+   of a triple. Counting marker occurrences gives
    $\ell=e+j+1+\delta_a+\delta_b$. At three losses the projection and
    deletion arguments force the two double-marker remainders.
 2. [Block deletion](preprints/Frankl/BlockDeletion.md) requires the
@@ -121,17 +126,39 @@ checks, this runs the following.
 | [Return gcd](experiments/OddGreedy/returnGcd.cjs) and [reflected words](experiments/OddGreedy/longReturns.cjs) | Includes 4,037,461 predictions through lag five, with 46,333 checked only for absence through the horizon, and 24 binary lifts testing simultaneous scores. |
 | [Independent record replay](experiments/OddGreedy/recordAudit.cjs) | One 8,206-transition start, 1,026 checkpoints, 524,800 comparisons after the first lag, 494,048 subsequent records and 2,080 early records. No upper lookup occurred. Shifted starts are correlated. The replay retains 128 bits and rejects unresolved valuations. |
 
+### C search controls
+
 The [C reproduction instructions](preprints/OddGreedy/ReturnGcd.md#52-reproduction-and-verification-boundary)
 are separate from CI. The eight-candidate theorem in
 [ReturnGcd.lean](lean/OddGreedy/ReturnGcd.lean) checks the list supplied
 to it. The completeness of the list depends on the reductions and C
-enumerations, which share the same mathematical filters.
+enumerations, which share the same mathematical filters. We separately
+checked the local root conditions, modulus sizes, and inclusive interval
+endpoints by inspection. This is not a formal proof of the enumerations.
 
-We rebuilt both programs with `leanc -O3 -std=c11 -Wall -DRETURN_EIGHT`.
-The forward and backward runs independently matched all eight Lean
-inputs and the published stage counts in order
-(16,777,216, 65,536, 4,096, 262,144, 2,738,481,004, 11,971,260,
-1,436 and 8). This reproduces the report under its search assumptions.
+**Defect and fix.** At the reviewed revision, an internal check that
+failed returned 1 from a list builder. The builders also returned 1 on
+success, so the caller could continue with incomplete tables. This
+affected `tree2` and `tree13` in the [forward sieve](experiments/OddGreedy/jointSieve.c)
+and `back2` and `back13` in the [backward search](experiments/OddGreedy/jointAudit.c).
+All four now return zero on success and the callers check each result.
+Boolean residue tests still return true for a passing input.
+
+**Negative controls.** For each builder, in a temporary source copy,
+replace the condition of its first internal `CHECK` or `VERIFY` with
+zero. Insert `return 7;` immediately after the corresponding checked
+call in `main` to flag any erroneous continuation. Recompile separately
+in each mode below. All eight tests exited with status 1 and no output.
+
+**Full reruns.** We rebuilt the corrected programs with
+`leanc -O3 -std=c11 -Wall` plus the indicated definition. Both
+traversals matched the sorted Lean inputs and every published stage
+count in each mode.
+
+| Definition | Lean input list | Stage counts in order |
+| --- | --- | --- |
+| [PRINT_FINALISTS](preprints/OddGreedy/JointPrimes.md#5-reproduction-scope-and-open-question) | 59 in [JointPrimes](lean/OddGreedy/JointPrimes.lean) | 4194304, 2097152, 64, 4096, 431992247, 1887315, 59, 0 |
+| [RETURN_EIGHT](preprints/OddGreedy/ReturnGcd.md#52-reproduction-and-verification-boundary) | 8 in [ReturnGcd](lean/OddGreedy/ReturnGcd.lean) | 16777216, 65536, 4096, 262144, 2738481004, 11971260, 1436, 8 |
 
 ## Literature and novelty
 
@@ -148,6 +175,12 @@ greedy numerators, periodic words and fixed denominators.
   conclusion from an overlap restriction conditional on three losses.
   [Work on bounded height](https://arxiv.org/abs/2608.25147) also uses
   minimality under different assumptions.
+* [Bugeaud, Evertse and Győry, Theorem 2.1(i)](https://arxiv.org/pdf/1708.08290#page=3)
+  requires a fixed integer polynomial of degree at least two without
+  multiple zeros and a fixed finite prime set. The application to
+  [long returns](preprints/OddGreedy/LongReturns.md#the-size-at-a-fixed-step)
+  fixes the pullback length before taking the limit. The theorem
+  does not give constants uniform in that length.
 * [Pihko on the greedy odd algorithm](https://www.fq.math.ca/Scanned/39-3/pihko.pdf)
   already studies prescribed initial numerator sequences. The
   [discussion of conventions](https://erdosproblems.ai/wiki/library/unit_fractions/pihko_2001_remarks_greedy_odd_egyptian_fraction_algorithm/open_problem_1_1)
@@ -155,7 +188,7 @@ greedy numerators, periodic words and fixed denominators.
   prefixes by itself should not be claimed as a new idea.
 
 No priority conclusion follows from this search. We did not verify
-all outside proofs, the full frequency and Fourier arguments, all
+all outside proofs, every frequency and Fourier argument, all
 search implementations, or the original ten-problem shortlist.
 The next high-value checks are a formal projection and deletion
 theorem for actual families and a formal link from the rational

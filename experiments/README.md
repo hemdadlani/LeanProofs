@@ -11,6 +11,13 @@ node experiments/Frankl/sevenExterior.cjs
 
 ## Odd greedy experiments
 
+The [research audit](../AUDIT.md) lists the checks added to CI.
+[recordAudit.cjs](OddGreedy/recordAudit.cjs) tests the score lookups
+on a long denominator trajectory. [scripts/audit.cjs](../scripts/audit.cjs)
+checks the eight candidate starts, a fixed-prefix example and three
+Frankl projections. Run both through `node scripts/verify.cjs` from the
+repository root. The two exhaustive C searches run separately.
+
 [dropWindows.cjs](OddGreedy/dropWindows.cjs) computes the first drops in the [finite sharpness examples](../preprints/OddGreedy/DropWindows.md).
 
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)

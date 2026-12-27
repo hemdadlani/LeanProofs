@@ -20,6 +20,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 - Clarified the [fixed-start quantifiers](preprints/OddGreedy/README.md) and [first nonunit index](preprints/OddGreedy/ReturnGcd.md). An [independent modular replay](experiments/OddGreedy/recordAudit.cjs) checked 524,800 record comparisons on one long finite trajectory.
 
+- Fixed failure propagation in the [forward](experiments/OddGreedy/jointSieve.c) and [backward](experiments/OddGreedy/jointAudit.c) C searches. The [reproduction instructions](preprints/OddGreedy/JointPrimes.md#5-reproduction-scope-and-open-question) now reject mismatched counts as well as mismatched finalists.
+
 - Constructed [finite runs with simultaneous lookup scores](preprints/OddGreedy/RecordWindow.md#both-scores-can-occur-together) where ignoring the upper score gives an arbitrarily large delay. The proof is written and the [replay](experiments/OddGreedy/longReturns.cjs) checks 24 binary lifts.
 
 ## 25 December 2026

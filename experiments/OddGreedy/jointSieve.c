@@ -4,6 +4,7 @@ extern int putchar(int);
 typedef unsigned long long U;
 typedef unsigned __int128 W;
 _Static_assert(sizeof(U)==8 && sizeof(W)==16, "need 64 and 128 bits");
+/* main and both tree builders return zero on success. */
 #define CHECK(c) do {if (!(c)) return 1;} while (0)
 static void digits(W v) {
     if (v>=10) digits(v/10);
@@ -108,7 +109,7 @@ static int tree13(void) {
             }
         }
     }
-    return 1;
+    return 0;
 }
 #define N (1u<<PAIRS)
 #define P (1ULL<<BITS)
@@ -147,7 +148,7 @@ static int tree2(U inv) {
         U x=even[PAIRS%2][i];
         even[1-PAIRS%2][cursor[x/WIDTH]++]=x;
     }
-    return 1;
+    return 0;
 }
 int main(void) {
     W X=power(10,38), Q=power(13,DEPTH), L=H*Q;
@@ -158,7 +159,8 @@ int main(void) {
     while (invQ<H && invQ*(Q%H)%H!=1) invQ++;
     CHECK(invQ<H && (((U)L*invL)&(P-1))==1);
     CHECK(X/L<WIDTH && X+L>X && X/L*K+K*K<((W)1<<64));
-    CHECK(tree2(invL) && tree13());
+    CHECK(tree2(invL)==0);
+    CHECK(tree13()==0);
     unsigned rows=0,total=0;
 #ifdef RETURN_EIGHT
     for (U r=0;r<K;r++) if (eleven(r,2))
