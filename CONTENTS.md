@@ -27,6 +27,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Overlapping windows](preprints/OddGreedy/ProductRuns.md) | Realizes arbitrary finite strings of continuing observations and derives a polynomial test. | [Lean](lean/OddGreedy/ProductRuns.lean) · [Construction](experiments/OddGreedy/productRuns.cjs) |
 | [Square divisibility](preprints/OddGreedy/Polynomial.md) | Factors polynomial jumps and studies two families of primes. | [Lean](lean/OddGreedy/PolynomialSteps.lean) · [Audit](experiments/OddGreedy/polynomialAudit.c) |
 | [A gap between prime products](preprints/OddGreedy/PrimeGap.md) | Separates genuine runs from failed continuations by a ratio. | [Lean](lean/OddGreedy/PrimeGap.lean) · [Checks](experiments/OddGreedy/primeGap.cjs) |
+| [Return ratios at every lag](preprints/OddGreedy/ReturnRatios.md) | Proves a conditional limit inferior of one at each fixed lag and a sharp uniform gap after failure. | [Lean row and constant checks](lean/OddGreedy/ReturnRatios.lean) |
 
 ### Can one integer sustain the pattern forever?
 
