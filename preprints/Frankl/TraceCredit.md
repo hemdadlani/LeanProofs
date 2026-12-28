@@ -15,9 +15,9 @@ which also occur as low members of $X$.
 
 **Theorem.** With $s=h=2$ we have $r\ge42$. More precisely,
 $`l_X=r>l_Y`$, $R=L$, $A_0\le a$, $a\ge38$ and
-$$
+```math
 m\ge 2\gamma+2(r-a)+2l_Y-1-b.
-$$
+```
 
 ## A point in the trace family
 
@@ -36,10 +36,10 @@ By minimality some point $p$ occurs in at least half the members.
 The tag occurs only $a$ times, so $p\in L$ and some member of $X$
 omits it. Let $i,f,j$ count hits of $p$ in $\mathcal T,\mathcal A$
 and their intersection, respectively. Counting both layers gives
-$$
+```math
 2(2i+f-j)\ge2a+A_0-m,\qquad
 4i+3f\ge2a+A_0-m+f+2j.
-$$
+```
 If $A_0=m$, then $\mathcal A\subseteq\mathcal T$, so $\mathcal T$
 has at least three members. Apply minimality to $\mathcal T$ alone
 after stripping its common intersection. Then $2i\ge a$ and $f=j$,
@@ -59,10 +59,10 @@ The $d_0$ members occupy slots in $U_X$ outside $X$ distinct from
 the $q$ copies and $J$. The same holds for every high member of
 $Y$ outside its overlap, and these groups are disjoint. Thus as in
 the [nonempty comparison](Incomparable.md#nonempty-remaining-difference-on-y),
-$$
+```math
 A_0\ge\gamma+u_Y-2-a,\qquad
 B_0\ge\gamma+l_X+q-1-b+d_0.
-$$
+```
 
 Each low member of $Y$ and each low hit on $X$ supplies its own
 label, $P$, and one of $D,C$. Only $L$ can be shared, duplicating
@@ -70,9 +70,9 @@ at most two labels. Add the $E$ copy of $L$, the extra base copy
 of $R$ in both $D,C$ since $R\in Y$, and the partner copies of low
 $Y$ overlap members. Even if $R=L$, choose the same base label
 on both sides before adding the extra copy. This gives
-$$
+```math
 N'\ge3B_0+3f+l_Y-b.
-$$
+```
 
 Remainders contributing to $N$ lie in $C\setminus D$ or are high
 in $D\setminus K$, since $H,J$ contain $p$. The $c_0$ remainders
@@ -81,16 +81,16 @@ at most $\gamma-3-c_0+q+a-i$ remainders. Count two base labels
 each, at most $q+a-i$ partner copies on side $X$, $a-i$ original
 copies there and at most $`u_Y-l_Y`$ partner copies on side $Y$.
 Neither $Y$ nor $E$ contributes. Hence
-$$
+```math
 N\le 2\gamma-6-2c_0+3q+4(a-i)+u_Y-l_Y.
-$$
+```
 
 Substitute the trace inequality, $`c_0+d_0=b-2`$ and
 $\delta\le r-2-a-b$. This yields
-$$
+```math
 0\ge N'-N-\delta\ge
 2\gamma+3l_X+2l_Y-1-b+d_0-2a-r-m+f+2j.
-$$
+```
 If $l_Y=r$, the right side is positive because $m\le a\le l_X$,
 $b\le l_Y$ and $\gamma\ge3$. Thus $`l_X=r>l_Y`$ and discarding the
 nonnegative terms $d_0,f,2j$ gives the stated bound on $m$.
@@ -107,9 +107,9 @@ $R=L$ by $X\cap Y\subseteq E$. Now $L$ is a repeated trace since
 it is the trace of $H$. In particular $f\ge j\ge1$.
 
 Keeping the hit counts in the preceding margin gives
-$$
+```math
 m\ge 2\gamma+2(r-a)+2l_Y-1-b+f+2j\ge17+f+2j.
-$$
+```
 The $m-j$ repeated traces missing $p$ are among the $a-i$ high
 misses. Substituting $i\le a-m+j$ and $A_0\ge m$ into the trace
 inequality gives $a\ge2m-f-j\ge34+f+3j\ge38$.

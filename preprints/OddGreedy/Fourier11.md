@@ -205,7 +205,7 @@ using $`(3/4)(15/16)>2/3`$ and $`(5/4)(17/16)<4/3`$.
 
 Take $n=i+k-r$ and prescribe zeros. For a representative $u_i$ with $`\tau(u_i)>i+k`$, the chance of actually taking these zero lifts is exactly $B^{-k}$, and the final representative equals $u_i$. Otherwise the chance is zero. Thus the probability at depth $i$ of $u_i\equiv c\bmod q$ with $`\tau(u_i)>i+k`$ lies between $\frac23 R^{-k}/q$ and $\frac43 R^{-k}/q$.
 
-Remove those passing one more depth, of probability at most $\frac43 R^{-k-1}/q$ by the same argument with $k+1$. Also remove those with height below $i$. For these the preceding digit was zero as well, so prescribing $k+1$ zeros at the original depth $i+k$ and multiplying by $B^k$ bounds their probability by $\frac43 R^{-k}/(qM)$. The depth in the theorem suffices for both applications. The remaining probability is at least $\frac12 R^{-k}/q$. Multiply by the number $B^{i-r}$ of equiprobable descendants. By $h(z)=i$ each qualifying start is exactly its own depth-$i$ representative. $\square$
+Remove those passing one more depth, of probability at most $\frac43 R^{-k-1}/q$ by the same argument with $k+1$. Also remove those with height below $i$. For these the preceding digit was zero as well, so prescribing $k+1$ zeros at the original depth $i+k$ and multiplying by $B^k$ bounds their probability by $\frac43 R^{-k}/(qM)$. The depth in the theorem suffices for both applications. The remaining probability is at least $\frac12 R^{-k}/q$. Multiply by the number $B^{i-r}$ of equiprobable descendants. By $h(z)=i$ each qualifying start is exactly its own representative at depth $i$. $\square$
 
 ## Verification and limits
 

@@ -21,9 +21,9 @@ the reflected words, without claiming an infinite odd-integer run.
 
 Keep the odd-integer hypothesis through $8T$. Even without assuming
 that $s$ is a record, for $1\le s\lt t\le T$ with $10t\le F_s$ we have
-$$
+```math
 F_t>F_s\quad\Longleftrightarrow\quad F_{t-s}=m_s.
-$$
+```
 Indeed [exact propagation](LongReturns.md#a-finite-gap-for-powers-of-two)
 gives $`v_2(N_t-N_{t-s})=F_s-10t`$. Adding $N_{t-s}$ to this difference
 exceeds that valuation exactly when the two valuations agree, since

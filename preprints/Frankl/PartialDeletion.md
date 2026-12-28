@@ -9,9 +9,9 @@ but no strengthened overlap bound from the final count there.
 **Theorem.** The number $n$ of partial remainders is at least six.
 If $t$ is the number of distinct nonempty proper intersections with
 $W$ and $T$ is the number of partial remainders containing $L$, then
-$$
+```math
 3n\ge 2T+2t+2+2(t\bmod 2).
-$$
+```
 In this note $t$ counts intersections only. When there are exactly two,
 the reverse remainders have total weight at least nine.
 
@@ -22,17 +22,17 @@ $P\setminus\mathcal I$ is union-closed. Here $n$ counts the members of
 $\mathcal I$ and $u,v$ count their copies in $\widehat X,\widehat Y$.
 Let $\rho(x)$ count all copies in $G$ of these remainders containing
 $x$, and put
-$$
+```math
 \eta=\min_{w\in W}\big(k'+2-\mathrm{occ}_G(w)+\rho(w)\big),
 \qquad c=\min_{x\in L}\rho(x).
-$$
+```
 Thus after deleting the copies the largest frequency on $W$ is
 $k'+2-\eta$. For every integer $1\le q\le2\gamma+1$ we claim
-$$
+```math
 \eta+q\ge n+u+2,\quad \eta+2q\ge n+v+2
 \quad\Longrightarrow\quad
 n+2q+\max(u,v-1)\ge c+4. \qquad (1)
-$$
+```
 
 Indeed, deleting the copies preserves closure by restriction to the
 surviving remainders. Each deleted remainder has unlabelled and
@@ -49,9 +49,9 @@ single-marker losses at
 $b_\ast=\max(u+q,v+\tau)$ by deleting minimal members on the side that
 lost fewer, exactly as in block deletion. Both marker frequencies
 and the threshold drop by
-$$
+```math
 d_\ast = n+q+b_\ast \le n+2q+\max(u,v-1).
-$$
+```
 In fact there are $2d_\ast$ deletions since both base layers lose
 $n+q$ members. The unlabelled $H$ survives.
 
@@ -93,10 +93,10 @@ Write $\epsilon=t\bmod 2$ and choose
 $q=2(n-t)+1-2\epsilon$. This is at least one and at most
 $2\gamma+1$. We have $\eta+q\ge2n+1$ and $\eta+2q\ge2n+2$.
 Thus (1) gives
-$$
+```math
 4T+4\le n+2q+\max(u,v-1)
 \le 6n-4t+1-4\epsilon .
-$$
+```
 Rounding gives the claimed bound. For $t\ge3$ this forces
 $n\ge6$, using the extra term for $t=3$.
 

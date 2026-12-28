@@ -20,13 +20,22 @@ for (const file of files) {
         if (!fence) {
           fence = match[1]
           display = line.trim() === fence + 'math'
+          if (display) assert(line.startsWith(fence), file + ' put math fences at the left margin')
         } else if (match[1] === fence) {
           fence = undefined
           display = false
         }
         continue
       }
-      if (!fence && line.trim() === '$$') display = !display
+      if (!fence) {
+        assert.notEqual(line.trim(), '$$', file + ' use a fenced math block for display equations')
+        assert.doesNotMatch(line, /\[[^\]]*\$[^$]+\$[^\]]*\]\(/, file + ' move math outside the link label')
+        for (const m of line.matchAll(/\$[^$]+\$/g)) {
+          const before = line[m.index - 1] || ''
+          const after = line[m.index + m[0].length] || ''
+          assert(!/[\w-]/.test(before) && !/\w/.test(after), file + ' separate math from prose near ' + m[0])
+        }
+      }
       // GitHub can read a comparison as an HTML tag and collapse numbered displays.
       const formulas = display ? [line] : fence ? [] : line.match(/\$[^$]+\$/g) || []
       for (const tex of formulas) {

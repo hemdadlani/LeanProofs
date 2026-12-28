@@ -36,12 +36,13 @@ The polynomial taking $D_i$ to $D_{i+8}$ has degree 256 and leading coefficient 
 
 **Theorem 1 (separation).** Exactly one of the following occurs.
 
-1. The run is genuine forever. Then $`R_i>1`$ at every step.
-2. There is a first index $m$ where some $D_m$ fails to be a unit at a prime of $S$. Then every interval of 128 indices starting at or after $m$ contains an $i$ with $`R_i<2^{-80}`$. Moreover
-   ```math
-   \limsup_{n\to\infty}\ \min_{0\le j<8} R_{n+j}\ \le\ \kappa\ <\ 2^{-80}.
-   ```
-   Equality with $\kappa$ occurs for $z=0$.
+**1.** The run is genuine forever. Then $`R_i>1`$ at every step.
+
+**2.** There is a first index $m$ where some $D_m$ fails to be a unit at a prime of $S$. Then every interval of 128 indices starting at or after $m$ contains an $i$ with $`R_i<2^{-80}`$. Moreover
+```math
+\limsup_{n\to\infty}\ \min_{0\le j<8} R_{n+j}\ \le\ \kappa\ <\ 2^{-80}.
+```
+Equality with $\kappa$ occurs for $z=0$.
 
 Thus one small ratio disproves infinite repetition for that start. Conversely, finding infinitely many windows of eight ratios all at least $2^{-80}$ for one fixed start would prove infinite repetition. Evaluating $R_i$ uses the prescribed recurrence through $D_{i+8}$. The bound of 128 counts ratio indices. The [Fourier estimate](Fourier13.md) bounds the number of starts that can avoid small ratios in a given interval.
 

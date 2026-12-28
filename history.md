@@ -10,6 +10,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 - Repaired the equation numbers, comparison signs and operator names that caused rendering errors in the [odd greedy report](preprints/OddGreedy/report.md#4-construction-and-exact-counts) and other notes. [Routine verification](scripts/verify.cjs) checks for these patterns.
 
+- Compared source counts with GitHub previews. Switched the remaining display equations to unindented math blocks and separated inline math from link labels and adjacent words. These cases could leave visible LaTeX even when the formulas parsed locally.
+
 ### Frankl’s union-closed sets conjecture
 
 - [Matching repeated traces](preprints/Frankl/WeightFibres.md) proves the proposed weighted frequency inequality when the matching size is at most the disagreement bound. A [four-point check](experiments/Frankl/weightFibres.cjs) tests the estimate on 1,841,108 pairs. [Lean](lean/Frankl/WeightFibres.lean) checks tagged closure and arithmetic.

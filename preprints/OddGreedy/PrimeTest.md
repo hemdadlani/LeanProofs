@@ -146,13 +146,14 @@ Comparing at successive indices gives $`h_i s_{i+1}c_{i+1}=bM_i c_i`$. By (4) th
 
 **Two consequences.**
 
-1. If any $`M_i>1`$, the inequalities $`V_i\ge M_i`$ and $`M_{i+1}\ge M_i^2`$ show that every bounded integer sequence for which $`c_i/V_i`$ is eventually constant must be eventually zero. In particular, for each start constructed in Theorem 1 the nine numbers
-   ```math
-   1,\qquad \sum_{j\equiv k\bmod 8,\ j\ge0}\frac1{U_j}
-   \quad (0\le k<8)
-   ```
-   are linearly independent over $\mathbb Q$. Indeed a rational relation would give periodic integer weights after clearing denominators, and eventually zero periodic weights vanish identically.
-2. Put $`F(d)=\sum_{i\ge0}1/U_i`$. Then $F(d)$ is rational exactly when the forced recurrence eventually gives genuine uncancelled $W$ steps. To see this, take $c_i=1$. Eventual constancy of $V_i$ forces $M_i=1$ throughout. Now $`V_i\mid a_i`$, and consecutive $a_i$ are coprime, so the eventual constant must be one. For all sufficiently large $i$, integrality of $Q_i$ implies $`\gcd(D_i,a_i)=\gcd(a_{i+1},a_i)=1`$. An even $D_i$ would stay even through the next even letter, contradicting that coprimality. Thus the $D_i$ and hence the $Q_i$ are eventually odd. The converse follows immediately from (3).
+**1.** If any $`M_i>1`$, the inequalities $`V_i\ge M_i`$ and $`M_{i+1}\ge M_i^2`$ show that every bounded integer sequence for which $`c_i/V_i`$ is eventually constant must be eventually zero. In particular, for each start constructed in Theorem 1 the nine numbers
+```math
+1,\qquad \sum_{j\equiv k\bmod 8,\ j\ge0}\frac1{U_j}
+\quad (0\le k<8)
+```
+are linearly independent over $\mathbb Q$. Indeed a rational relation would give periodic integer weights after clearing denominators, and eventually zero periodic weights vanish identically.
+
+**2.** Put $`F(d)=\sum_{i\ge0}1/U_i`$. Then $F(d)$ is rational exactly when the forced recurrence eventually gives genuine uncancelled $W$ steps. To see this, take $c_i=1$. Eventual constancy of $V_i$ forces $M_i=1$ throughout. Now $`V_i\mid a_i`$, and consecutive $a_i$ are coprime, so the eventual constant must be one. For all sufficiently large $i$, integrality of $Q_i$ implies $`\gcd(D_i,a_i)=\gcd(a_{i+1},a_i)=1`$. An even $D_i$ would stay even through the next even letter, contradicting that coprimality. Thus the $D_i$ and hence the $Q_i$ are eventually odd. The converse follows immediately from (3).
 
 If $d$ and all $U_i$ are coprime to 286, (4) gives $h_i=1$ by induction. Then $`M_{i+1}=M_iV_i`$, so rationality forces $V_i=1$ from the start. In general we can restart an eventual genuine run at a later phase zero. Consequently the existence of an infinite uncancelled repetition of $W$ is equivalent to **rationality of $F(d)$ for at least one odd $`d>12`$**. The next section shows why allowing cancellation on an infinite repetition does not change this equivalence.
 

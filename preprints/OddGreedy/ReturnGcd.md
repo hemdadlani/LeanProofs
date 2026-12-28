@@ -217,13 +217,14 @@ For the odd primes these lists follow by substituting the eight and four continu
 
 Two facts now control the argument.
 
-1. **Propagation.** For any one of the displayed observations at phase $t$, equality of its values in periods $j,j+s$ is exactly $h(j,s,t)\ge b$, where $b=2$ for the binary bits and $b=1$ at odd primes. If there is no drop in period $j$ at lag $s$, equality therefore implies equality in periods $j+s,j+2s$.
-2. **Repeated blocks.** If the $s$ consecutive rows starting at $j$ agree with the next $s$ rows, then
-   ```math
-   h(j+s,s,0)=h(j,s,0)-s\lambda_p,\qquad
-   (\lambda_2,\lambda_{11},\lambda_{13})=(10,2,2). \qquad (7)
-   ```
-   In fact for a step $F(x)=x(x+b)/a$ we have $F(x)-F(y)=(x-y)(x+y+b)/a$. At both odd primes agreement of the rows makes $x+y+b$ a unit at every step by the regularity calculation in the [local tables](../../lean/OddGreedy/ProductRuns.lean). There are two divisions by $p$ per period. At 2, corresponding odd inputs to a pair agree modulo 4, so the first factor $x+y+e$ has valuation one. The analogous factor at the next step is odd. The net loss is $\ell-1$ per pair. All differences are nonzero by strict real growth. Thus (7) forces a drop in period $j$ at lag $s$.
+**1. Propagation.** For any one of the displayed observations at phase $t$, equality of its values in periods $j,j+s$ is exactly $h(j,s,t)\ge b$, where $b=2$ for the binary bits and $b=1$ at odd primes. If there is no drop in period $j$ at lag $s$, equality therefore implies equality in periods $j+s,j+2s$.
+
+**2. Repeated blocks.** If the $s$ consecutive rows starting at $j$ agree with the next $s$ rows, then
+```math
+h(j+s,s,0)=h(j,s,0)-s\lambda_p,\qquad
+(\lambda_2,\lambda_{11},\lambda_{13})=(10,2,2). \qquad (7)
+```
+In fact for a step $F(x)=x(x+b)/a$ we have $F(x)-F(y)=(x-y)(x+y+b)/a$. At both odd primes agreement of the rows makes $x+y+b$ a unit at every step by the regularity calculation in the [local tables](../../lean/OddGreedy/ProductRuns.lean). There are two divisions by $p$ per period. At 2, corresponding odd inputs to a pair agree modulo 4, so the first factor $x+y+e$ has valuation one. The analogous factor at the next step is odd. The net loss is $\ell-1$ per pair. All differences are nonzero by strict real growth. Thus (7) forces a drop in period $j$ at lag $s$.
 
 ### 4.3. A short combinatorial argument
 

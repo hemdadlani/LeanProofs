@@ -7,28 +7,28 @@ minimum-cardinality counterexample, with two high collisions and excess
 two for a permitted trim. We derive a restriction valid at every
 overlap size. In particular the two smallest values allowed by the
 previous bound on $a$ are impossible. We obtain
-$$
+```math
 a\ge4\gamma+90,\qquad r\ge4\gamma+94\ge134.
-$$
+```
 
 ## A uniform inequality
 
 Use the [trace families](TraceCredit.md#a-point-in-the-trace-family).
 Let $\mathcal A$ consist of the low members of $X$ and $\mathcal T$
 of the high members after removing $W$. Write
-$$
+```math
 A=|\mathcal A|,\qquad a=|\mathcal T|,\qquad
 m=|\mathcal A\cap\mathcal T|,\qquad D_\ast=2\gamma+42.
-$$
+```
 Both families contain $L$ and are union-closed. A cross union lies
 in $\mathcal T$. For $p\in L$ let $`i_p,f_p`$ be its frequencies in
 $\mathcal T,\mathcal A$, respectively. Call $p$ varying if some
 member of $X$ misses it.
 
 For **every** varying $p\in L$ we have
-$$
+```math
 4i_p+3f_p+D_\ast\le 2a+A. \qquad (1)
-$$
+```
 Indeed $p$ belongs to every member of $Y$ by cross coverage.
 In the [extra copy count](Blockers.md#counting-the-extra-copies)
 keep the same peak $w$ and remainders $`B',T_0,T_0',V`$. Recompute
@@ -36,10 +36,10 @@ the counts $q,c,x,y,N,N'$ at this $p$. Both $B'$ and $V$ still
 contain $p$ through $Z\in Y$. The bound $2c+3x+y\ge26$ holds
 unchanged. Before using any trace abundance inequality, substitution
 now gives
-$$
+```math
 0\ge N'-N-\delta\ge4i_p+3f_p-2a-A+
 2\gamma+2(r-a)+2l_Y-b+d_0+30 .
-$$
+```
 Use $l_Y\ge b+1$, $r-a\ge b+2$, $b\ge2$ to obtain (1).
 
 ## The restriction
@@ -48,9 +48,9 @@ Fix an integer $k\ge1$. Call a varying point of $L$ sparse for this
 cutoff if $f_p\le k$. Let $c_k$ count the repeated traces
 (members of $\mathcal A\cap\mathcal T$) meeting at least one sparse
 point. If $m-c_k\ge2$, then
-$$
+```math
 D_\ast+3(k+1)\le A+2\max(0,a-2(m-c_k)+1). \qquad (2)
-$$
+```
 
 Let $U$ be the union of the repeated traces avoiding every sparse
 point, and let $b_0$ count members of $\mathcal T$ contained in $U$.
@@ -75,9 +75,9 @@ Unions of these witnesses are repeated traces realizing every nonempty
 subset of the $d$ points. Thus $2^{d-1}\le k$. These $2^d-1$ traces
 use $`d\,2^{d-1}`$ hits and each other covered trace uses at least one.
 Consequently
-$$
+```math
 c_k\le 2^d-1+d(k-2^{d-1}).
-$$
+```
 Since $L\in\mathcal A$, a point with $f_p=1$ occurs in no other
 low member. In particular $c_1\le1$.
 
@@ -87,10 +87,10 @@ For the particular varying point furnished by the
 [tagged trace argument](TraceCredit.md#a-point-in-the-trace-family),
 write $i,f$ for its frequencies and $j$ for its frequency among
 the repeated traces. Then $f\ge j\ge1$ and
-$$
+```math
 m\ge D_\ast+f+2j,\qquad
 A+3m\le2a+2f+2j. \qquad (3)
-$$
+```
 The first inequality follows by combining (1) with
 $4i+3f\ge2a+A-m+f+2j$. The second follows from the same
 lower bound and $i\le a-m+j$.
@@ -114,9 +114,9 @@ $F$, since $X$ alone gives $A+a$ members. After stripping the
 common intersection, some varying point $y$ therefore satisfies
 $`i_y+f_y-j_y\ge D_\ast+4`$, where $j_y$ counts its repeated hits.
 Since $j_y\ge1$ and $`f_y-j_y\le A-m=2`$,
-$$
+```math
 4i_y+3f_y\ge4(D_\ast+4)+4j_y-f_y\ge4D_\ast+17.
-$$
+```
 This contradicts (1), whose upper bound is $4D_\ast+15$.
 Thus $a\ge2D_\ast+6$. Use $r\ge a+4$ and $\gamma\ge10$
 to obtain the stated result. $\square$

@@ -13,9 +13,9 @@ incomparable collisions.
 **Theorem.** At least six members of $C\setminus D$ contain some but
 not all of $W$. Another contains all of $W$. At least two distinct
 points of $W$ have frequencies within one of the maximum on $W$. Moreover
-$$
+```math
 \gamma\ge10,\qquad a\ge4\gamma+88,\qquad r\ge4\gamma+92\ge132.
-$$
+```
 The proof uses a [deletion test](PartialDeletion.md) valid for every
 overlap size. It does not exclude all larger overlaps or treat other
 values of the excess.
@@ -139,9 +139,9 @@ $G$, or the surviving family with its unlabelled $H$ would be
 a smaller counterexample. This proves the frequency assertion.
 
 We now have two distinct partial remainders
-$$
+```math
 B'=S\cup Z,\qquad T_0=S\cup L
-$$
+```
 containing $w$ without $w'$. Both lie in $C$ by union with a
 $D$ copy. The first lies in $U_Y$ by union with the $Y$ copy
 of $Z$, but is outside $\widehat X$ since it lies below $B$.
@@ -224,10 +224,10 @@ In either case $2c+3x+y\ge26$.
 
 Using $N'\le N+\delta$ and the same substitutions as in the trace
 argument gives
-$$
+```math
 m\ge2\gamma+2(r-a)+2l_Y-b+d_0+30+f+2j
   \ge 2\gamma+42+f+2j.
-$$
+```
 Thus $a\ge2m-f-j\ge4\gamma+84+f+3j\ge4\gamma+88$,
 and $r\ge a+b+2\ge4\gamma+92\ge132$. $\square$
 
