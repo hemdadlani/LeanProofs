@@ -40,6 +40,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Fixed representatives](preprints/OddGreedy/FixedStarts.md) | Every passing prefix has descendants that hold their value for arbitrarily many periods before failing. | [Lean arithmetic](lean/OddGreedy/FixedStarts.lean) |
 | [Fourier decay at 11](preprints/OddGreedy/Fourier11.md) | Gives longer finite delays in any prescribed residue class modulo a number coprime to 286. | [Lean arithmetic](lean/OddGreedy/Fourier11.lean) · [Branches](experiments/OddGreedy/fourier11.cjs) · [Independent audit](experiments/OddGreedy/fourier11Audit.cjs) |
 | [Arbitrary progressions](preprints/OddGreedy/Progressions.md) | Bounds possible infinite starts by $17X^{0.26959}$ among $X$ terms and excludes nonconstant short averages. | [Lean arithmetic](lean/OddGreedy/Progressions.lean) |
+| [Real power targets](preprints/OddGreedy/PowerTargets.md) | Separates passing and failing checkpoints by distance to two residue classes and gives an equivalent approximation criterion. | [Lean constants and arithmetic](lean/OddGreedy/PowerTargets.lean) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -64,6 +65,9 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Repeated traces](preprints/Frankl/TraceCredit.md) | Excludes an [empty opposite difference](preprints/Frankl/EmptyDifference.md) and raises the bound from nine to 42 for two high collisions at excess two. | [Lean arithmetic](lean/Frankl/TraceCredit.lean) |
 | [A forced split](preprints/Frankl/Blockers.md) | A [deletion test](preprints/Frankl/PartialDeletion.md) forces at least six partial remainders and raises the required overlap to 132 when exactly two collisions are high and the excess is two. | [Closure and counts](lean/Frankl/Blockers.lean) · [Block restriction and arithmetic](lean/Frankl/PartialDeletion.lean) |
 | [Restricting high traces](preprints/Frankl/TraceRestriction.md) | A uniform frequency bound excludes two boundary values and raises the conditional overlap bound to 134. | [Lean](lean/Frankl/TraceRestriction.lean) · [Four-point experiment](experiments/Frankl/traceWeights.cjs) |
+| [Matching repeated traces](preprints/Frankl/WeightFibres.md) | Proves the weighted inequality under a matching condition for all overlap sizes. | [Lean](lean/Frankl/WeightFibres.lean) · [Experiment](experiments/Frankl/weightFibres.cjs) |
+| [Multiple lifts](preprints/Frankl/WeightedProof.md) | Enlarges the trace family and bounds how many remainders must share a trace. | [Lean arithmetic](lean/Frankl/WeightedProof.lean) |
+| [Covering the lifts](preprints/Frankl/Dominance.md) | A second frequency comparison raises the conditional overlap bound to 3240 for two high collisions and excess two. | [Lean arithmetic](lean/Frankl/Dominance.lean) |
 
 ### Formal results
 
