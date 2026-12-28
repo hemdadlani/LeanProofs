@@ -32,7 +32,7 @@ Under rarity on $B\cup X$, no singleton or pair contained there belongs to $F$, 
 **Lemma 1.** Let $t,u,v,w,p$ count the members of $D$ of sizes $3,4,5,6,7$, respectively. Suppose all points of $B\cup X$ are rare. Let $14/3\le k\le28/3$. If every outside trace family has mean at least $4-3k/14$, then
 ```math
 \max(16,10+k)t+ku+(k-6)v+(k-12)w+\max(-12,k-18)p
-\ \ge\ 56+3k. \tag{1}
+\ \ge\ 56+3k. \qquad (1)
 ```
 
 **Proof.** Assign a member the weight
@@ -71,7 +71,7 @@ The right endpoint $k=28/3$ always applies. For any union-closed family of subse
 
 **Proof by finite enumeration.** Under rarity take $k=14/3$ in (1) and multiply by three to obtain
 ```math
-48t+14u-4v-22w-36p\ge210. \tag{2}
+48t+14u-4v-22w-36p\ge210. \qquad (2)
 ```
 The known configurations give $t\le4$ and at most seven four-sets in each six-subset of $X$. In addition no three triples cover at most five points and no four triples cover at most seven points.
 
@@ -81,7 +81,7 @@ For each seven-subset $S\subseteq X$ let $`u_S,w_S`$ count the four- and six-mem
 ```
 Inserting this into (2) gives a second necessary inequality
 ```math
-196-22p-15w-4v\ge210-48t. \tag{3}
+196-22p-15w-4v\ge210-48t. \qquad (3)
 ```
 
 We may replace $D$ by the union closure of its triples, four-sets and $X$. This preserves $t,u$, respects all the configuration restrictions and can only reduce $C=4v+22w+36p$. Hence it suffices to exclude (2) for these generated families. The [checker](../../experiments/Frankl/eightExterior.cjs) performs the following exhaustive search.

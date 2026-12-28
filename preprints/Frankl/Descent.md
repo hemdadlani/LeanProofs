@@ -33,7 +33,7 @@ K=D\cap C,\quad J=P\setminus(D\cup C),\quad
 (d,\gamma,e,u,v,p,\ell,j)=(|D|,|C|,|E|,|U|,|V|,|P|,|K|,|J|).
 ```
 Every layer is contained in $P$ by union with $T$. Write
-$`\delta_z=k-\operatorname{occ}_F(z)`$ for each point $z$. Summing the two
+$`\delta_z=k-\mathrm{occ}_F(z)`$ for each point $z$. Summing the two
 marker frequencies gives
 ```math
 2k-\delta_a-\delta_b=2k+1-d-\gamma+e+p,
@@ -61,7 +61,7 @@ $R\cup S=H$. For a point $x$ outside $H\cup T$ only $C,U,V,P$ can contribute.
 Their total contribution is bounded by
 ```math
 2(\gamma-\ell)+u+v+j\le \gamma+t+1+j-2\ell
-= k-d-\ell<k.
+= k-d-\ell\lt k.
 ```
 Choose inclusion-minimal remainders in $A$ and $B$ and delete their two
 labelled members. A union producing either would require an operand with the
@@ -138,7 +138,7 @@ in $A,B$, by taking unions with $H$ on the opposite side. For $x$ outside
 $H\cup T$, at most $\gamma-3$ unlabelled and $\gamma-3+j$ double-marker
 remainders contain $x$. Hence
 ```math
-\operatorname{occ}_G(x)\le 2(\gamma-3)+j+u+v-r_a-r_b
+\mathrm{occ}_G(x)\le 2(\gamma-3)+j+u+v-r_a-r_b
 \le\gamma+t+e+j-6-r_a-r_b\le k',
 ```
 since $e+j\le2$, $`r\le r_a+r_b`$ and $d\ge3$. This settles $e=1$.
@@ -155,7 +155,7 @@ For $x$ outside $H\cup T$, all single-marker occurrences come from $U,V$.
 At least $r_a-(\gamma-3)$ of the members of $A\cap U$ lie in $D$ and omit
 $x$. Consequently
 ```math
-\operatorname{occ}_G(x)\le 2(\gamma-3)+u+v-r_a+(\gamma-3)
+\mathrm{occ}_G(x)\le 2(\gamma-3)+u+v-r_a+(\gamma-3)
 \le 2\gamma+t-7-r_a\le k',
 ```
 using $d\ge\gamma+1+r-r_a$. This excludes $H\subsetneq L$ and proves
@@ -196,7 +196,7 @@ only $H$ in $D$ meets $W$. Since $P=D\cup C$, for $x\in W$ at most
 $1+\gamma-3$ members of $P$ contain $x$. Also $A\setminus U$ and
 $B\setminus V$ are contained in $D\setminus K$. Hence
 ```math
-\operatorname{occ}_G(x)\le 2(\gamma-2)+u+v\le\gamma+t-2\le k'.
+\mathrm{occ}_G(x)\le 2(\gamma-2)+u+v\le\gamma+t-2\le k'.
 ```
 Here $d\ge4$ follows from $`d-3\ge t-u-r_a\ge\gamma+r-2-r_a\ge1`$
 after orienting the markers so $r_b=r$. This would leave $G$ a

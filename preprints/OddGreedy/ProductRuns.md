@@ -35,9 +35,9 @@ If one more transition is required the number is $32^t$. These are all words on 
 
 **Theorem 2 (agreement).** Let $p$ be 2, 11 or 13 and put $r_2=1024$, $r_{11}=121$, $r_{13}=169$. Compare positions $i,j$ with $t$ continuing windows available at both, in the same or different runs. With primes on the quantities from the second run,
 ```math
-(S_{p,i+k}=S'_{p,j+k}\text{ for }0\le k<t)
+(S_{p,i+k}=S'_{p,j+k}\text{ for }0\le k\lt t)
 \quad\Longleftrightarrow\quad
-X_i\equiv X'_j\pmod{p\,r_p^t}. \tag{1}
+X_i\equiv X'_j\pmod{p\,r_p^t}. \qquad (1)
 ```
 For the combined triple the modulus is $286R^t$, where $R=1024\cdot121\cdot169=20939776$.
 
@@ -47,8 +47,10 @@ In particular, in a single infinite run none of $`S_2,S_{11},S_{13}`$ could be e
 
 It is useful to begin at the first 13 in each copy of $W$. All $X_j$ being compared satisfy
 ```math
-X_j\equiv1\bmod2,\qquad X_j\equiv7\bmod11,\qquad X_j\equiv10\bmod13,
-\qquad\text{equivalently}\quad X_j\equiv205\bmod286. \tag{2}
+\begin{gathered}
+X_j\equiv1\bmod2,\qquad X_j\equiv7\bmod11,\qquad X_j\equiv10\bmod13,\\
+\text{equivalently}\quad X_j\equiv205\bmod286. \qquad (2)
+\end{gathered}
 ```
 At 13 the next division requires $X_j+16\equiv0$. At 11, $D_{8j+5}\equiv3$ is necessary. Starting two letters earlier than that 11, the maps $`F_3,F_4`$ must therefore carry $X_j$ to 3 modulo 11. Including the preceding map $F_2$ forces $D_{8j+2}\equiv4$ or 5, both giving $X_j\equiv7$. The lemma `anchor` checks this implication.
 
@@ -77,7 +79,7 @@ For every **continuing** row and every one of its eight maps, $`2D_i+a_{i+1}`$ i
 
 The difference identity
 ```math
-F_i(x)-F_i(y)=(x-y)(x+y+a_{i+1})/a_i \tag{3}
+F_i(x)-F_i(y)=(x-y)(x+y+a_{i+1})/a_i \qquad (3)
 ```
 shows that two different inputs in the same continuing row lose exactly two digits of agreement over the whole period. Indeed they agree modulo $p$ before every step and the second factor in (3) is a unit. Conversely, every refinement of the target class in (2) is reached within each continuing row. At precision $p^{3+k}$ there are $p^k$ lifts of the input and their images are distinct modulo $p^{1+k}$ by (3). This accounts for every target lift.
 
@@ -110,7 +112,7 @@ For each prime the observation determines the input row, and the row determines 
 
 To start at phase zero, every required class at phase 3 has a local predecessor. At 13 the first three maps send 4 to 10 modulo 13 with nonzero derivative. At 11 lift $D_2=4\bmod11$ through $F_2$ to the desired $X$, solve $`D_1(D_1+16)=11D_2`$ near $6\bmod11$, then lift $D_0=2\bmod11$ through $F_0$. Each derivative is a unit. At 2 solve $`D_2(D_2+13)=16X`$ on the simple odd branch. Then $D_2\equiv3\bmod8$ and $11D_2\equiv1\bmod8$, so $`D_1(D_1+16)=11D_2`$ has an odd solution. For instance substitute $D_1=1+4z$ and divide the resulting equation by eight to obtain an odd derivative. Finally solve $`D_0(D_0+11)=8D_1`$ on the simple odd branch.
 
-All lifting here can be done to finite precision. Keep enough initial digits to cover the valuations of all the divisors and the required output precisions, and combine the three starts by the Chinese remainder theorem. Every sufficiently large positive representative gives a genuine run since the prescribed choices are odd, all reductions are exact and $`0<a_{i+1}<2a_i`$. This proves Theorem 1. In particular there is no forbidden finite ordering among the 32 continuing product pairs.
+All lifting here can be done to finite precision. Keep enough initial digits to cover the valuations of all the divisors and the required output precisions, and combine the three starts by the Chinese remainder theorem. Every sufficiently large positive representative gives a genuine run since the prescribed choices are odd, all reductions are exact and $`0\lt a_{i+1}<2a_i`$. This proves Theorem 1. In particular there is no forbidden finite ordering among the 32 continuing product pairs.
 
 ## 3. An integer test using only the endpoint
 

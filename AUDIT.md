@@ -44,7 +44,7 @@ arbitrary counterexample into the special configuration being studied.
 1. [Descent](preprints/Frankl/Descent.md) minimizes cardinality
    **over all counterexamples** and only then assumes the existence
    of a triple. Counting marker occurrences gives
-   $\ell=e+j+1+\delta_a+\delta_b$. At three losses the projection and
+   $`\ell=e+j+1+\delta_a+\delta_b`$. At three losses the projection and
    deletion arguments force the two double-marker remainders.
 2. [Block deletion](preprints/Frankl/BlockDeletion.md) requires the
    initial segment condition. Arbitrary deletion could break closure.
@@ -122,7 +122,7 @@ checks, this runs the following.
 | Check | Evidence and limitation |
 | --- | --- |
 | [Cross-checks](scripts/audit.cjs) | All three erasures of the 27-member Lean example give 21 closed members, marker counts 10 and minimum exterior transfer margin 2. This is a two-loss example, not a test family for the three-loss theorem. |
-| [Direct choice recurrence](scripts/audit.cjs) | Reading the eight starts from the paper and comparing with Lean, the first losses are 68, 66, 66, 66, 66, 66, 66, 68. The recurrence uses $q_0=17+22z$ and $a_{i+1}q_{i+1}=(a_iq_i-a_{i+1})q_i+a_{i+2}$. |
+| [Direct choice recurrence](scripts/audit.cjs) | Reading the eight starts from the paper and comparing with Lean, the first losses are 68, 66, 66, 66, 66, 66, 66, 68. The recurrence uses $q_0=17+22z$ and $`a_{i+1}q_{i+1}=(a_iq_i-a_{i+1})q_i+a_{i+2}`$. |
 | [Return gcd](experiments/OddGreedy/returnGcd.cjs) and [reflected words](experiments/OddGreedy/longReturns.cjs) | Includes 4,037,461 predictions through lag five, with 46,333 checked only for absence through the horizon, and 24 binary lifts testing simultaneous scores. |
 | [Independent record replay](experiments/OddGreedy/recordAudit.cjs) | One 8,206-transition start, 1,026 checkpoints, 524,800 comparisons after the first lag, 494,048 subsequent records and 2,080 early records. No upper lookup occurred. Shifted starts are correlated. The replay retains 128 bits and rejects unresolved valuations. |
 

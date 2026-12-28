@@ -15,7 +15,7 @@ union with $R$, since it is the only low member of $K$.
 
 Choose a point of $H\setminus J$. It lies in $L$ since $J$ contains
 $W$. By cross coverage one entire side $Y$ among $A,B$ contains
-this point. Write $X$ for the other side and $u_X,u_Y$ for their
+this point. Write $X$ for the other side and $`u_X,u_Y`$ for their
 partner sizes. By the [block deletion corollary](BlockDeletion.md#consequences)
 $u_X\ge l\ge2$. All of $Y$ lies in $P=D\cup C$. At most $\gamma-3$
 members lie in $C\setminus D$ and only $H$ can lie in $K$.
@@ -25,7 +25,7 @@ $$
 |Y|-1-(\gamma-3)=t-u_Y-\gamma+2\ge u_X\ge2.
 $$
 All are high. Take the first two in an inclusion-respecting order
-of this collection, calling them $Q_1,Q_2$.
+of this collection, calling them $`Q_1,Q_2`$.
 
 ## Deletion and slack
 

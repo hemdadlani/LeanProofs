@@ -19,7 +19,7 @@ Use the [notation and bounds](BlockDeletion.md#inputs-from-the-first-descent)
 of block deletion. Suppose $h=1$. We have
 [$s\ge2$](BlockDeletion.md#consequences) and $z\le r+1-s$ by (1).
 Since $d\ge t=|B|+v\ge2r$, inequality (2) gives
-$3n\ge1+d+l-2s-z\ge r+l-s>0$.
+$`3n\ge1+d+l-2s-z\ge r+l-s>0`$.
 
 For **each** minimal high $Q$ of $D\setminus K$, delete its copies
 from $G$ by the [deletion lemma](BlockDeletion.md#deletion-lemma).
@@ -37,8 +37,8 @@ $K$, two from $E$ and $r+1$ from the loss lists against a threshold
 drop of $r+3$. Equality forces original frequency $k$ and only one
 occurrence in $K$. By cross coverage one list contains $x$ only at
 $H$ and the other throughout. Call their original sides $X,Y$,
-respectively. Every member of $Y$ contains $x$. Write $U_X,U_Y$ for
-their partners, $u_X,u_Y$ for the partner sizes and $l_X,l_Y$ for
+respectively. Every member of $Y$ contains $x$. Write $`U_X,U_Y`$ for
+their partners, $`u_X,u_Y`$ for the partner sizes and $`l_X,l_Y`$ for
 the overlap sizes.
 
 The two proper members of $K$ miss $x$, so their union is one of
@@ -67,7 +67,7 @@ is at least three. This gives a smaller counterexample.
 Consequently every member of $D$ except $H$ lies inside $J$. As $x$
 is absent there and present throughout $Y$, we get
 $|Y|\le1+|C\setminus D|=\gamma-2$, contradicting
-$|Y|=t-u_Y\ge\gamma+u_X-2$.
+$`|Y|=t-u_Y\ge\gamma+u_X-2`$.
 
 ## Three high overlap copies
 
@@ -82,13 +82,13 @@ own label, $P$ and at least one of $D,C$ containing $y$ without $x$.
 There must be at least as many occurrences of $x$ without $y$ since
 $x$ has frequency $k$. Their remainders lie in $C\setminus D$, since
 any member of $D$ missing $y$ is contained in $R$ by union with $R$.
-Only $C,P,U_Y,U_X$ can contribute and the $X$ overlap is unavailable.
+Only $`C,P,U_Y,U_X`$ can contribute and the $X$ overlap is unavailable.
 Thus
 ```math
 3(r-1)\le3(\gamma-3)+u_X-l_X,\qquad
 \gamma+u_X\ge r+2+l_X
 ```
-using $u_X\ge l_X$. So $t-u_Y-r\ge l_X>0$ original difference
+using $`u_X\ge l_X`$. So $`t-u_Y-r\ge l_X>0`$ original difference
 members remain on side $Y$ after trimming. If $Q$ had no copy on
 that side, balancing there would hit $x$. Thus $Q\in U_Y$ since it
 misses $x$. By union with unlabelled supersets every high member
@@ -99,7 +99,7 @@ Let $q_Y$ count copies in $U_Y$ containing $w$ without $y$.
 There are at most $\gamma-2+q_Y$ such remainders, from $C\setminus D$,
 $R$ and high members of $D\setminus K$. Counting $P,D,C$ with only
 $R$ duplicated in $D,C$, then both partners, bounds their total
-occurrences by $2\gamma-3+3q_Y+u_X-l_X$.
+occurrences by $`2\gamma-3+3q_Y+u_X-l_X`$.
 
 Only $H$ is high in $Y$, since any other high member outside its
 overlap would belong to $D\setminus K$ and hence $U_Y$. High members
@@ -116,7 +116,7 @@ reverse count by at least
 ```math
 2\gamma+3l_Y+l_X-12\ge2\gamma+r-9>r-5\ge\delta
 ```
-since $l_X+l_Y\ge r+1$, $l_Y\ge1$ and $\gamma\ge3$. This forces
+since $`l_X+l_Y\ge r+1`$, $l_Y\ge1$ and $\gamma\ge3$. This forces
 frequency above $k$ for $y$, a contradiction. $\square$
 
 The proof is written. Lean checks only the indicated numerical implications.

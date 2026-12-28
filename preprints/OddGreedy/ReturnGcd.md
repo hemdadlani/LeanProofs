@@ -19,17 +19,17 @@ D_0=205+286z,\qquad q_i=(D_i+a_{i+1})/a_i,\qquad D_{i+1}=D_iq_i.
 ```
 Continue over the rationals after any failure. All $D_i$ increase strictly since $`D_0>16`$ and $`q_i>D_i/16`$. Their only possible denominator primes are in $`S=\{2,11,13\}`$. We say $p$ **survives** if $`v_p(D_i)=0`$ for all $i$. Otherwise let $f_p$ be the first index with nonzero valuation. The [checkpoint theorem](ProductRuns.md#3-an-integer-test-using-only-the-endpoint) and [cancellation argument](PrimeTest.md#4-six-periods-and-the-first-failure) identify simultaneous survival with the desired infinite repetition from this checkpoint. Other starts of the word can be advanced to such a checkpoint.
 
-For $`i\ge0,\ s\ge1`$, let $\operatorname{num}$ denote the positive numerator in lowest terms and write
+For $`i\ge0,\ s\ge1`$, let $\mathrm{num}$ denote the positive numerator in lowest terms and write
 ```math
 E_{i,s}=\frac{D_{i+8s}}{D_i}-1,\qquad
-U_{i,s}=\operatorname{num}(E_{i,s}),\qquad
+U_{i,s}=\mathrm{num}(E_{i,s}),\qquad
 r_{i,s}=\frac{U_{i,s}}{\gcd(U_{i,s},U_{i+1,s})}.
 ```
 Here $s$ counts periods, $i$ counts individual steps, and $U$ is local to this note. In particular $r_{i,s}=1$ means $`U_{i,s}\mid U_{i+1,s}`$.
 
 **Theorem 1.** For every $z,i,s$ as above,
 ```math
-\boxed{r_{i,s}=\gcd\big(a_i,\operatorname{num}(D_{i+8s}+a_{i+1})\big).} \tag{1}
+\boxed{r_{i,s}=\gcd\big(a_i,\mathrm{num}(D_{i+8s}+a_{i+1})\big).} \qquad (1)
 ```
 Consequently
 ```math
@@ -43,7 +43,7 @@ In particular, for a fixed $z$ the triple
 ```
 divides $(13,16,11)$ componentwise and decreases by divisibility. Its limit is exactly this triple with the entries for failed primes replaced by 1. Any strict deficit rules out the start. A start for which the product stays divisible by 286 for arbitrarily large $s$ would give an infinite run. For example, at $z=0$ the triple is already $(1,1,1)$ at $s=1$.
 
-**An elementary proof on genuine segments.** Put $`k=8s,\ x=D_i,\ y=D_{i+k},\ a=a_i,\ b=a_{i+1}`$. Write $`q=q_i,\ q'=q_{i+k}`$ and $`t=\prod_{i<j<i+k}q_j`$. When the segment through $i+k+1$ is genuine,
+**An elementary proof on genuine segments.** Put $`k=8s,\ x=D_i,\ y=D_{i+k},\ a=a_i,\ b=a_{i+1}`$. Write $`q=q_i,\ q'=q_{i+k}`$ and $`t=\prod_{i\lt j\lt i+k}q_j`$. When the segment through $i+k+1$ is genuine,
 ```math
 u=U_{i,s}=qt-1,\qquad v=U_{i+1,s}=tq'-1,\qquad
 av=u(xt+a).
@@ -58,7 +58,7 @@ The main difficulty is that a failure at 2 can briefly be followed by a unit. We
 
 **Proof.** A negative valuation $u$ evolves to $`2u-v_p(a_i)`$, strictly smaller. Write $`x_j=D_j/a_j`$ so that
 ```math
-x_{j+1}=x_j+(a_j/a_{j+1})x_j^2. \tag{2}
+x_{j+1}=x_j+(a_j/a_{j+1})x_j^2. \qquad (2)
 ```
 The valuations of $x_j$ are nondecreasing once they reach $`c_p=\max_j v_p(a_j)`$, equal to 1 at the odd primes and 4 at 2. At an odd prime the first positive failure occurs at a letter prime to $p$, since a step from a unit into a multiple of $p$ gives a unit. Hence (2) precludes any return.
 
@@ -82,7 +82,7 @@ For $p=2\mid a_i$ we have $i=2j+1$. If $D_{i+8s}$ is a unit then $D_{2(j+4s)}$ i
 ```math
 F=\frac{E_{i+1,s}}{E_{i,s}}
  =1+\frac{y}{x+b}
- =1+\frac{x}{a}\prod_{i<j<i+k}q_j. \tag{3}
+ =1+\frac{x}{a}\prod_{i\lt j\lt i+k}q_j. \qquad (3)
 ```
 For a prime $p$ write $`h=\max(0,v_p(E_{i,s}))=v_p(U_{i,s})`$ and similarly $h'$ at $i+1$. Then $`v_p(r_{i,s})=\max(0,h-h')`$. There is no loss outside $S$ by the last expression in (3).
 
@@ -92,14 +92,14 @@ v_p(x_{i+1})=v_p(x+b)>u.
 ```
 This reaches the threshold $c_p$ in (2). For the binary case here $u=v_2(b)$ is 3 or 4. Thus $`v_p(x_{i+k})>u`$, contradicting $a_{i+k}=a$ and $v_p(y)=u$. A loss therefore requires $p\mid a$ and $u=0$ because consecutive letters are coprime.
 
-Fix $p\mid a$ and $\alpha=v_p(a)$. If $y$ is a nonunit there is no loss by the preceding argument, and $\operatorname{num}(y+b)$ is prime to $p$ for either sign of $v_p(y)$. Otherwise Lemma 1 gives $`v_p(x)=v_p(D_{i+1})=0`$. Hence $`v_p(x+b)=\alpha,\ v_p(F)=-\alpha`$. We obtain
+Fix $p\mid a$ and $\alpha=v_p(a)$. If $y$ is a nonunit there is no loss by the preceding argument, and $\mathrm{num}(y+b)$ is prime to $p$ for either sign of $v_p(y)$. Otherwise Lemma 1 gives $`v_p(x)=v_p(D_{i+1})=0`$. Hence $`v_p(x+b)=\alpha,\ v_p(F)=-\alpha`$. We obtain
 ```math
 v_p(r_{i,s})=\min(\alpha,h)
 =\min(\alpha,v_p(y-x))=\min(\alpha,v_p(y+b)).
 ```
 The last equality uses $y+b=(y-x)+(x+b)$ modulo $p^\alpha$. This proves (1).
 
-Shifting $s$ by one has exactly the same effect on (1) as shifting $i$ by eight. If $`r_{i,s}<a_i`$, either $D_{i+k}$ is already a nonunit, or $`v_p(D_{i+k}+b)<\alpha`$ at a unit and the next step has negative valuation. Lemma 1 or persistence of negativity then gives **$r_{i,s+1}=1$**. If $`r_{i,s}=a_i`$ divisibility is automatic. The survival and eventual failure statements follow from the unit update and Lemma 1. $\square$
+Shifting $s$ by one has exactly the same effect on (1) as shifting $i$ by eight. If $`r_{i,s}\lt a_i`$, either $D_{i+k}$ is already a nonunit, or $`v_p(D_{i+k}+b)<\alpha`$ at a unit and the next step has negative valuation. Lemma 1 or persistence of negativity then gives **$r_{i,s+1}=1$**. If $`r_{i,s}=a_i`$ divisibility is automatic. The survival and eventual failure statements follow from the unit update and Lemma 1. $\square$
 
 **Corollary 1.** A fixed start survives simultaneously if and only if
 ```math
@@ -114,7 +114,7 @@ It suffices that there be only finitely many exceptions. Indeed $r_{i,1}$ is eve
 
 If $f$ is the first failure at any prime and $j$ the first divisibility, then
 ```math
-\max(0,f-9)\le j\le\max(3,f-5). \tag{4}
+\max(0,f-9)\le j\le\max(3,f-5). \qquad (4)
 ```
 Indeed passing through $i+9$ gives $`r_{i,1}=a_i`$. For failure at an odd prime take the first $i\ge\max(0,f-8)$ with $a_i=p$. Its phase is 0 or 2 modulo 4, respectively for 13 or 11, so $i\le\max(2,f-5)$. For failure at 2 with $f\ge8$, take $i=f-7$, since $D_{f+1}$ is a nonunit. For even $`f<8`$ the two terms $`D_9,D_{11}`$ cannot both be units by the one-return calculation. Use $i=1$ or 3.
 
@@ -125,7 +125,7 @@ By the [previous exhaustive result](JointPrimes.md#1-definitions-and-results) th
 The three losses can be read from **one** rational number per period. Define
 ```math
 X_s=D_{8s},\qquad Q(X)=(X+224)^2+143,\qquad
-G_s=\gcd\big(2288,\operatorname{num}(Q(X_s))\big)\quad(s\ge0).
+G_s=\gcd\big(2288,\mathrm{num}(Q(X_s))\big)\quad(s\ge0).
 ```
 
 **Corollary 2.** For every $s\ge1$,
@@ -162,7 +162,7 @@ Put $M=2^{10}11^2 13^2=20939776$. The number of classes of $z\bmod 4M^s$ with $G
 
 Inductively within each maximal class, the map to $X_s$ reaches all refinements of its three indicated residues bijectively at matching local precision. At 11 and 13 a return to the anchor selects 8 and 4 classes respectively at the next two digits, each mapping onto the anchor with an exact loss of two digits of agreement. At 2 we have a prescribed sign modulo 8. Exactly one of $\pm7\bmod16$ has this sign, fixing the first binary branch. The other three pairs have two branch choices each. The final residue modulo 8 has two possible signs. Thus there are $1\cdot2^3\cdot2=16$ lifts at the next ten binary digits. Each branch maps onto its prescribed output sign with an exact loss of ten digits. These are the [one-period lifting laws](ProductRuns.md#2-computing-one-period), with the two extra binary digits retained at both ends. They prove the induction for the next maximal classes. The Chinese remainder theorem multiplies the three counts, giving $16\cdot8\cdot4=512$ and $M/512=40898$. $\square$
 
-This gives the precise limitation of the density argument. Inside each maximal class write its least representative as $u_s\in[0,4M^s)$. Its 512 maximal children have least representatives $u_s+4M^s k$ for 512 distinct digits $`0\le k<M`$. For a fixed nonnegative integer to survive, the digit $k=0$ must remain available and be taken forever from some point on. A zero extension keeps the ordinary representative unchanged. The count alone gives no bound on the length of such a sequence.
+This gives the precise limitation of the density argument. Inside each maximal class write its least representative as $u_s\in[0,4M^s)$. Its 512 maximal children have least representatives $u_s+4M^s k$ for 512 distinct digits $`0\le k\lt M`$. For a fixed nonnegative integer to survive, the digit $k=0$ must remain available and be taken forever from some point on. A zero extension keeps the ordinary representative unchanged. The count alone gives no bound on the length of such a sequence.
 
 ## 4. Powers that disappear on doubling the return length
 
@@ -183,7 +183,7 @@ Say a **drop at $p$** occurs at $(i,s)$ if $p\mid H_{i,s}$. This compares ordina
 If $p$ survives, **every** block of the stated width contains a starting index with a drop at $p$ at some listed lag. If $p$ fails, then eventually there are no drops at $p$ at **any** lag. In particular an infinite repetition is equivalent to
 ```math
 286\ \bigg|\ \prod_{i=8j}^{8j+79}\ \prod_{s\in\{1,2,4\}} H_{i,s}
-\quad\text{for arbitrarily large } j. \tag{5}
+\quad\text{for arbitrarily large } j. \qquad (5)
 ```
 In that case (5) holds for every $j$. The prime factors may come from different terms. The bounds concern the starting indices of comparisons, which may use data beyond the block.
 
@@ -193,11 +193,11 @@ With $k=8s$ one has the exact identity
 ```math
 H_{i,s}=\frac{U_{i,s}}{\gcd(U_{i,s},U_{i+k,s})}
 \quad\text{and}\quad
-H_{i,s}\mid \prod_{t=i}^{i+k-1}r_{t,s}\mid 335036416^s. \tag{6}
+H_{i,s}\mid \prod_{t=i}^{i+k-1}r_{t,s}\mid 335036416^s. \qquad (6)
 ```
 Indeed $`E_{i,2s}=E_{i,s}+(1+E_{i,s})E_{i+k,s}`$. At a prime of $U_{i,s}$ the factor $1+E_{i,s}$ is a unit. Thus the two gcds have the same valuation, including when the second summand has a pole. The net loss of valuation is at most the sum of the one-step losses, giving the divisibilities by (1), since $`\prod_{i=0}^7a_i=2^{14}11^2 13^2`$.
 
-This proves the failed-prime assertion directly. For every $t$ after the first failure at $p$, the factors $r_{t,s}$ are prime to $p$ for **all** $s\ge1$. This is immediate at an odd prime, and at 2 any possible return to a unit is over by $f_2+6$, before $t+8s$. Thus a drop at $p$ requires $`i<f_p`$ if $f_p$ is finite.
+This proves the failed-prime assertion directly. For every $t$ after the first failure at $p$, the factors $r_{t,s}$ are prime to $p$ for **all** $s\ge1$. This is immediate at an odd prime, and at 2 any possible return to a unit is over by $f_2+6$, before $t+8s$. Thus a drop at $p$ requires $`i\lt f_p`$ if $f_p$ is finite.
 
 ### 4.2. Recovering the local choices
 
@@ -205,7 +205,7 @@ Suppose now $p$ survives. Write
 ```math
 h(j,s,t)=v_p(U_{8j+t,s})=v_p(D_{8(j+s)+t}-D_{8j+t}),\qquad 0\le t<8.
 ```
-The equality follows from the unit hypothesis. By (6) a drop in period $j$ at lag $s$ means $`h(j+s,s,t)<h(j,s,t)`$ for at least one $t$.
+The equality follows from the unit hypothesis. By (6) a drop in period $j$ at lag $s$ means $`h(j+s,s,t)\lt h(j,s,t)`$ for at least one $t$.
 
 For a period let $`d_t=D_{8j+t}`$. The following observations encode its local row. The [one-period calculation](ProductRuns.md#2-computing-one-period) gives the possible inputs and regularity. We give the residue details to specify how the comparisons read the choices.
 
@@ -221,7 +221,7 @@ Two facts now control the argument.
 2. **Repeated blocks.** If the $s$ consecutive rows starting at $j$ agree with the next $s$ rows, then
    ```math
    h(j+s,s,0)=h(j,s,0)-s\lambda_p,\qquad
-   (\lambda_2,\lambda_{11},\lambda_{13})=(10,2,2). \tag{7}
+   (\lambda_2,\lambda_{11},\lambda_{13})=(10,2,2). \qquad (7)
    ```
    In fact for a step $F(x)=x(x+b)/a$ we have $F(x)-F(y)=(x-y)(x+y+b)/a$. At both odd primes agreement of the rows makes $x+y+b$ a unit at every step by the regularity calculation in the [local tables](../../lean/OddGreedy/ProductRuns.lean). There are two divisions by $p$ per period. At 2, corresponding odd inputs to a pair agree modulo 4, so the first factor $x+y+e$ has valuation one. The analogous factor at the next step is odd. The net loss is $\ell-1$ per pair. All differences are nonzero by strict real growth. Thus (7) forces a drop in period $j$ at lag $s$.
 
@@ -274,7 +274,7 @@ The first nonunit need not mark an invalid greedy choice. In rows
 2 and 7 the [direct choice replay](../../scripts/audit.cjs) gives
 $13\mid q_{65}$, $2\nmid q_{65}$ and $11\nmid q_{65}$.
 Since $D_{65}$ is a unit at all three primes, the odd choice with
-$16q_{65}-D_{65}=11$ is greedy and the numerator 11 survives
+$`16q_{65}-D_{65}=11`$ is greedy and the numerator 11 survives
 reduction. The new denominator fails the 13-unit test at index 66.
 
 The two longest examples have a common obstruction. In the first and last rows, $D_{67}\equiv3\bmod16$, so the prescribed choice $`q_{67}=(D_{67}+13)/8`$ is even. In table order the gcds of these two choices with 286 are 2 and 22. This is the first invalid choice in each run. Lean checks the two gcds. JavaScript independently checks the residues of $D_{67}$.
@@ -291,11 +291,11 @@ Use the two [joint search algorithms](JointPrimes.md#3-two-exhaustive-enumeratio
 * At 11, require units through step 64 and $D_{64}\equiv7\bmod11$.
 * At 13, require the 16 half-periods ending with $D_{64}\equiv10\bmod13$. In the [inverse branch coordinates](JointPrimes.md#2-three-necessary-tests) this asks for $x_k$ integral for $0\le k\le16$. The first 16 values must belong to the corresponding pairs of nonzero simple roots modulo 13, giving precisely the continuing unit rows. Equivalently each consecutive pair of half-periods gives the four continuing rows of [§2.1 of the local calculation](ProductRuns.md#21-odd-primes). The last $x_{16}$ need only be integral.
 
-The initial binary sieve uses 24 pairs, hence $P=2^{60}$ for the modulus on $z$. The odd moduli are $H=11^8$ and $Q'=13^{16}$. Set $L=HQ'$ and $Z=10^{38}$. Both programs first enumerate the compatible representatives in $`[0,Z]`$ at these three precisions. At 11 the high block is now modulo $K=11^4$, so the table for each allowed $u\bmod H$ tests the lifts $u+Hj$ through six periods for $`0\le j<K`$. The forward program checks the intermediate fifth-period condition first. The audit tests every lift directly.
+The initial binary sieve uses 24 pairs, hence $P=2^{60}$ for the modulus on $z$. The odd moduli are $H=11^8$ and $Q'=13^{16}$. Set $L=HQ'$ and $Z=10^{38}$. Both programs first enumerate the compatible representatives in $`[0,Z]`$ at these three precisions. At 11 the high block is now modulo $K=11^4$, so the table for each allowed $u\bmod H$ tests the lifts $u+Hj$ through six periods for $`0\le j\lt K`$. The forward program checks the intermediate fifth-period condition first. The audit tests every lift directly.
 
 In detail, each odd pair gives a least simultaneous representative $w\bmod L$. Each compatible $z$ is $w+Lt$, where
 ```math
-0\le t\le (Z-w)/L<2^{40}<P.
+0\le t\le (Z-w)/L<2^{40}\lt P.
 ```
 For an allowed binary residue $x\bmod P$ the only possible $t$ is $(x-w)L^{-1}\bmod P$. The [forward program](../../experiments/OddGreedy/jointSieve.c) bins $xL^{-1}$ with width $2^{40}$ and takes the two cyclic bins starting with the one containing $wL^{-1}$. It tests the exact upper bound, then looks up $(\lfloor w/H\rfloor+Q't)\bmod K$. The [audit](../../experiments/OddGreedy/jointAudit.c) constructs both large lists backwards, sorts transformed classes and applies the independent cyclic scan of [the earlier audit](JointPrimes.md#32-backward-audit). It only skips a block of 256 or 16 sorted entries when the last of them is below the current start. The high lookup uses $\lfloor z/H\rfloor\bmod K$ directly. Both programs finish with the full binary and 11-adic checks.
 

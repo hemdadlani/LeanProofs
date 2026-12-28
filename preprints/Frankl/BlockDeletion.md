@@ -54,12 +54,12 @@ Only a point of $W$ can exceed $k'$ occurrences, and at least one must
 do so by minimality. Set
 ```math
 s=s(K),\quad z=s(A\cap U)+s(B\cap V),\quad
-\delta=\min_{x\in W}(k-\operatorname{occ}_F(x)).
+\delta=\min_{x\in W}(k-\mathrm{occ}_F(x)).
 ```
 The largest excess in $G$ is exactly
 ```math
-h=\max_{x\in W}\operatorname{occ}_G(x)-k'
-  =r+2-s-z-s(I)-\delta\ge1. \tag{1}
+h=\max_{x\in W}\mathrm{occ}_G(x)-k'
+  =r+2-s-z-s(I)-\delta\ge1. \qquad (1)
 ```
 
 ## How many high remainders are available?
@@ -83,7 +83,7 @@ They therefore supply at most $n$ occurrences together. Among $U,V$
 at least $l+r-z$ copies omit $x$, by the low members of the collision
 lists. Subtracting $k'$ and using the bound on $u+v$ gives
 ```math
-h\le 3n+2s+z-d-l. \tag{2}
+h\le 3n+2s+z-d-l. \qquad (2)
 ```
 
 ## Deletion lemma
@@ -132,7 +132,7 @@ Thus $s=1$ requires $h\ge2$.
 
 For **any** $r$ with $z=2$, we claim
 ```math
-2h>l+2\quad\text{or}\quad (s>1\text{ and }2h>r). \tag{3}
+2h>l+2\quad\text{or}\quad (s>1\text{ and }2h>r). \qquad (3)
 ```
 Otherwise $2h\le l+2$. Equations (1) and (2) give
 $h\le r-s$ and $3n\ge h+l+d-2s-2\ge 2h+2l-2$.

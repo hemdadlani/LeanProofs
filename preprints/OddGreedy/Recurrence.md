@@ -47,7 +47,7 @@ d=aq-gb,\qquad e=f(d)=\frac{d(d+gb)}{ag}.
 ```
 Two successive labels $(a,b,g),(b,c,h)$ with choices $q,s$ satisfy
 ```math
-s=\frac{aq^2+ghc}{gb}-q. \tag{1}
+s=\frac{aq^2+ghc}{gb}-q. \qquad (1)
 ```
 The numerator on the right before division must be a multiple of $2gb$ since $q+s$ is even.
 
@@ -59,7 +59,7 @@ For an even $M$, attach to each vertex the odd residue of its choice $q$ modulo 
 
 The essential property is a **rank**, a positive integer on each incident lifted vertex which never decreases along a lifted arc and increases strictly when the base arc is discarded. [recurrence43.cjs](../../experiments/OddGreedy/recurrence43.cjs) checks this independently of the correctness of the component search by enumerating positive denominator representatives
 ```math
-d=3a-gb+2aj,\quad 0\le j<Mgb/2.
+d=3a-gb+2aj,\quad 0\le j\lt Mgb/2.
 ```
 It forms $q=(d+gb)/a$, $e=dq/g$ and $s=(e+hc)/b$ and tests integrality and oddness. In the implementation the first $gb$ candidates identify the valid congruence classes of $j$ modulo $gb$. Shifting by $gb$ adds $2gb$ to $q$, so preserves validity. The rank comparison is checked on every valid lift. The code bounds the integer arithmetic and uses the same graph and ranks for both enumerations.
 
@@ -126,7 +126,7 @@ For each tested $p$ we start at a possibly different phase $i$ with the ball $z+
 ```math
  f(x+p^h w)=f(x)+\frac{p^h(2x+r)w+p^{2h}w^2}{ag}
 ```
-places the image in the ball of center $f(x)$ and precision $h'=h+\min(h,t)-v$, required to be nonnegative. When $`t<h`$, this is onto that ball. After removing the common power the map in $w$ has unit linear coefficient and higher coefficient divisible by $p$. Thus the first digit is bijective and each subsequent digit is uniquely liftable by the same unit derivative.
+places the image in the ball of center $f(x)$ and precision $h'=h+\min(h,t)-v$, required to be nonnegative. When $`t\lt h`$, this is onto that ball. After removing the common power the map in $w$ has unit linear coefficient and higher coefficient divisible by $p$. Thus the first digit is bijective and each subsequent digit is uniquely liftable by the same unit derivative.
 
 Two types of successful return are used.
 
@@ -148,7 +148,7 @@ All ball data are given below as $p:(i,z,k)$. The superscript $+$ denotes forwar
 
 The checks use [cycleWitnesses.cjs](../../experiments/OddGreedy/cycleWitnesses.cjs) and [CycleBoxes.lean](../../lean/OddGreedy/CycleBoxes.lean). For instance, B at 2 starts at phase 3 with $7\bmod16$. The precisions after its eight steps are $7,6,9,8,9,5,6,1$. All steps map onto their indicated balls. In contrast, B at 23 starts at phase 0 with $1\bmod23$ and returns inside it.
 
-For $m$ periods use at least $m+2$ periods locally and restrict each solution to the same phase-zero segment including its endpoint. By the Chinese remainder theorem approximate the resulting local starts simultaneously by a positive integer $d$ as large as desired. At each prime a precision of $2+\sum v_p(ag)$ over the desired transitions suffices, because taking a difference under $f$ loses at most $v_p(ag)$ digits on integral arguments. This preserves every divisibility, parity and unit condition including the endpoint. The rational iterates and quotients are then integral at every prime, hence integers. Choose $d$ so the initial fraction is below $2/3$. Since $`0<gb<2a`$, the prescribed odd quotient is exactly the greedy choice, and the checked coprimality makes the cancellation exact. This proves Theorem 1.
+For $m$ periods use at least $m+2$ periods locally and restrict each solution to the same phase-zero segment including its endpoint. By the Chinese remainder theorem approximate the resulting local starts simultaneously by a positive integer $d$ as large as desired. At each prime a precision of $2+\sum v_p(ag)$ over the desired transitions suffices, because taking a difference under $f$ loses at most $v_p(ag)$ digits on integral arguments. This preserves every divisibility, parity and unit condition including the endpoint. The rational iterates and quotients are then integral at every prime, hence integers. Choose $d$ so the initial fraction is below $2/3$. Since $`0\lt gb<2a`$, the prescribed odd quotient is exactly the greedy choice, and the checked coprimality makes the cancellation exact. This proves Theorem 1.
 
 **Worked example.** Start at $19/12234395307558155693$. The numerator list through eight transitions is
 ```math
@@ -160,7 +160,7 @@ Full integer fraction subtraction checks this example and one example of each ot
 
 Here is the issue behind Theorem 2. The initial trajectory may spend an arbitrarily long time in a different period before reaching the period we wish to count. Even one family of sets of density zero for each entry time does not by itself give a density-zero union over all possible entry times.
 
-For an odd prime $p$, a ball of depth $t$ is a class modulo $p^t$ in $\mathbb Z_p$. Say a set has bound $(b,C)$ through depth $R$ when within every ball at depth $t$ it occupies at most $C b^j$ descendant balls at depth $t+j$, whenever $t,j\ge0$ and $t+j\le R$. Here $`2\le b<p`$ and $C\ge1$. Restricting to subsets preserves the bound and a finite union adds the constants $C$.
+For an odd prime $p$, a ball of depth $t$ is a class modulo $p^t$ in $\mathbb Z_p$. Say a set has bound $(b,C)$ through depth $R$ when within every ball at depth $t$ it occupies at most $C b^j$ descendant balls at depth $t+j$, whenever $t,j\ge0$ and $t+j\le R$. Here $`2\le b\lt p`$ and $C\ge1$. Restricting to subsets preserves the bound and a finite union adds the constants $C$.
 
 Use the following four primes and uniform branching bounds.
 

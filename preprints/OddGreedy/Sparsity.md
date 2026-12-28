@@ -12,7 +12,7 @@ The estimates concern hypothetical bounded trajectories. An exceptional set of s
 
 Write $`a_i/d_i`$ for a positive reduced remainder. Take the smallest odd $`q_i\ge d_i/a_i`$, subtract $1/q_i$, and reduce. Start below $2/3$, where the greedy choices increase strictly and hence are also the distinct choices. A step from numerator $a$ to $b$ with cancellation factor $g$ updates the denominator by
 ```math
-d\longmapsto d(d+gb)/(ag),\qquad 0<gb<2a.
+d\longmapsto d(d+gb)/(ag),\qquad 0\lt gb<2a.
 ```
 See [Erdős problem 282](https://www.erdosproblems.com/282) and [Pihko (2001)](https://www.fq.math.ca/Scanned/39-3/pihko.pdf) for the problem and the study of numerator sequences. The following counting arguments are proposed deductions in this project. No priority determination has been made.
 
@@ -52,9 +52,9 @@ Initially $x\equiv13\pmod{16}$ costs a fraction $1/8$ of odd inputs. At each sub
 
 ## 3. A polynomial counting lemma
 
-A set of rational numbers integral at an odd prime $p$ has **branching at most $b$ through depth $k$** if, for every $`0\le j<k`$, each occupied class modulo $p^j$ has at most $b$ occupied subclasses modulo $p^{j+1}$. For the phase-zero denominators that survive $k$ four-step segments we have $p=13,b=2$ by §2. In particular this holds below any already fixed string of digits.
+A set of rational numbers integral at an odd prime $p$ has **branching at most $b$ through depth $k$** if, for every $`0\le j\lt k`$, each occupied class modulo $p^j$ has at most $b$ occupied subclasses modulo $p^{j+1}$. For the phase-zero denominators that survive $k$ four-step segments we have $p=13,b=2$ by §2. In particular this holds below any already fixed string of digits.
 
-**Lemma.** Let $`F\in\mathbb Q[X]`$ have degree $D\ge1$ and suppose the leading coefficient of $F'$ has $p$-adic valuation at most zero. Let $N\ge1$ and $`2\le b<p`$. If $T$ has branching at most $b$ through depth $DN$, then in any interval of at most $p^N$ consecutive integers,
+**Lemma.** Let $`F\in\mathbb Q[X]`$ have degree $D\ge1$ and suppose the leading coefficient of $F'$ has $p$-adic valuation at most zero. Let $N\ge1$ and $`2\le b\lt p`$. If $T$ has branching at most $b$ through depth $DN$, then in any interval of at most $p^N$ consecutive integers,
 ```math
 \#\{x:F(x)\in T\}\le
 \left(1+\frac{p^2D}{b-1}\right)b^N.
@@ -72,7 +72,7 @@ To see this, recenter the parent at a representative of this child. Write $F(u+p
 
 For such a child at depth $s+1\le N$, count only inputs mapping into $T$. At any further split at depth $j\ge s+1$, distinct child digits give output differences of valuation exactly $j+\lambda$. If this is negative, at most one child is possible by integrality. Otherwise the output digits branch at most $b$ ways, since
 ```math
-j+\lambda\le N-1+(D-1)s<DN.
+j+\lambda\le N-1+(D-1)s\lt DN.
 ```
 Here $\lambda\le(D-1)s$ follows from the leading coefficient of $R$. Consequently this child contributes at most $b^{N-s-1}$ inputs, since an interval of length $p^N$ has at most one integer in each final class.
 

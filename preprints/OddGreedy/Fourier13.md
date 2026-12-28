@@ -35,7 +35,7 @@ Then
 ```math
 \#\{z\in\mathcal I:R_i(z)\ge 2^{-80}\text{ for every }0\le i\le4n+128\}
 \ \le\ 6X^\gamma.
-\tag{1}
+\qquad (1)
 ```
 
 In particular, the starting integers that never give $`R_i<1`$ have upper density zero, uniformly over translated intervals. The new content is the smaller exponent in (1). The earlier [sparsity argument](Sparsity.md) already gives zero density. The theorem concerns the checkpoint coordinate $z$ for $W$, not arbitrary initial numerators.
@@ -71,7 +71,7 @@ For $`b\in\{0,1\}`$ let $g_{j,b}(t)$ be the unique solution of $H_j(x)=pt$ reduc
 ```math
 v(g_{j,b}(x)-g_{j,b}(y))=1+v(x-y),\qquad
 g'_{j,b}(x)/p=1/H'_j(g_{j,b}(x)).
-\tag{2}
+\qquad (2)
 ```
 The first formula follows by factoring the difference of the polynomial values. We use derivatives in the ordinary power series sense. Around any $x$, the branch at $x+h$ is a power series in $ph$ with integral coefficients. Indeed, expand $H_j$ around the known solution and solve for successive inverse coefficients by dividing by its unit linear coefficient. These series converge for $h\in\mathbb Z_{13}$.
 
@@ -82,7 +82,7 @@ D_U(x)=p^{-r}g'_U(x).
 Here the subscript $U$ distinguishes a normalized derivative from the denominators $D_i$. This derivative is a unit and is a power series in $px$ over $\mathbb Z_{13}$, by (2) and the chain rule. It follows also that
 ```math
 g_U(x+h)=g_U(x)+p^rD_U(x)h+p^rh^2 E,\qquad E\in\mathbb Z_{13}.
-\tag{3}
+\qquad (3)
 ```
 To see the stated divisibility without dividing by factorials, compose the single-branch expansions inductively. Every existing error term gains a factor $p$ under the next outer branch.
 
@@ -94,7 +94,7 @@ For a fixed starting phase let $\mathcal C_n$ be the residues $g_U(0)\bmod p^n$ 
 ```math
 v\left(\frac{D_U(x)}{D_{U'}(x)}-\frac{D_U(y)}{D_{U'}(y)}\right)
 =s+2+v(x-y).
-\tag{4}
+\qquad (4)
 ```
 
 **Proof.** First take two-bit words with inner bits 0 and 1 respectively. Write $b,d$ for the two outer bits. For the quotient $J$ of normalized derivatives the following table gives $J(t)\equiv u+169wt\bmod2197$ at $t=0,1,2$.
@@ -113,7 +113,7 @@ Adding any further outer branches multiplies $J(t)$ by a unit-valued function $K
 **Lemma 2.** Choose $U$ uniformly of length $m\ge1$ and independently choose $V$ uniformly of length $\ell\ge m$ starting at the next phase after $U$. Put $x=g_V(0)$. Let $\rho_x$ be the probability distribution of $D_U(x)\bmod p^m$ with $x$ fixed. Then
 ```math
 \mathbb E_x\sum_\xi \rho_x(\xi)^2\le 2m\,2^{-m}.
-\tag{5}
+\qquad (5)
 ```
 
 **Proof.** The sum is the conditional probability that two independent words $U,U'$ give the same derivative residue. If they share exactly $s\le m-3$ inner bits, (4) implies that all inputs giving equality lie in at most one residue class modulo $p^{m-s-2}$. Its probability is at most $2^{-(m-s-2)}$. The chance of that exact common suffix length is $2^{-s-1}$. For $m\ge2$, sum these products and add the probability $2^{-(m-2)}$ of sharing at least $m-2$ bits. The result is $`2m\,2^{-m}`$. At $m=1$ the trivial bound suffices. $\square$
@@ -127,7 +127,7 @@ For $q=p^m$ write $e_q(t)=\exp(2\pi \mathrm i t/q)$, using any integer represent
 \sum_{h\bmod p^m}|\widehat\nu(h)|^{64}\le C^m,\qquad
 C=\sum_{j=0}^{12}\left|\cos\frac{\pi j}{13}\right|^{64}
 =\frac{24050830665469201230}{2^{64}}.
-\tag{6}
+\qquad (6)
 ```
 
 **Proof.** Take 64 independent samples. By character orthogonality the left side is $p^m$ times the probability that the sum of the first 32 agrees with the sum of the other 32 modulo $p^m$. Condition on all earlier digits of every sample. If agreement has survived, the carry is fixed. The next equation is a prescribed sum modulo $p$ of 64 independent fair two-point variables with signs. For a two-point variable with nonzero digit difference $d$ the character of frequency $j$ has expectation of modulus $|\cos(\pi jd/p)|$. Thus the probability of that sum is at most
@@ -141,9 +141,9 @@ by Hölder's inequality, since multiplication by each $d_k$ permutes the residue
 **Theorem 2.** For either phase let $\mu_n$ be uniform on $\mathcal C_n$. For $p\nmid h$,
 ```math
 |\widehat\mu_n(h)|\le\frac76\, p^{-n/1152}.
-\tag{7}
+\qquad (7)
 ```
-If $`v(h)=a<n`$, the same bound holds with $n-a$ in the exponent.
+If $`v(h)=a\lt n`$, the same bound holds with $n-a$ in the exponent.
 
 **Proof.** Write $m=\lfloor n/3\rfloor$ and $\ell=n-2m$. For $m\ge1$ split the random word into three independent words $U,V,T$ of lengths $m,\ell,m$ in that order. Put
 ```math
@@ -167,7 +167,7 @@ Cauchy–Schwarz on the joint sum over $V,\xi$ gives
 \le\left(\mathbb E_V\sum_\xi\rho_x(\xi)^2\right)
    \left(\mathbb E_V\sum_\xi|\widehat\nu_V(h\xi)|^{64}\right)
 \le 2m(C/2)^m.
-\tag{8}
+\qquad (8)
 ```
 Here $h$ must be a unit, and both factors use the same middle word. No statistical independence of the derivative distribution and $\nu_V$ is needed.
 
@@ -181,7 +181,7 @@ by comparison with the sum of the geometric series. Consequently (8) gives
 \le 6000^{1/64}13^{2/1152}13^{-n/1152}
 <\tfrac76\,13^{-n/1152}.
 ```
-This bound also holds trivially for $n=1,2$. For $`v(h)=a<n`$ the character factors through the smaller modulus $p^{n-a}$. The projected distribution is exactly $\mu_{n-a}$ because the outermost $n-a$ letters already determine the residue. This proves the second assertion. $\square$
+This bound also holds trivially for $n=1,2$. For $`v(h)=a\lt n`$ the character factors through the smaller modulus $p^{n-a}$. The projected distribution is exactly $\mu_{n-a}$ because the outermost $n-a$ letters already determine the residue. This proves the second assertion. $\square$
 
 ## 6. Counting ordinary integers
 
@@ -190,15 +190,15 @@ This bound also holds trivially for $n=1,2$. For $`v(h)=a<n`$ the character fact
 For an integer interval $I$ write $`S_I(h)=\sum_{j\in I} e_Q(hj)`$. Let $`I=[0,X-1]`$ and $`J=[0,2X-2]`$ be integer intervals. Majorize membership in $I$ by the distribution of differences $j-i$ with $j\in J,i\in I$, counted modulo $Q$ and divided by $X$. Indeed for each $k\in I$ the $X$ pairs $(k+i,i)$ contribute. Multiplicities are kept even if $J$ wraps around the modulus. Orthogonality gives
 ```math
 \mu(I)\le\frac{2X-1}{Q}
-+\frac1{QX}\sum_{0<h<Q}|\widehat\mu(h) S_I(h) S_J(h)|.
-\tag{9}
++\frac1{QX}\sum_{0\lt h\lt Q}|\widehat\mu(h) S_I(h) S_J(h)|.
+\qquad (9)
 ```
 
-For any interval $K$ of length $L$ and $`0\le a<n`$,
+For any interval $K$ of length $L$ and $`0\le a\lt n`$,
 ```math
-\frac1Q \sum_{\substack{0<h<Q\\p^a\mid h}} |S_K(h)|^2\le L/p^a.
+\frac1Q \sum_{\substack{0\lt h\lt Q\\p^a\mid h}} |S_K(h)|^2\le L/p^a.
 ```
-In fact, writing $L=bM+r$, $M=Q/p^a$ and $`0\le r<M`$, the $b$ complete periods cancel at every nonzero frequency in that sum. Orthogonality on the remainder gives exactly $(r-r^2/M)/p^a$.
+In fact, writing $L=bM+r$, $M=Q/p^a$ and $`0\le r\lt M`$, the $b$ complete periods cancel at every nonzero frequency in that sum. Orthogonality on the remainder gives exactly $(r-r^2/M)/p^a$.
 
 Group (9) by **exact** valuation $a$, and apply Cauchy–Schwarz and the last bound to the larger sum over multiples of $p^a$. This yields
 ```math

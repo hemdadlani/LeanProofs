@@ -4,24 +4,24 @@ Use the [incomparable collision notation](Incomparable.md) with $s=h=2$
 for a fixed trim. Let $X$ denote the side of the
 [common layer](CommonLayer.md) and $Y$ the opposite side.
 
-**Theorem.** At every overlap size, $e_Y=t-u_Y-r>0$.
+**Theorem.** At every overlap size, $`e_Y=t-u_Y-r>0`$.
 
 Suppose $e_Y=0$. Then $Y$ is its own overlap, $\gamma+u_X\le r+2$
-and $l_X<r$. Write $A_0$ for the number of low members of $X$.
+and $l_X\lt r$. Write $A_0$ for the number of low members of $X$.
 We use $a+b+\delta+2\le r$ and the earlier
 [empty-difference comparison](Incomparable.md#empty-remaining-difference-on-y),
 which gives
 $$
 A_0\ge r-a,\qquad 5+4l_X\le2(a+b).
 $$
-In particular $2l_X<r$ and $b\ge l_X+2$ since $a\le l_X$.
+In particular $2l_X\lt r$ and $b\ge l_X+2$ since $a\le l_X$.
 As before, choose $w\in W$ of frequency $k-\delta$. For each point
 $p$ used below, $N$ counts original members containing $w$ without
 $p$, and $N'$ counts the reverse. Always $N'\le N+\delta$.
 
 ## Many low members
 
-If $A_0\ge2(r-l_X)$, choose $p$ occurring in at least half the low
+If $`A_0\ge2(r-l_X)`$, choose $p$ occurring in at least half the low
 members of $Y$ and omitted by one, as in the earlier comparison.
 Counting all $A_0$ low members of $X$ there gives
 $$
@@ -32,11 +32,11 @@ The last step uses $u_X\le r-1$. Subtraction yields
 $$
 N'-N-\delta\ge3r-2l_X-2b+a+5>0
 $$
-since $2l_X<r$ and $b<r$, a contradiction.
+since $2l_X\lt r$ and $b\lt r$, a contradiction.
 
 ## Few low members
 
-Suppose $A_0<2(r-l_X)$. Every high member of $X\setminus U_X$
+Suppose $`A_0<2(r-l_X)`$. Every high member of $X\setminus U_X$
 contains at least $r-l_X$ low members of this same difference.
 Indeed, the fixed trim is low. By [equation (1)](BlockDeletion.md#inputs-from-the-first-descent),
 every other permitted trim has excess two minus its number of high

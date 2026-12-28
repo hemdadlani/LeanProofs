@@ -6,6 +6,10 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ## 27 December 2026
 
+### Repository
+
+- Repaired the equation numbers, comparison signs and operator names that caused rendering errors in the [odd greedy report](preprints/OddGreedy/report.md#4-construction-and-exact-counts) and other notes. [Routine verification](scripts/verify.cjs) checks for these patterns.
+
 ### Frankl’s union-closed sets conjecture
 
 - [Restricting high traces](preprints/Frankl/TraceRestriction.md) rules out two boundary values and strengthens the conditional overlap bound to $4\gamma+94\ge134$. [Lean](lean/Frankl/TraceRestriction.lean) checks closure and arithmetic. The frequency counts and use of minimality are written. A [four-point search](experiments/Frankl/traceWeights.cjs) tests a stronger proposed inequality.

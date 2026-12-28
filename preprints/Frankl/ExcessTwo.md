@@ -45,11 +45,11 @@ contain $x$ exactly five times, since the losses from $K,E$ are three
 and two, the threshold dropped by seven in forming $G$, and the slack
 is three. One list contains $x$ only at $H$ and the other throughout
 by the cross-pair property. Call their respective original families
-$X,Y$ (a permutation of $A,B$), with partners $U_X,U_Y$ (the same
+$X,Y$ (a permutation of $A,B$), with partners $`U_X,U_Y`$ (the same
 permutation of $U,V$). Every member of $Y$ contains $x$ by crossing
 with an $X$ list member missing it.
 
-Set $l_X=|X\cap U_X|$ and define $l_Y$ similarly. Since $l_X\ge2$,
+Set $`l_X=|X\cap U_X|`$ and define $l_Y$ similarly. Since $l_X\ge2$,
 there is a proper overlap member on side $X$ omitting $x$. Its union
 with $Q\in D$ is still in the overlap, is high and omits $x$.
 Thus $X$ carries the unique high overlap copy other than the two
@@ -94,7 +94,7 @@ and $H$ is absent from the difference. Thus
 =|X\setminus U_X|
 \le |U_Y|-l_Y.
 ```
-This gives $\gamma\le2+l_X-l_Y\le l_X$, contradicting the lower
+This gives $`\gamma\le2+l_X-l_Y\le l_X`$, contradicting the lower
 bound. $\square$
 
 The Lean checks cover numerical implications. The deletion and

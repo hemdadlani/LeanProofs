@@ -4,9 +4,9 @@
 
 ## Statement
 
-Use the recurrence and notation of [ReturnGcd](ReturnGcd.md). Put $`U_{i,s}=\operatorname{num}(D_{i+8s}/D_i-1)`$ in lowest terms. A drop at $p$ at starting index $i$ and lag $s$ means
+Use the recurrence and notation of [ReturnGcd](ReturnGcd.md). Put $`U_{i,s}=\mathrm{num}(D_{i+8s}/D_i-1)`$ in lowest terms. A drop at $p$ at starting index $i$ and lag $s$ means
 ```math
-v_p(U_{i,2s})<v_p(U_{i,s}).
+v_p(U_{i,2s})\lt v_p(U_{i,s}).
 ```
 As before, period $j$ contains starting indices $8j$ through $8j+7$. Some of the data used in the comparison lie beyond the window.
 

@@ -33,7 +33,7 @@ Superscripts on $T$ count compositions. By [Theorem 3 of the preceding paper](Pr
 ```
 On any reduced, uncancelled run, not necessarily periodic, for every $`j>i`$ within the run we have
 ```math
-q_i^2\mid D_j+a_jq_i. \tag{1}
+q_i^2\mid D_j+a_jq_i. \qquad (1)
 ```
 
 **Theorem 2.** Whenever eight transitions starting at $i$ follow the prescribed uncancelled word, let
@@ -42,7 +42,7 @@ L_i=\frac{D_{i+8}+a_iq_i}{q_i^2}.
 ```
 There is an explicit finite set $\mathcal E$ of primes depending only on the word such that any prime outside $\mathcal E$ dividing $L_i$ divides no other $L_j$ and no $q_j$ in the run. If $U_i$ is the largest divisor of $L_i$ coprime to all primes in $\mathcal E$, then
 ```math
-\log U_i=(254+o(1))\log D_i \quad (i\to\infty). \tag{2}
+\log U_i=(254+o(1))\log D_i \quad (i\to\infty). \qquad (2)
 ```
 The limit ranges over all runs with at least $i+8$ transitions. It does not assume the existence of an infinite run. This is a statement about the product of prime powers. It gives no comparable bound on the number of distinct primes.
 
@@ -69,7 +69,7 @@ P_i(x)+x+b=(x+b)^2H_i(-x-b).
 In particular $`L_i=\ell_i(D_i)`$ for the polynomial $`\ell_i(x)=a^2H_i(-x-b)`$. It has degree 254 and positive leading coefficient. With $`E_i=D_{i+8}-D_i`$ we obtain
 ```math
 a_i E_{i+1}=E_i q_i^2 L_i,\qquad
-a_i H_{i+1}(F_i(x))=H_i(x)\ell_i(x). \tag{3}
+a_i H_{i+1}(F_i(x))=H_i(x)\ell_i(x). \qquad (3)
 ```
 The first equality follows by subtracting the updates at $i$ and $i+8$. For the second use $`P_{i+1}\circ F_i=F_i\circ P_i`$ and cancel the squared input factors as a polynomial identity. The two factors $q_i^2$ and $L_i$ lead to different prime divisors.
 
@@ -77,7 +77,7 @@ The first equality follows by subtracting the updates at $i$ and $i+8$. For the 
 
 Take $\mathcal E$ to consist of $2,11,13$, the prime divisors of $2439=3^2\cdot271$, and the prime divisors of the reduced numerators of the eight rational numbers
 ```math
-P_i(-a_{i+1}/2)+a_{i+1}/2,\qquad 0\le i<8. \tag{4}
+P_i(-a_{i+1}/2)+a_{i+1}/2,\qquad 0\le i<8. \qquad (4)
 ```
 They are all nonzero. To see why, track $y=-x/a_i$. Then $y\mapsto y-c_i y^2$ with $`c_i=a_i/a_{i+1}\in(1/2,2)`$. At the critical input $x=-a_{i+1}/2$ the next normalized value is $1/(4c_i)\in(0,1/2)$. It is positive and strictly decreases at every further step. Thus no critical point of any constituent quadratic can ever enter a periodic orbit of the phase-dependent maps over the rationals.
 
@@ -87,7 +87,7 @@ p\mid L_i
 \quad\Longleftrightarrow\quad
 P_i(D_i)\ne D_i,\quad
 P_{i+1}(D_{i+1})=D_{i+1}\ne0
-\quad\text{in }\mathbb F_p. \tag{5}
+\quad\text{in }\mathbb F_p. \qquad (5)
 ```
 Indeed let $r=-D_i-b$. If $`\ell_i(D_i)=0`$, then $H_i(r)=0$. We have $r\ne0$ by the constant term of $H_i$. Also $`P_i(D_i)=P_i(r)=r`$. The possibility $r=D_i$ would give the critical fixed point excluded by (4). Further, $D_i=0$ would imply $r=P_i(0)=0$. Thus $`D_{i+1}=F_i(D_i)`$ is nonzero and fixed for one period. Conversely a first entry as in (5) forces $`F_i(P_i(D_i))=F_i(D_i)`$ with distinct inputs. The other input is $r$, necessarily nonzero. This gives $P_i(r)=r$ and hence $p\mid L_i$.
 
@@ -149,7 +149,7 @@ Both obtain 512 possible residues modulo $H$, 32,768 modulo $HK$, and 16,384 mod
 ```math
 z=w+Lt,\qquad 0\le t\le\lfloor Z/L\rfloor.
 ```
-The binary modulus $M$ is either $2^{50}$ or $2^{55}$. Since $L$ is odd and $`Z/L<M`$, each allowed residue $v\bmod M$ gives at most one possible shift, namely $t=(vL^{-1}-wL^{-1})\bmod M$. JavaScript sorts the transformed binary residues and scans a cyclic interval. C groups them into $2^{18}$ bins of width $2^{37}$, larger than the maximum shift, and examines the start bin and its successor. Both further test $\lfloor z/H\rfloor\bmod K$ against the higher digits for $w\bmod H$, and finally check the exact bound on $z$.
+The binary modulus $M$ is either $2^{50}$ or $2^{55}$. Since $L$ is odd and $`Z/L\lt M`$, each allowed residue $v\bmod M$ gives at most one possible shift, namely $t=(vL^{-1}-wL^{-1})\bmod M$. JavaScript sorts the transformed binary residues and scans a cyclic interval. C groups them into $2^{18}$ bins of width $2^{37}$, larger than the maximum shift, and examines the start bin and its successor. Both further test $\lfloor z/H\rfloor\bmod K$ against the higher digits for $w\bmod H$, and finally check the exact bound on $z$.
 
 | Stage | JavaScript | C |
 |---|---:|---:|

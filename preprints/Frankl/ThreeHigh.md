@@ -21,7 +21,7 @@ $A\cup B$ in $P$ gives
 d+\gamma-3=p\ge2t-u-v\ge t+\gamma-2.
 ```
 Hence $d\ge t+1\ge l+7$. By (2) there are $n$ high members of
-$D\setminus K$ with $3n\ge d+l-8\ge2l-1>0$.
+$D\setminus K$ with $`3n\ge d+l-8\ge2l-1>0`$.
 
 ## A critical point fixes the orientation
 
@@ -68,8 +68,8 @@ necessarily $R$, which misses $x$. Therefore the remainders lie
 in $C\setminus D$, and only $C,P,U,V$ can supply copies since
 $A,B,E$ all contain $y$. Thus $12\le4(\gamma-3)$, or $\gamma\ge6$.
 
-Denote the partners of $X,Y$ by $U_X,U_Y$ in the corresponding
-order of $U,V$. Write $l_X,l_Y$ for the overlap sizes. Since
+Denote the partners of $X,Y$ by $`U_X,U_Y`$ in the corresponding
+order of $U,V$. Write $`l_X,l_Y`$ for the overlap sizes. Since
 $l_X\ge2$, the original difference on side $Y$ after trimming has
 size
 ```math
@@ -84,8 +84,8 @@ high $Q$ in $D\setminus K$. By union with unlabelled supersets,
 ## Comparing with a critical point of the high block
 
 Choose $w\in W$ of frequency $k$, using $\delta=0$. Let $q$ count
-remainders containing $w$ without $y$, and $q_X,q_Y$ count their
-copies in $U_X,U_Y$. Among $K$ only $R$ qualifies. Outside $K$
+remainders containing $w$ without $y$, and $`q_X,q_Y`$ count their
+copies in $`U_X,U_Y`$. Among $K$ only $R$ qualifies. Outside $K$
 these remainders are in $C\setminus D$ or high in $D\setminus K$,
 so $q\le\gamma-2+q_Y$. The number of occurrences of $w$ without
 $y$ is at most
@@ -109,9 +109,9 @@ b_0&= t-|U_Y|-1\ge\gamma+|U_X|-3
 \end{aligned}
 ```
 for $X,Y$ respectively. Counting three labels per low member of
-$X$ as before and the separate $Y$ labels gives at least $3a_0+b_0$
+$X$ as before and the separate $Y$ labels gives at least $`3a_0+b_0`$
 occurrences of $y$ without $w$. This exceeds the upper bound for
-$w$ without $y$ by at least $2\gamma+3l_Y+l_X-12>0$, contradicting
+$w$ without $y$ by at least $`2\gamma+3l_Y+l_X-12>0`$, contradicting
 criticality of $w$. $\square$
 
 This written argument is one of the [three cases at overlap five](OverlapSix.md).

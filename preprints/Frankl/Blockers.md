@@ -31,8 +31,8 @@ and every member of $D$ is either high (contains $W$) or low
 (misses $W$).
 
 Write $X$ for the side of the [common layer](CommonLayer.md)
-and $Y$ for the opposite side, with partners $U_X,U_Y$.
-The trace theorem gives $R=L$, $l_X=r>l_Y$ and $L,H$ in both
+and $Y$ for the opposite side, with partners $`U_X,U_Y`$.
+The trace theorem gives $R=L$, $`l_X=r>l_Y`$ and $L,H$ in both
 overlaps. Thus only side $Y$ was trimmed. In the projected family $G$
 the single-marker layers are $\widehat X=X\cup U_X$ and
 $\widehat Y=(Y\cup U_Y)\setminus I$, with $I$ the trim.
@@ -51,19 +51,19 @@ on $\mathcal Q$, the first member has no $\widehat Y$ copy.
 
 We record the supply bounds **before** strengthening the trace count.
 Recall that $a,b$ are the high overlap counts on sides $X,Y$,
-$A_0,B_0$ are the low counts in $X,Y$, and $\gamma=|C|$.
+$`A_0,B_0`$ are the low counts in $X,Y$, and $\gamma=|C|$.
 The [earlier trace estimates](TraceCredit.md#from-repeated-traces-to-the-overlap-bound)
 give, with $b\ge2$, $l_Y\ge b+1$, $r-a\ge b+2+\delta$ and $f\ge j\ge1$,
-$$
+```math
 \begin{aligned}
 A_0\ge m&\ge 2\gamma+2(r-a)+2l_Y-1-b+f+2j,\\
 a&\ge2m-f-j\ge4\gamma+26,\qquad B_0\ge \gamma+r-1-b .
 \end{aligned}
-$$
-In particular $3\min(A_0,B_0)>6(\gamma-3)+\delta$.
+```
+In particular $`3\min(A_0,B_0)>6(\gamma-3)+\delta`$.
 Of the $a$ high members in $X$, at most $\gamma-3$ lie outside
 $D$, and only $H$ can belong to $K$ since $J\in Y$ and
-$X\cap Y\subseteq E$. Thus $|\mathcal Q|\ge a-(\gamma-3)-1>2\gamma+1$.
+$X\cap Y\subseteq E$. Thus $`|\mathcal Q|\ge a-(\gamma-3)-1>2\gamma+1`$.
 
 ## Replacing one copy
 
@@ -114,7 +114,7 @@ contains $M$ by the common layer theorem.
 ## Two close frequencies
 
 There is a $Z\in Y\cap D$ outside $\widehat X$. Indeed
-$|Y|=t-u_Y\ge\gamma+u_X-2$, at most $\gamma-3$ members lie outside
+$`|Y|=t-u_Y\ge\gamma+u_X-2`$, at most $\gamma-3$ members lie outside
 $D$ and $Y\cap X\subseteq E\subseteq U_X$.
 This $Z$ is low.
 Fix a maximal $B$ as above containing this $Z$ and a peak $w\in B$.
@@ -162,7 +162,7 @@ $T_0'$ of weight four.
 
 Every $y\in L$ is missed by a high member of $D$. Otherwise
 members containing $w$ without $y$ have remainders in $C\setminus D$,
-giving at most $6(\gamma-3)$ copies from $C,P,X,Y,U_X,U_Y$.
+giving at most $6(\gamma-3)$ copies from $`C,P,X,Y,U_X,U_Y`$.
 By cross coverage all of $X$ or all of $Y$ contains $y$.
 Each low member on that side gives three hits of $y$ without $w$
 using its own label, $P$ and one of $D,C$. Their number exceeds
@@ -192,7 +192,7 @@ $N$ counts hits of $w$ without $p$ and $N'$ the reverse.
 
 Consider partial remainders which contain $p$ or miss $w$, and
 also include $V$. Let $c$ count these remainders and $x,y$ count
-their respective $U_X,U_Y$ copies. All are in $C\setminus D$
+their respective $`U_X,U_Y`$ copies. All are in $C\setminus D$
 outside both $X,Y$. They give the following improvements.
 
 * The $x$ copies use $U_X$ slots outside $X$ distinct from $J$,
@@ -206,15 +206,15 @@ outside both $X,Y$. They give the following improvements.
   $Y$ partner copies.
 
 In particular,
-$$
+```math
 \begin{aligned}
 B_0&\ge\gamma+r+q-1-b+d_0+x,\\
 N&\le2\gamma-6-2c_0+3q+4(a-i)+u_Y-l_Y-2c-y,\\
 N'&\ge3B_0+3f+l_Y-b+5 .
 \end{aligned}
-$$
+```
 Each selected remainder contributes its number of copies plus two for
-membership in $U_X$ to $2c+3x+y$. The four remainders $B',T_0,T_0',V$
+membership in $U_X$ to $2c+3x+y$. The four remainders $`B',T_0,T_0',V`$
 give $3+6+6+6=21$. If there are at least three distinct partial
 intersections with $W$, adjoining $L$ to a representative of a third
 intersection gives six more. Otherwise the

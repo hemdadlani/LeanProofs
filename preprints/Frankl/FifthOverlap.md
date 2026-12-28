@@ -30,7 +30,7 @@ h=r-1-\alpha-\beta-s(I)-\delta.
 ```
 In particular $l\ge r-3$ in both cases, $h\le r-1\le l+2$, and
 $\alpha+\beta\le2$. If $h\ge4$ then necessarily $z=2$.
-The two loss lists $M_a,M_b$ have $r-1-\alpha-s(I)$ and $r-1-\beta$
+The two loss lists $`M_a,M_b`$ have $r-1-\alpha-s(I)$ and $r-1-\beta$
 low members respectively, both at least $h+\delta$.
 
 ## Comparing two frequencies
@@ -38,14 +38,14 @@ low members respectively, both at least $h+\delta$.
 Choose $x\in J\setminus R$ and $w\in W$ of frequency $k-\delta$ in
 the original family. Write $N_{x,w}$ for the number of members containing
 $x$ but omitting $w$, and define $N_{w,x}$ in reverse. Then
-$N_{x,w}\le N_{w,x}+\delta$.
+$`N_{x,w}\le N_{w,x}+\delta`$.
 
 Every remainder containing $w$ but omitting $x$ belongs to $C\setminus D$.
 Indeed every layer is in $P=D\cup C$, and such a remainder in $D$ would
 be high, so adjoining $R$ would give $H$ despite missing $x$. Both
 members of $E$ contain $x$. If a qualifying remainder occurs in $A$ or
 $B$, its $C$ copy puts it in the corresponding overlap, and it is high
-since it meets $W$. Let $q$ count the qualifying remainders and $q_U,q_V$
+since it meets $W$. Let $q$ count the qualifying remainders and $`q_U,q_V`$
 count those also in $U,V$ respectively. Counting labels gives
 ```math
 N_{w,x}\le 2q+q_U+q_V+\alpha+\beta,\qquad q\le\gamma-3.
@@ -143,7 +143,7 @@ counterexample with the unlabelled $H$, a contradiction.
 
 ## Counting low members
 
-Let $a_0,b_0$ count **all** low members of $A,B$ respectively.
+Let $`a_0,b_0`$ count **all** low members of $A,B$ respectively.
 The proper high members of $A$ in $U$ number $\alpha$. Of those
 outside $U$, at most $h-1$ are also outside $V$. The others belong
 to $D\setminus K$ and cannot be in $B\cap V$ or among the $q_V$
@@ -236,7 +236,7 @@ Take a proper high member $J'$ of $K$, some $x\in H\setminus J'$
 and a critical $w\in W$. Every member of $A,B$ contains $x$ since
 adjoining the two copies of $J'$ gives a high overlap member, hence
 $H$. Count the $q$ remainders with $w$ but without $x$, and their
-$q_U,q_V$ copies as above. They are absent from $A,B,E$. Only
+$`q_U,q_V`$ copies as above. They are absent from $A,B,E$. Only
 the $s-1$ proper high members of $K$ can supply duplicate $D,C$
 copies, so
 ```math
@@ -247,7 +247,7 @@ N_{x,w}\le N_{w,x}\le2q+q_U+q_V+s-1.
 since none belongs to $B$. High members of $D\setminus K$ outside
 $V$ form a downset by union with unlabelled members. Ordering them
 first bounds their number by $h-2$. Thus
-$q\le(\gamma-3)+(s-1)+(h-2)+q_V=\gamma-1+q_V$.
+$`q\le(\gamma-3)+(s-1)+(h-2)+q_V=\gamma-1+q_V`$.
 Proper high members of $A,B$ lie in $D\setminus K$ since a $C$
 copy would put them in their own overlap. At most $v-5-q_V$ of
 these in $A$ lie in $V$, excluding the disjoint $B\cap V$ and the
@@ -257,7 +257,7 @@ a_0\ge t-u-1-(h-2)-(v-5-q_V)\ge\gamma+1+q_V,
 \qquad b_0\ge t-v-1-(h-2)\ge\gamma+u-4.
 ```
 Counting three labels per low member of $A$ and the separate $B$
-labels gives $N_{x,w}\ge3a_0+b_0>2\gamma+3q_V+u\ge N_{w,x}$,
+labels gives $`N_{x,w}\ge3a_0+b_0>2\gamma+3q_V+u\ge N_{w,x}`$,
 impossible.
 
 **Side $a$.** Now $i\ge2$ and $j\le1$. If $|B\setminus V|\ge h-1$,
