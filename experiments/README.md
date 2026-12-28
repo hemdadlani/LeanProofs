@@ -8,9 +8,12 @@ From the repository root run [sixExterior.cjs](Frankl/sixExterior.cjs) to check 
 node experiments/Frankl/sixExterior.cjs
 node experiments/Frankl/sevenExterior.cjs
 node experiments/Frankl/traceWeights.cjs
+node experiments/Frankl/weightFibres.cjs
 ~~~
 
 [traceWeights.cjs](Frankl/traceWeights.cjs) tests a [proposed frequency inequality](../preprints/Frankl/TraceRestriction.md#a-sufficient-inequality-for-all-overlaps) on all eligible pairs of four-point trace families. These families are too small to meet the size constraints of the original counterexample problem.
+
+[weightFibres.cjs](Frankl/weightFibres.cjs) checks the [matching and upper-set bound](../preprints/Frankl/WeightFibres.md) for those same pairs. It computes the matching size by minimum cover and measures disagreements over all upper sets of low-only traces.
 
 ## Odd greedy experiments
 
