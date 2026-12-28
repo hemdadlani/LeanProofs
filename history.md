@@ -4,11 +4,9 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
-## 27 December 2026
+## 28 December 2026
 
 ### Repository
-
-- Repaired the equation numbers, comparison signs and operator names that caused rendering errors in the [odd greedy report](preprints/OddGreedy/report.md#4-construction-and-exact-counts) and other notes. [Routine verification](scripts/verify.cjs) checks for these patterns.
 
 - Compared source counts with GitHub previews. Switched the remaining display equations to unindented math blocks and separated inline math from link labels and adjacent words. These cases could leave visible LaTeX even when the formulas parsed locally.
 
@@ -18,13 +16,23 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 - With three collisions, two high and excess two, [counting lifts](preprints/Frankl/WeightedProof.md) and [covering them by points](preprints/Frankl/Dominance.md) give $d_0\ge30$, $\gamma\ge512$ and $r\ge3240$ in a smallest counterexample. The family constructions and frequency comparisons are written arguments. Lean checks the [lift estimates](lean/Frankl/WeightedProof.lean) and [numerical bounds](lean/Frankl/Dominance.lean).
 
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Real power targets](preprints/OddGreedy/PowerTargets.md) give an equivalent test for an infinite repetition of $W$ from a fixed start. The written argument separates passing and failing checkpoints and explains why excluding algebraic bases leaves the question open. [Lean](lean/OddGreedy/PowerTargets.lean) checks constants, cancellations, denominator growth and parity.
+
+## 27 December 2026
+
+### Repository
+
+- Repaired the equation numbers, comparison signs and operator names that caused rendering errors in the [odd greedy report](preprints/OddGreedy/report.md#4-construction-and-exact-counts) and other notes. [Routine verification](scripts/verify.cjs) checks for these patterns.
+
+### Frankl’s union-closed sets conjecture
+
 - [Restricting high traces](preprints/Frankl/TraceRestriction.md) rules out two boundary values and strengthens the conditional overlap bound to $4\gamma+94\ge134$. [Lean](lean/Frankl/TraceRestriction.lean) checks closure and arithmetic. The frequency counts and use of minimality are written. A [four-point search](experiments/Frankl/traceWeights.cjs) tests a stronger proposed inequality.
 
 - For three collisions with exactly two high and excess two, [the forced split](preprints/Frankl/Blockers.md) and a [general deletion test](preprints/Frankl/PartialDeletion.md) raise the necessary overlap from 42 to $4\gamma+92\ge132$, where $\gamma$ counts the members meeting the triple only at the erased marker. [Lean](lean/Frankl/Blockers.lean) proves two closure lemmas and [checks](lean/Frankl/PartialDeletion.lean) block restriction and arithmetic. The full counting and minimality arguments are written.
 
 ### Odd greedy Egyptian fractions · Erdős #282
-
-- [Real power targets](preprints/OddGreedy/PowerTargets.md) give an equivalent test for an infinite repetition of $W$ from a fixed start. The written argument separates passing and failing checkpoints and explains why excluding algebraic bases leaves the question open. [Lean](lean/OddGreedy/PowerTargets.lean) checks constants, cancellations, denominator growth and parity.
 
 - [Return ratios](preprints/OddGreedy/ReturnRatios.md) extend the one-period test to every lag. A genuine infinite run would force a limit inferior of one at each fixed lag. The uniform bound after failure and the sharp 33-period window are written arguments. [Lean](lean/OddGreedy/ReturnRatios.lean) checks the residue tables, the reflection argument assuming nonperiodicity and the scaled minimum.
 
