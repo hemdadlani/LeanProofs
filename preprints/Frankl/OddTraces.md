@@ -27,12 +27,12 @@ E=\{H\},\qquad P=D\cup C,\qquad H\in D\cap C\cap A\cap B\cap U\cap V.
 
 Indeed, $E$ cannot be empty. Otherwise a member labelled $a$ and one labelled $b$ could not coexist. Suppose $A$ is empty. Every member containing $a$ would contain $c$, and at least two further members contain $c$ by the loss condition. But
 ```math
-\operatorname{occ}(a)+\operatorname{occ}(b)
+\mathrm{occ}(a)+\mathrm{occ}(b)
 =|F|-(|D|+|C|)+|P|+|E|\ge 2k-1,
 ```
 so each of $a,b$ occurs at least $k-1$ times, impossible. The argument for $B$ is symmetric. Since $|P|\ge |D|+|C|-2$ and both frequencies are at most $k$, nonempty $E$ forces equality in the set-size bound, $|E|=1$ and both frequencies exactly $k$.
 
-Write $H=\bigcup D$. It lies in $D$ by finite union closure, and union with a $c$-labelled copy of a member of $D\cap C$ gives $H\in C$. To see that $H\in A$, suppose first that $D\cap A$ is empty. Adding $T$ to sets avoiding $b,c$ then loses no images. This would give $\operatorname{occ}(b)+\operatorname{occ}(c)\ge |F|$, impossible. Union with $H$ now gives $H\in A$, and similarly $H\in B$. Taking unions at $H$ gives the remaining labels. This also proves $H\ne\varnothing$ since $D\cap C$ has size two.
+Write $H=\bigcup D$. It lies in $D$ by finite union closure, and union with a $c$-labelled copy of a member of $D\cap C$ gives $H\in C$. To see that $H\in A$, suppose first that $D\cap A$ is empty. Adding $T$ to sets avoiding $b,c$ then loses no images. This would give $\mathrm{occ}(b)+\mathrm{occ}(c)\ge |F|$, impossible. Union with $H$ now gives $H\in A$, and similarly $H\in B$. Taking unions at $H$ gives the remaining labels. This also proves $H\ne\varnothing$ since $D\cap C$ has size two.
 
 Every remainder in $D,A,B$ lies in $H$ by union with the unique $ab$ member. More strongly,
 ```math
@@ -64,13 +64,13 @@ The resulting $G$ has size $2p+2(t-r)-1=2k+1-(2r+4)$. Both markers have frequenc
 
 For $x\in H$, the number of occurrences lost is at least $r+3$. To count them, the empty-label collisions include $H$ and the double-marker collision is also at $H$. On the one-marker sides the lost remainders are two lists of size $r$ each. On side $a$ these are $A\cap U$ and the discarded initial segment, and on side $b$ they are $B\cap V$. Each list contains $H$. Every cross pair covers $H$, so one entire list contains $x$ and the other contributes at least once. Consequently
 ```math
-2\operatorname{occ}_F(x)-|F|
-\ge 2\operatorname{occ}_G(x)-|G|+2.
+2\mathrm{occ}_F(x)-|F|
+\ge 2\mathrm{occ}_G(x)-|G|+2.
 ```
 
 For $x$ outside $H\cup T$, only the layers $C,U,V,P$ can contribute, and in $P$ only $C\setminus D$ contributes. In each one-marker layer the overlap lies inside $H$. Therefore
 ```math
-\operatorname{occ}_G(x)
+\mathrm{occ}_G(x)
 \le 2(\gamma-2)+|U|+|V|-r_a-r
 \le \gamma+t-3-r_a-r
 \le k',

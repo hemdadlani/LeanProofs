@@ -9,8 +9,8 @@ Write $\mathcal Q$ for the high members of $D\setminus K$.
 **Theorem.** Every inclusion-minimal member of $\mathcal Q$ lies in
 exactly one single-marker layer of $G$, the same one for all minima.
 Call its original side $X$ and the opposite side $Y$, with partners
-$U_X,U_Y$ of sizes $u_X,u_Y$. The entire collection $\mathcal Q$
-lies in the projected layer on side $X$. If $t-u_Y-r>0$, then
+$`U_X,U_Y`$ of sizes $`u_X,u_Y`$. The entire collection $\mathcal Q$
+lies in the projected layer on side $X$. If $`t-u_Y-r>0`$, then
 $\mathcal Q\subseteq U_X$ and every member of $X$ contains $M$.
 
 ## What two deletions force
@@ -62,7 +62,7 @@ since $W$ again loses four and points in $Q$ lose at least three.
 
 ## When an original difference survives
 
-Suppose $e_Y=t-u_Y-r>0$. This counts the remaining original
+Suppose $`e_Y=t-u_Y-r>0`$. This counts the remaining original
 difference on side $Y$ after trimming. It is a downset in that
 layer by union closure with partner copies. A minimal member $T$
 of it is low by the preceding paragraph, since the difference

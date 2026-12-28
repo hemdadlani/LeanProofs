@@ -13,20 +13,31 @@ for (const file of files) {
       /\b(sorry|admit|sorryAx)\b|^\s*(?:(?:private|protected)\s+)?axiom\b/m, file)
   }
   if (file.endsWith('.md')) {
-    let fence
+    let fence, display = false
     for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
       const match = line.match(/^\s*(\x60{3,}|~{3,})/)
       if (match) {
-        if (!fence) fence = match[1]
-        else if (match[1] === fence) fence = undefined
+        if (!fence) {
+          fence = match[1]
+          display = line.trim() === fence + 'math'
+        } else if (match[1] === fence) {
+          fence = undefined
+          display = false
+        }
         continue
+      }
+      if (!fence && line.trim() === '$$') display = !display
+      // GitHub can read a comparison as an HTML tag and collapse numbered displays.
+      const formulas = display ? [line] : fence ? [] : line.match(/\$[^$]+\$/g) || []
+      for (const tex of formulas) {
+        assert.doesNotMatch(tex, /\\(?:operatorname|tag)\b|<[A-Za-z]/, file + ' ' + tex)
       }
       if (fence) continue
       for (const [, path] of line.matchAll(/\]\((?![a-z]+:|#)([^)#]+)(?:#[^)]*)?\)/gi)) {
         assert(existsSync(resolve(dirname(file), decodeURIComponent(path))), file + ' missing ' + path)
       }
     }
-    assert(!fence, file + ' has an unclosed code or math block')
+    assert(!fence && !display, file + ' has an unclosed code or math block')
   }
 }
 

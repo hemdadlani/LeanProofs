@@ -11,9 +11,9 @@ Let $W=(8,11,16,13,16,11,8,13)$. We investigate whether a single input can repea
 Write $`a_i=W_{i\bmod 8}`$, indexing from zero. Start at $8/d$ with $`d>12`$ odd. To obtain the prescribed numerators without cancellation we must have
 ```math
 D_0=d,\qquad Q_i=\frac{D_i+a_{i+1}}{a_i},\qquad
-D_{i+1}=D_i Q_i. \tag{1}
+D_{i+1}=D_i Q_i. \qquad (1)
 ```
-If all $Q_i$ are odd integers and all $D_i$ are coprime to $a_i$, the recurrence gives genuine odd greedy steps. Indeed $`0<a_{i+1}<2a_i`$ makes the odd choice minimal and reduction is exact. The initial fraction is below $2/3$, so choices strictly increase as in [§2 of the report](report.md).
+If all $Q_i$ are odd integers and all $D_i$ are coprime to $a_i$, the recurrence gives genuine odd greedy steps. Indeed $`0\lt a_{i+1}<2a_i`$ makes the odd choice minimal and reduction is exact. The initial fraction is below $2/3$, so choices strictly increase as in [§2 of the report](report.md).
 
 There are two distinct questions.
 
@@ -50,7 +50,7 @@ Set $n=8t$. We prescribe $n$ uncancelled transitions, with the additional condit
 ```math
 D_n\equiv45\bmod128,\qquad
 D_{n-2}\equiv2\bmod11,\qquad
-D_n\equiv1\bmod13. \tag{2}
+D_n\equiv1\bmod13. \qquad (2)
 ```
 The following details show that these terminal conditions are compatible with arbitrary depth. We work at the three primes separately. Each assertion about a local solution may be read as asking for a compatible solution to every required finite precision.
 
@@ -103,7 +103,7 @@ The telescoping identity in Theorem 1 uses the full fractions $`V_i/U_i`$. What 
 ```math
 \sum_{i=0}^\infty \frac{c_i}{U_i}\in\mathbb Q
 \quad\Longleftrightarrow\quad
-\frac{c_i}{V_i}\text{ is eventually constant}. \tag{3}
+\frac{c_i}{V_i}\text{ is eventually constant}. \qquad (3)
 ```
 
 The method of clearing denominators in a rapidly decreasing tail is related to that of Erdős and Straus in [*On the irrationality of certain Ahmes series*](https://www.renyi.hu/~p_erdos/1964-19.pdf). We give the proof because cancellation changes the multiplier that clears the tail here.
@@ -117,12 +117,12 @@ Both $N_i$ and $`N_i+bM_i`$ are coprime to $M_i$. Reducing $Q_i$ and then $`D_iQ
 ```math
 U_i=\frac{N_i+bM_i}{s_i},\quad V_i=\frac{a_i M_i}{s_i},\quad
 N_{i+1}=\frac{N_i U_i}{h_i},\quad
-M_{i+1}=\frac{a_i M_i^2}{s_i h_i}. \tag{4}
+M_{i+1}=\frac{a_i M_i^2}{s_i h_i}. \qquad (4)
 ```
 In particular $`M_{i+1}\ge M_i^2`$, $`U_i\ge N_i/16`$, and
 $`N_{i+1}\ge N_i^2/16`$ since $`s_i h_i\mid a_i`$. Put
 ```math
-H_i=\prod_{j<i}h_j\le16^i,\qquad P_i=N_iH_i=d\prod_{j<i}U_j.
+H_i=\prod_{j\lt i}h_j\le16^i,\qquad P_i=N_iH_i=d\prod_{j\lt i}U_j.
 ```
 As $`N_i\ge D_i`$ and $D_i$ grows doubly exponentially, eventually $N_i\ge32$ and then $`N_{i+1}\ge2N_i`$. If $|c_i|\le C$, the series converges absolutely and its tail from $i$ has absolute value at most $32C/N_i$ for all sufficiently large $i$.
 
@@ -136,7 +136,7 @@ U_i Z_i=B H_i N_i c_i+ Z_{i+1}.
 ```
 Using $`s_i U_i=N_i+bM_i`$ now gives
 ```math
-U_i(B H_i s_i c_i-Z_i)=B H_i bM_i c_i-Z_{i+1}. \tag{5}
+U_i(B H_i s_i c_i-Z_i)=B H_i bM_i c_i-Z_{i+1}. \qquad (5)
 ```
 The absolute value of the right side is at most $`528BC H_iM_i`$, since $b,h_i\le16$. Dividing this estimate by $U_i$ gives at most $`8448 BC\,16^i/D_i`$, which tends to zero. The left side is an integer multiple of $U_i$, so both sides vanish for all sufficiently large $i$. Thus
 ```math
@@ -161,7 +161,7 @@ The remaining challenge is to prove irrationality uniformly in $d$ or find a rat
 
 ## 4. Six periods and the first failure
 
-**Theorem 3 (computer-assisted).** Among odd $`12<d\le10^{29}`$ exactly one start $8/d$ follows the first 48 transitions of $W$ without cancellation, including the return to 8. Its denominator is
+**Theorem 3 (computer-assisted).** Among odd $`12\lt d\le10^{29}`$ exactly one start $8/d$ follows the first 48 transitions of $W$ without cancellation, including the return to 8. Its denominator is
 ```math
 d_* = 28884359134893534944640755037.
 ```
@@ -191,7 +191,7 @@ At each refinement try every lift of every passing residue. This gives 18 tests 
 
 **At 11 and 13.** At each visit to $a_i=p$ test $`D_i+a_{i+1}\equiv0\bmod p`$. Such a step costs at most one digit and the intervening steps cost none. To add another visit, try every lift modulo the next power of $p$ and replay the tests. The two codes use different representations. JavaScript inverts the unit part of each divisor. Lean tracks $x/y$ with $p\nmid y$ and divides $x+a_{i+1}y$ by $p$ at a visit.
 
-**Combining.** Use the Chinese remainder theorem on the allowed residues modulo $11^6$ and $13^{12}$, giving $z$ with $`0\le z<L=11^6\,13^{12}`$. JavaScript obtains its shorter list at 11 by projecting the full list of 12 visits. Any valid start is $d=z+Lt$ with
+**Combining.** Use the Chinese remainder theorem on the allowed residues modulo $11^6$ and $13^{12}$, giving $z$ with $`0\le z\lt L=11^6\,13^{12}`$. JavaScript obtains its shorter list at 11 by projecting the full list of 12 visits. Any valid start is $d=z+Lt$ with
 ```math
 0\le t\le\lfloor10^{29}/L\rfloor=2422834010.
 ```
@@ -199,7 +199,7 @@ Let $P$ be the binary modulus. Each allowed binary residue $x$ determines
 ```math
 t\equiv xL^{-1}-zL^{-1}\pmod P.
 ```
-Since the upper bound is less than $P$, only the least nonnegative representative can work. The script sorts the $xL^{-1}\bmod P$ values and scans the required interval cyclically. Its floating-point array stores only exact integers below $2^{52}$, and even the wrapped sums are below $2^{53}$. Products and reconstructions use arbitrary-precision integers. Lean uses $2^{15}$ bins of width $2^{32}$ instead. The start bin and the next cyclic bin cover the entire interval since $`2422834010<2^{32}`$. Both codes check $`12<d\le10^{29}`$ explicitly.
+Since the upper bound is less than $P$, only the least nonnegative representative can work. The script sorts the $xL^{-1}\bmod P$ values and scans the required interval cyclically. Its floating-point array stores only exact integers below $2^{52}$, and even the wrapped sums are below $2^{53}$. Products and reconstructions use arbitrary-precision integers. Lean uses $2^{15}$ bins of width $2^{32}$ instead. The start bin and the next cyclic bin cover the entire interval since $`2422834010<2^{32}`$. Both codes check $`12\lt d\le10^{29}`$ explicitly.
 
 | Stage | [JavaScript](../../experiments/OddGreedy/sixBlocks.cjs) | [Lean](../../lean/OddGreedy/SixBlocks.lean) |
 |---|---:|---:|

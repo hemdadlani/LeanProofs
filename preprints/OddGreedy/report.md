@@ -29,7 +29,7 @@ I searched the Erdős Problems database, MathOverflow, arXiv, journal papers, pr
 
 ## 2. Selected conjecture and previous work
 
-For coprime integers $`0<a<d`$ with $d$ odd, put $x_0=a/d$. While $`x_i>0`$, define
+For coprime integers $`0\lt a\lt d`$ with $d$ odd, put $x_0=a/d$. While $`x_i>0`$, define
 ```math
 q_i=\min\{q\in 2\mathbb N+1:q\ge 1/x_i,\ q\notin\{q_0,\ldots,q_{i-1}\}\},\qquad
 x_{i+1}=x_i-1/q_i.
@@ -48,13 +48,15 @@ d=aq-gb,\qquad e=dq/g,\qquad gb<2a.
 ```
 The factor $g$ is odd, $a,b$ have opposite parity and $\gcd(a,gb)=1$. For a return to numerator $a$ with choice $s$ and cancellation $h$, substitution of $e=bs-ha$ gives
 ```math
-gb(q+s)=a(q^2+gh). \tag{1}
+gb(q+s)=a(q^2+gh). \qquad (1)
 ```
 
 **Theorem 1.** Let $`A>B>1`$. Arbitrarily long prefixes $A,B,A,B,\ldots$ occur for reduced inputs below $2/3$ exactly when
 ```math
-A<2B,\quad 3B<2A,\quad (A,B)=1,\quad AB\equiv2\pmod4,\quad 3\nmid AB,
-\qquad z^2\equiv-3\pmod{AB}\ \text{is soluble}. \tag{2}
+\begin{gathered}
+A<2B,\quad 3B<2A,\quad (A,B)=1,\quad AB\equiv2\pmod4,\quad 3\nmid AB,\\
+z^2\equiv-3\pmod{AB}\ \text{is soluble}. \qquad (2)
+\end{gathered}
 ```
 The same criterion applies to arbitrarily long internal blocks in the small-remainder regime.
 
@@ -67,32 +69,32 @@ An equivalent prime test is that all odd primes dividing $AB$ are 1 modulo 3, al
 Put $a_i=A,B,A,B,\ldots$ and $g_i=3,1,3,1,\ldots$ starting at zero. Let $m_i$ be the odd part of $a_{i+1}$. Start with $q_0\equiv3\pmod6$. At test $i$ require
 ```math
 q_i^2+3\equiv0\pmod{m_i},\qquad
-q_{i+1}=\frac{a_i(q_i^2+3)}{g_i a_{i+1}}-q_i. \tag{3}
+q_{i+1}=\frac{a_i(q_i^2+3)}{g_i a_{i+1}}-q_i. \qquad (3)
 ```
 By (2) the quotient before subtraction is even since $`v_2(q_i^2+3)=2`$. At even indices $3\mid q_i$, so the division by three is legal and $q_{i+1}\equiv A/B\pmod3$. At odd indices the next residue is $B(A/B)^2/A-A/B=0$ modulo three. This proves integrality and parity inductively. All modular fractions here use invertible denominators after the indicated exact divisions.
 
 **Lifting lemma.** After $L$ tests the surviving initial choices comprise exactly
 ```math
-\prod_{i<L}R(m_i)\quad\text{classes modulo}\quad M_L=6\prod_{i<L}m_i.
+\prod_{i\lt L}R(m_i)\quad\text{classes modulo}\quad M_L=6\prod_{i\lt L}m_i.
 ```
 For each such class, the $m_L$ refinements modulo $M_{L+1}$ produce every residue of $q_L$ modulo $m_L$ exactly once.
 
 *Proof.* The initial class is 3 modulo 6. Compare inputs differing by $M_L t$. For an odd prime $p\mid AB$ write $v=v_p$, $e=v(AB)$. At step $j$ the difference is multiplied by
 ```math
-\frac{a_j(q'_j+q_j)-g_j a_{j+1}}{g_j a_{j+1}}. \tag{4}
+\frac{a_j(q'_j+q_j)-g_j a_{j+1}}{g_j a_{j+1}}. \qquad (4)
 ```
-If $p\mid a_j$ this factor is a unit. If $p\mid a_{j+1}$ and the arguments agree modulo $p^e$ at a successful test, the numerator is a unit since the common root is nonzero modulo $p$. The valuation drops by exactly $e$. Therefore the initial difference has enough precision for every earlier test, losing exactly the powers budgeted by the preceding factors $m_j$. This is an induction over $`j<L`$ for all primes together, with parity and three handled separately above. At stage $L$ the difference has valuation $v_p(t)$ for each $p\mid m_L$ when $t\ne0$. Two different refinements thus cannot coincide modulo $m_L$. Equal finite sizes give bijectivity, including the singleton case. Selecting the root residues proves the count by induction. ∎
+If $p\mid a_j$ this factor is a unit. If $p\mid a_{j+1}$ and the arguments agree modulo $p^e$ at a successful test, the numerator is a unit since the common root is nonzero modulo $p$. The valuation drops by exactly $e$. Therefore the initial difference has enough precision for every earlier test, losing exactly the powers budgeted by the preceding factors $m_j$. This is an induction over $`j\lt L`$ for all primes together, with parity and three handled separately above. At stage $L$ the difference has valuation $v_p(t)$ for each $p\mid m_L$ when $t\ne0$. Two different refinements thus cannot coincide modulo $m_L$. Equal finite sizes give bijectivity, including the singleton case. Selecting the root residues proves the count by induction. ∎
 
 *Proof of sufficiency.* Choose any surviving class for $L\ge2$ and take $q_0$ sufficiently large and positive. Set $`d_i=a_iq_i-g_i a_{i+1}`$. Equation (3) gives $`d_{i+1}=d_iq_i/g_i`$. Initially $d_0$ is odd, coprime to $A$ and greater than $3A/2$. The strict bounds in (2) make $q_i$ the greedy choice whenever $d_i$ is the current denominator. The new denominator is odd and integral. It is coprime to $a_{i+1}$ because $q_i$ is a unit there by the root test and oddness, $`d_i\equiv a_iq_i`$ there and $g_i$ is invertible there. Hence cancellation is exactly $g_i$. Positivity follows from the positive raw numerator, and the fractions decrease. This realizes $L$ transitions, proving Theorem 1. ∎
 
 **Theorem 2 (prefix frequency).** For $L\ge2$, specify $L$ alternating transitions with the above cancellation factors. Up to the lower cutoff on $d_0$, their starting denominators form exactly
 ```math
-\varphi(m_{L-1})\prod_{i<L-1}R(m_i)
-\quad\text{classes modulo}\quad A M_L. \tag{5}
+\varphi(m_{L-1})\prod_{i\lt L-1}R(m_i)
+\quad\text{classes modulo}\quad A M_L. \qquad (5)
 ```
 Indeed (1) forces the first $L-1$ tests, and the last transition needs precisely a unit $q_{L-1}$ modulo $m_{L-1}$. To see this, $`d_{L-1}=a_{L-1}q_{L-1}-g_{L-1}a_L`$ already holds, the prescribed division is integral by the three-adic calculation, and reduction is exact iff $q_{L-1}$ is coprime to $a_L$. Apply the bijection and the affine map $`d_0=Aq_0-3B`$. For $A$ odd and even $L$ all descending edges touch internal even centers, so (5) counts the entire alternating prefix without prescribing factors.
 
-For infinite alternation from $A$, every descending edge except possibly the first is forced. For the exceptional case discard the first two steps. More explicitly, when $A$ is even and the first factor is one, the first return has product one and (1) implies $q_0^2+1\equiv0\pmod B$. The tail starts at $d_2$. Its zero density alone would not justify pulling it back through a polynomial. Instead consider the inputs starting with the forced pattern. Their density tends to zero by (5) since $`R(m)<m`$ for every eligible $`m>1`$ and at least one odd part exceeds one.
+For infinite alternation from $A$, every descending edge except possibly the first is forced. For the exceptional case discard the first two steps. More explicitly, when $A$ is even and the first factor is one, the first return has product one and (1) implies $q_0^2+1\equiv0\pmod B$. The tail starts at $d_2$. Its zero density alone would not justify pulling it back through a polynomial. Instead consider the inputs starting with the forced pattern. Their density tends to zero by (5) since $`R(m)\lt m`$ for every eligible $`m>1`$ and at least one odd part exceeds one.
 
 For the exceptional first factor one, put $p\mid B$ an odd prime (here $B$ is odd and greater than one). Work modulo powers of $p$. The map from $q_0$ to $q_2$ is the nonconstant rational polynomial
 ```math
@@ -165,7 +167,7 @@ The exact engine also verified its first ten transitions. These are independent 
 D = 102476419357670110681254384850225325962449
 ~~~
 
-This input reaches numerator 8 on transition 39. Thus an infinite alternation starting at 43 requires $`d>D`$. The restriction on the starting fraction costs nothing for this particular prefix. If $43/d\ge 2/3$, then $`43<d\le64`$ and the first choice is 3. The only multiple of 26 in the raw range 65 through 85 is 78, forcing $d=51$. The remainder is $26/51$. The next unused choice is 5, giving $79/255$ in lowest terms.
+This input reaches numerator 8 on transition 39. Thus an infinite alternation starting at 43 requires $`d>D`$. The restriction on the starting fraction costs nothing for this particular prefix. If $43/d\ge 2/3$, then $`43\lt d\le64`$ and the first choice is 3. The only multiple of 26 in the raw range 65 through 85 is 78, forcing $d=51$. The remainder is $26/51$. The next unused choice is 5, giving $79/255$ in lowest terms.
 
 **Reduction to a finite search.** In 38 transitions all 19 descents touch internal even centers. Equation (1) therefore forces the first 37 tests, in particular the first 36. Write $q_0=6x+3$, $d=258x+51$, $x\ge0$. The 36 tests amount to 18 conditions modulo 13 and 18 modulo 43. Projection to each prime separately is legal because the intervening divisions by units are invertible locally. By (4), at each successive test for a given prime $p$, the next digit of $x$ maps bijectively onto the test residue. Each root has exactly one digit preimage. There are precisely $2^{18}$ surviving residues for each prime power. Every combination occurs by the Chinese remainder theorem and the lifting lemma.
 
@@ -241,7 +243,7 @@ Hence 35 reduces to 7 or 1, 51 to 17 or 1, and 23 to 23 or 1. Finally $E\equiv-2
 ```
 can be eventually periodic. Each has at least $n+1$ distinct contiguous blocks of length $n$ for every $n\ge1$.
 
-In fact, compare two distinct positions $`i<j`$ of the same parity, using $p=13$ for even and $p=43$ for odd. The length of the common prefix of the two corresponding residue tails is exactly
+In fact, compare two distinct positions $`i\lt j`$ of the same parity, using $p=13$ for even and $p=43$ for odd. The length of the common prefix of the two corresponding residue tails is exactly
 ```math
 v_p(q_j-q_i).
 ```
@@ -281,7 +283,7 @@ Let an edge label $i=(a,b,g)$ encode a step from $a$ to $b$ with cancellation $g
 \qquad s=(aq^2+ghc)/(gb)-q.
 ```
 
-For an even modulus $M$, make vertices $(i,q\bmod M)$. For each currently permitted pair enumerate odd $`1\le q<Mgb`$. Keep the arc to $(j,s\bmod M)$ whenever $2gb$ divides $aq^2+ghc$. Adding $Mgb$ to $q$ preserves the test and changes $s$ by a multiple of $M$. Thus every actual path appears, even though a graph path need not have a consistent integer lift.
+For an even modulus $M$, make vertices $(i,q\bmod M)$. For each currently permitted pair enumerate odd $`1\le q\lt Mgb`$. Keep the arc to $(j,s\bmod M)$ whenever $2gb$ divides $aq^2+ghc$. Adding $Mgb$ to $q$ preserves the test and changes $s$ by a multiple of $M$. Thus every actual path appears, even though a graph path need not have a consistent integer lift.
 
 Delete simultaneously all arcs lacking a predecessor or successor arc. After one round the internal arcs of every actual path survive except possibly the first and last. After $r$ rounds at most $r$ arcs at each end are lost. When stable, retain the label pairs of the surviving arcs and restart with another modulus. Losses add across restarts. This avoids any assumption that a finite path must lie on a cycle.
 
@@ -396,7 +398,7 @@ For a proposed edge $(a,b,g)$ of §11 write $r=gb$. The input denominator must s
 ```math
 e=\frac{d(d+r)}{ag}.
 ```
-For each even $m$ in $32,54,14,22,26,250$, keep a set of possible denominator residues modulo $m$. Start each set full. For an edge, enumerate representatives $`0\le d<mag`$ in the specified congruence class whose residues are in the current set. Keep $e\bmod m$ when $e$ is integral and $\gcd(e,\gcd(m,b))=1$. This computes a necessary condition since actual output fractions are reduced. The interval is sufficient since adding $mag$ preserves the congruence and changes $e$ by $m(2d+r+mag)$. In particular no input-size bound is assumed.
+For each even $m$ in $32,54,14,22,26,250$, keep a set of possible denominator residues modulo $m$. Start each set full. For an edge, enumerate representatives $`0\le d\lt mag`$ in the specified congruence class whose residues are in the current set. Keep $e\bmod m$ when $e$ is integral and $\gcd(e,\gcd(m,b))=1$. This computes a necessary condition since actual output fractions are reduced. The interval is sufficient since adding $mag$ preserves the congruence and changes $e$ by $m(2d+r+mag)$. In particular no input-size bound is assumed.
 
 Branch over all permissible edge labels and prune when any one set empties. By induction the residue of every genuine trajectory stays present along its own branch. The different residue sets may be mutually inconsistent. That can create spurious paths, but cannot remove a genuine one. The depth-first enumeration in maxima.cjs gave the following counts of surviving label paths for ceiling 15, beginning with the 14 one-term starts and ending at depth 18.
 
@@ -545,15 +547,15 @@ A prime is called new at step $i$ if it divides $q_i$ but does not divide $`d_0 
 
 **Theorem.** Define
 ```math
-L_i=\operatorname{lcm}(d_0,q_0,\ldots,q_{i-1}),\quad
-h_i=\gcd(q_i,L_i),\quad H_n=\prod_{i<n}h_i,\quad G_n=\prod_{i<n}g_i.
+L_i=\mathrm{lcm}(d_0,q_0,\ldots,q_{i-1}),\quad
+h_i=\gcd(q_i,L_i),\quad H_n=\prod_{i\lt n}h_i,\quad G_n=\prod_{i\lt n}g_i.
 ```
 Then $`d_n\mid L_n`$, $`G_nd_n=H_n L_n`$, and for $`n>0`$
 ```math
-H_n\mid G_n,\qquad a_n H_n\le a_nG_n<2^n a_0. \tag{6}
+H_n\mid G_n,\qquad a_n H_n\le a_nG_n<2^n a_0. \qquad (6)
 ```
 
-*Proof.* The common divisor $`\gcd(d_i,q_i)`$ divides both $r_i$ and $`d_iq_i`$, hence divides $g_i$. Thus $d_{i+1}$ divides $`\operatorname{lcm}(d_i,q_i)`$, proving the first assertion inductively. Multiply $`h_i L_{i+1}=L_iq_i`$ over the prefix and compare with the denominator recurrence. This gives the identity and divisibility, since $`L_n/d_n`$ is integral. Multiplication of the strict raw bounds proves (6). ∎
+*Proof.* The common divisor $`\gcd(d_i,q_i)`$ divides both $r_i$ and $`d_iq_i`$, hence divides $g_i$. Thus $d_{i+1}$ divides $`\mathrm{lcm}(d_i,q_i)`$, proving the first assertion inductively. Multiply $`h_i L_{i+1}=L_iq_i`$ over the prefix and compare with the denominator recurrence. This gives the identity and divisibility, since $`L_n/d_n`$ is integral. Multiplication of the strict raw bounds proves (6). ∎
 
 This tracks all earlier choices even after cancellation. For instance $8/15-1/3=1/5$ loses a factor of three from the denominator. For $11/19$ the sixth step has $d_i=95468132165$, $q_i=47734066083$, $h_i=3$ but $g_i=1$. Thus a proposed pointwise inequality $`h_i\le g_i`$ fails. The prefix divisibility survives both objections.
 
@@ -572,7 +574,7 @@ Discard at most $K$ indices. For every remaining index write $`q_i=R_i U_i`$, wi
 \prod_{\text{remaining }i} R_i\le H_n.
 ```
 
-*Proof.* For one prime $p$ let $`y_i=v_p(q_i)`$ and $`x_i=v_p(L_i)`$. A discrepancy $`v_p(R_i)>v_p(h_i)`$ arises when $`0<x_i<y_i`$. There can be several such record increases for a single prime. For each prime of $H_n$, discard an index of a largest exponent among $`d_0,q_0,\ldots,q_{n-1}`$ if that index is a chosen denominator. Summing the exponents of that prime over the retained choices gives at most $`v_p(H_n)`$, since the total including the initial denominator minus one maximum is exactly $`v_p(H_n)`$. Primes outside $H_n$ occur at most once and therefore contribute nothing to any old part. This proves the product bound for the remaining old parts. The argument does not ensure equality $`R_i=h_i`$ at each remaining index. Only the product bound is needed.
+*Proof.* For one prime $p$ let $`y_i=v_p(q_i)`$ and $`x_i=v_p(L_i)`$. A discrepancy $`v_p(R_i)>v_p(h_i)`$ arises when $`0\lt x_i\lt y_i`$. There can be several such record increases for a single prime. For each prime of $H_n$, discard an index of a largest exponent among $`d_0,q_0,\ldots,q_{n-1}`$ if that index is a chosen denominator. Summing the exponents of that prime over the retained choices gives at most $`v_p(H_n)`$, since the total including the initial denominator minus one maximum is exactly $`v_p(H_n)`$. Primes outside $H_n$ occur at most once and therefore contribute nothing to any old part. This proves the product bound for the remaining old parts. The argument does not ensure equality $`R_i=h_i`$ at each remaining index. Only the product bound is needed.
 
 Each prime of $H_n$ costs at least its own value in that product $H_n$, and the $j$th distinct prime is at least $j+1$. This proves the factorial bound. Using just the last half of the factors gives $`K=O_{a_0}(n/\log n)`$. Among the remaining choices with no new prime one has $`q_i=R_i`$. If there are $m$ of them they have product at least $(m+1)!$ since the choices are distinct integers greater than one. Apply the same argument to $m$. This proves the assertion. ∎
 
@@ -582,11 +584,11 @@ In fact, let $F_i$ be the product of all powers in $q_i$ belonging to new primes
 
 **Theorem.** Suppose all numerators lie in $`[2,B]`$ on an infinite ordinary trajectory. Let $C$ be the lcm of the odd positive integers at most $B-1$. For each prime $p$, among the list $`d_0,q_0,q_1,\ldots`$ at most one entry has $p$-adic valuation exceeding $v_p(C)$. Consequently any two *different positions* in that list have gcd dividing $C$.
 
-*Proof.* Since $a_{i+1}\ge2$, the raw bound implies $`g_i<B`$ and hence $g_i\mid C$. Put $k=v_p(C)$, $`x=v_p(d_i)`$, $`y=v_p(q_i)`$ and $`z=v_p(g_i)`$. We have
+*Proof.* Since $a_{i+1}\ge2$, the raw bound implies $`g_i\lt B`$ and hence $g_i\mid C$. Put $k=v_p(C)$, $`x=v_p(d_i)`$, $`y=v_p(q_i)`$ and $`z=v_p(g_i)`$. We have
 ```math
 \min(x,y)\le z\le k,\qquad v_p(d_{i+1})=x+y-z.
 ```
-If $`x>k`$, then $`y\le k<x`$. In this case $p\nmid a_i$ by reduction and $`v_p(a_iq_i-d_i)=y`$, so $z=y$ and the valuation stays $x$. If instead $`y>k`$ then $`x\le k<y`$, the raw numerator has valuation $x$, and $z=x$. The next valuation is $y$ and stays there forever. This proves the assertion. The same proof works on a finite block with $C$ replaced by the lcm of its actual cancellation factors. ∎
+If $`x>k`$, then $`y\le k\lt x`$. In this case $p\nmid a_i$ by reduction and $`v_p(a_iq_i-d_i)=y`$, so $z=y$ and the valuation stays $x$. If instead $`y>k`$ then $`x\le k\lt y`$, the raw numerator has valuation $x$, and $z=x$. The next valuation is $y$ and stays there forever. This proves the assertion. The same proof works on a finite block with $C$ replaced by the lcm of its actual cancellation factors. ∎
 
 **Termination criterion.** Given any finite set $S$ of primes, let $C_S$ be the part of $C$ supported on $S$. There can be at most $|S|$ choices above $C_S$ having no prime factor outside $S$, because each needs one exceptional exponent. In particular no bounded infinite trajectory can choose denominators supported on a fixed finite prime set infinitely often.
 
@@ -638,7 +640,7 @@ Let $W=(8,11,16,13,16,11,8,13)$ as in §11. In a block of $L\ge1$ nonunit numera
 
 **Computer-assisted theorem.** Without any upper bound on the numerators,
 ```math
-\boxed{6(L-4H)+E\le134.} \tag{7}
+\boxed{6(L-4H)+E\le134.} \qquad (7)
 ```
 The constant 134 is optimal for these coefficients. In particular the stronger of §14 and (7) gives
 ```math
@@ -689,8 +691,10 @@ The factors are 47 on $51\to2$, 7 on the final $13\to2$, and one elsewhere. This
 
 The [exact witness check](../../experiments/OddGreedy/stabilityWitness.cjs) starts with the modulus
 ```math
-M=(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot47)\prod_{i=0}^{31}a_i g_i
-=1391046396226910190742859195351040000000.
+\begin{aligned}
+M&=(2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot47)\prod_{i=0}^{31}a_i g_i\\
+&=1391046396226910190742859195351040000000.
+\end{aligned}
 ```
 It recovers the least eligible odd quotient using the current denominator representative, then checks the raw numerator $r$ and $\gcd(r,dq)$ before dividing $M$ by $ag$. Indeed, adding $M$ to $d$ adds $M/a$ to $q$ since $2a\mid M$. The raw numerator is unchanged and $r\mid M/a$, so the gcd is unchanged as well. The next denominator is fixed modulo $M/(ag)$, as required. This proves that adding any nonnegative multiple of the initial $M$ to the example gives another witness.
 
@@ -722,11 +726,11 @@ is a shorter input for the same 33-letter word. Among all positive integers the 
 ```
 This uses all integers as the ambient set, before conditioning on oddness or reduction.
 
-Here are the local tests from [stabilityWitness.cjs](../../experiments/OddGreedy/stabilityWitness.cjs). At each prime $p$, require the denominator to be a unit when $p\mid a$, as well as at 2. Require $d+gb$ to be divisible by the $p$-part of $a$ and at 2 require the quotient to be odd. Require $d(d+gb)$ to be divisible by the $p$-part of $ag$, update the denominator by the rational map, and require reduction through the last output. These conditions are sufficient together. They ensure both quotients are integers, greedy selection by $`0<gb<2a`$, and the exact cancellation since the output denominator is coprime to $b$. Only the primes in the table divide any $2agb$.
+Here are the local tests from [stabilityWitness.cjs](../../experiments/OddGreedy/stabilityWitness.cjs). At each prime $p$, require the denominator to be a unit when $p\mid a$, as well as at 2. Require $d+gb$ to be divisible by the $p$-part of $a$ and at 2 require the quotient to be odd. Require $d(d+gb)$ to be divisible by the $p$-part of $ag$, update the denominator by the rational map, and require reduction through the last output. These conditions are sufficient together. They ensure both quotients are integers, greedy selection by $`0\lt gb<2a`$, and the exact cancellation since the output denominator is coprime to $b$. Only the primes in the table divide any $2agb$.
 
 To justify the precision, let $`v_i=v_p(a_i g_i)`$ and let $\delta_i$ equal one when $p=2$ and $a_{i+1}$ is even, zero otherwise. Two inputs $x,y$ following the same label give a difference with numerator $`(x-y)(x+y+g_i a_{i+1})`$. At 2 the second factor is even in the indicated case because both inputs are odd. The loss of digits is at most $`v_i-\delta_i`$. Thus one can start at precision
 ```math
-h=\max\left(1,\ \max_{0\le i<32}\left(1+v_i+\sum_{j<i}(v_j-\delta_j)\right)\right).
+h=\max\left(1,\ \max_{0\le i<32}\left(1+v_i+\sum_{j\lt i}(v_j-\delta_j)\right)\right).
 ```
 At each step this leaves the required digits for divisibility and parity, and at least one digit afterwards. Exhaust the classes modulo $p^h$. The last two columns result from repeatedly testing whether all entries with the same residue modulo the next lower power of $p$ agree.
 
@@ -747,7 +751,7 @@ The Chinese remainder theorem gives the claimed density by multiplying the last 
 ```math
 \frac{x((x+g b y)/v)}{y^2(ag/v)}
 ```
-at a modulus divided by $v$, the $p$-part of $a$. Here neither prime divides any $g$ and neither square divides any $a$. This gives 800 and 208 possible residues respectively. The program pairs them by CRT with $7\bmod24$ and checks the three congruences on every representative. The modulus $24\cdot5^7\cdot13^4=53551875000$ exceeds the proposed minimum. Of the 166,400 classes tested, only the displayed witness passes the full word check in the interval $`18<d\le3217423591`$. This last search uses native evaluation.
+at a modulus divided by $v$, the $p$-part of $a$. Here neither prime divides any $g$ and neither square divides any $a$. This gives 800 and 208 possible residues respectively. The program pairs them by CRT with $7\bmod24$ and checks the three congruences on every representative. The modulus $24\cdot5^7\cdot13^4=53551875000$ exceeds the proposed minimum. Of the 166,400 classes tested, only the displayed witness passes the full word check in the interval $`18\lt d\le3217423591`$. This last search uses native evaluation.
 
 ### 21.3. Sharp bounds when the block continues
 
@@ -771,7 +775,7 @@ For the unweighted certificate of §14, [the checker](../../experiments/OddGreed
 
 Combining the bounds, **in every block followed by at least four nonunit terms** we have
 ```math
-\boxed{\displaystyle H\ \ge\ \frac{L-16}{4}+\frac{\max(0,E-15)}{24}.} \tag{8}
+\boxed{\displaystyle H\ \ge\ \frac{L-16}{4}+\frac{\max(0,E-15)}{24}.} \qquad (8)
 ```
 
 ### 21.4. Consequences for hypothetical infinite trajectories
@@ -813,7 +817,7 @@ N=\lceil\log_{13}X\rceil,\qquad R=7s+6,\qquad T=R+4\cdot2^R N,\qquad A=\max(a,16
 ```
 The number of odd $d$ in the interval with reduced $`a/d<2/3`$ whose first $T$ transitions between nonunit numerators have at most $s$ exceptional edges is at most
 ```math
-(s+1)T^s\,8^{s+1}(2^{s+1}A)^{2s}\,13^R\,2^N. \tag{9}
+(s+1)T^s\,8^{s+1}(2^{s+1}A)^{2s}\,13^R\,2^N. \qquad (9)
 ```
 In particular, for any fixed integer $u\ge-17$ put $s=134+6u$. The number of inputs having **some** prefix of $L\ge T+1$ nonunit terms with $4H_L-L\le u$ is
 ```math
@@ -860,7 +864,7 @@ with $`U_i/V_i`$ in lowest terms. For every $t\ge1$ one can arrange $8t+1$ genui
 
 For bounded integer weights $c_i$, the paper proves that $`\sum_i c_i/U_i`$ is rational if and only if $`c_i/V_i`$ is eventually constant. In particular, an infinite repetition exists if and only if $`\sum_i 1/U_i`$ is rational for some odd $`d>12`$. This is a reformulation. The uniform irrationality question remains unresolved.
 
-Two searches exclude 49 transitions of $W$ from $8/d$ at phase zero for odd $`12<d\le10^{29}`$. Only $d=28884359134893534944640755037$ gives 48 uncancelled transitions in that range. The Lean kernel verifies its exact choices and subsequent termination. The enumeration uses both [JavaScript](../../experiments/OddGreedy/sixBlocks.cjs) and [Lean native evaluation](../../lean/OddGreedy/SixBlocks.lean). The [proof of coverage and reproducibility details](PrimeTest.md#4-six-periods-and-the-first-failure) give the scope of each check.
+Two searches exclude 49 transitions of $W$ from $8/d$ at phase zero for odd $`12\lt d\le10^{29}`$. Only $d=28884359134893534944640755037$ gives 48 uncancelled transitions in that range. The Lean kernel verifies its exact choices and subsequent termination. The enumeration uses both [JavaScript](../../experiments/OddGreedy/sixBlocks.cjs) and [Lean native evaluation](../../lean/OddGreedy/SixBlocks.lean). The [proof of coverage and reproducibility details](PrimeTest.md#4-six-periods-and-the-first-failure) give the scope of each check.
 
 ## 25. Two products of choices and a sharp 13-step test
 
@@ -893,7 +897,7 @@ The theorem `PairProducts.pair_products` in [PairProducts.lean](../../lean/OddGr
 
 **From the table to all powers.** The residues 2 and 7 have order 10 modulo 11, and 6 has order 12 modulo 13. A primitive root $g$ modulo an odd prime $p$ remains primitive modulo every $p^k$ if $g^{p-1}\not\equiv1\bmod p^2$. Indeed, raising $1+cp^j$ with $p\nmid c$, $j\ge1$, to the power $p$ increases the valuation of its difference from 1 by exactly one, by the binomial theorem. Thus the order multiplies by $p$ at each lift. See also [Jan Snellman, *Number Theory, Lecture 5*](https://courses.mai.liu.se/GU/TATA54/Lectures/lecture5.pdf).
 
-Consequently $A$ generates the units modulo $13^s$, and at least one of $A,B$ generates them modulo $11^r$. We must also show that the two coordinates can be chosen independently. Modulo 143 the order of $A$ is $\operatorname{lcm}(10,12)=60$. If $B=A^u$ there, the order of $B$ modulo 11 forces $u$ odd, while $B\equiv-1\bmod13$ forces $u\equiv6\bmod12$. Thus $B$ lies outside the 60 powers of $A$, and together they generate all 120 units.
+Consequently $A$ generates the units modulo $13^s$, and at least one of $A,B$ generates them modulo $11^r$. We must also show that the two coordinates can be chosen independently. Modulo 143 the order of $A$ is $\mathrm{lcm}(10,12)=60$. If $B=A^u$ there, the order of $B$ modulo 11 forces $u$ odd, while $B\equiv-1\bmod13$ forces $u\equiv6\bmod12$. Thus $B$ lies outside the 60 powers of $A$, and together they generate all 120 units.
 
 For the higher powers let $H$ be the subgroup generated by $A,B$. Its order is divisible by 120 by reduction modulo 143, and by $11^{r-1}$ and $13^{s-1}$ by the two projections. These three integers are pairwise coprime. Their product is the entire group order by the Chinese remainder theorem. Nonnegative exponents suffice because the group is finite.
 
@@ -970,18 +974,18 @@ In any interval of $X\ge2$ starts, at most $300X^{0.26960}$ can avoid a ratio be
 Start at the first 13 as in §30. For $s\ge1$ write $U_{i,s}$ for the reduced numerator of $`D_{i+8s}/D_i-1`$, continuing over the rationals after failure. The [gcd calculation](ReturnGcd.md) gives
 ```math
 r_{i,s}=\frac{U_{i,s}}{\gcd(U_{i,s},U_{i+1,s})}
-=\gcd\big(a_i,\operatorname{num}(D_{i+8s}+a_{i+1})\big),
+=\gcd\big(a_i,\mathrm{num}(D_{i+8s}+a_{i+1})\big),
 \qquad r_{i,s+1}\mid r_{i,s}\mid a_i.
 ```
 The triple $`(r_{0,s},r_{1,s},r_{2,s})`$ stays at $(13,16,11)$ exactly when the fixed start survives forever. A failure forces the corresponding entry to become 1 permanently. Equivalently every failed start has infinitely many indices $i$ with $`U_{i,1}\mid U_{i+1,1}`$. A survivor has none.
 
 There is a [single test at each checkpoint](ReturnGcd.md#31-a-single-quadratic-at-the-checkpoint). For $s\ge1$,
 ```math
-G_s=\gcd\big(2288,\operatorname{num}((D_{8s}+224)^2+143)\big)
+G_s=\gcd\big(2288,\mathrm{num}((D_{8s}+224)^2+143)\big)
 =r_{0,s}r_{1,s}r_{2,s}.
 ```
 Defining $G_0$ by the same quadratic, $`G_{s+1}\mid G_s`$ for every $s\ge0$. Exactly $2\cdot512^s$ classes of $z\bmod 4\cdot20939776^s$ have $G_s=2288$. Each passing class has 512 passing lifts among 20,939,776. This determines the exact fraction at each finite depth and leaves open whether a single ordinary integer can stay in those classes forever.
 
 In $0\le z\le10^{38}$, [two exhaustive enumerations](ReturnGcd.md#5-a-sharp-finite-bound-for-the-first-failure) find exactly eight starts with $G_8=2288$. None has $G_9=2288$. Every start passing through index 67 is among the eight. Six fail at 66 and two at 68. Thus the sharp maximum first failure index is **68**, improving 85 in §30 and giving a low ratio by index 195. The sharp maximum first divisibility index is **60**. Lean checks the eight starts. Coverage of the interval relies on the C searches and the written argument.
 
-A different comparison fixes $i$ and doubles $s$. For a surviving prime $p$, the inequality $`v_p(U_{i,2s})<v_p(U_{i,s})`$ must occur somewhere in every four periods at 2 and 13 using $`s\in\{1,2\}`$, and every ten periods at 11 using $`s\in\{1,2,4\}`$. After failure at $p$ these losses eventually cease at every lag. [Lean](../../lean/OddGreedy/ReturnGcd.lean) proves the integer gcd argument on genuine segments, the binary return check and the combinatorial bounds under their local hypotheses. [JavaScript](../../experiments/OddGreedy/returnGcd.cjs) tests the identities and the necessity of lag 4 at 11. The [proof and limitations](ReturnGcd.md) explain why forcing a first decrease of the triple for every integer is still open.
+A different comparison fixes $i$ and doubles $s$. For a surviving prime $p$, the inequality $`v_p(U_{i,2s})\lt v_p(U_{i,s})`$ must occur somewhere in every four periods at 2 and 13 using $`s\in\{1,2\}`$, and every ten periods at 11 using $`s\in\{1,2,4\}`$. After failure at $p$ these losses eventually cease at every lag. [Lean](../../lean/OddGreedy/ReturnGcd.lean) proves the integer gcd argument on genuine segments, the binary return check and the combinatorial bounds under their local hypotheses. [JavaScript](../../experiments/OddGreedy/returnGcd.cjs) tests the identities and the necessity of lag 4 at 11. The [proof and limitations](ReturnGcd.md) explain why forcing a first decrease of the triple for every integer is still open.

@@ -59,13 +59,13 @@ This follows by factoring the difference in every update. Before each of the fir
 
 Choose one residue $u\bmod H$ and one $v\bmod Q$. Put
 ```math
-w=v+Q((u-v)Q^{-1}\bmod H),\qquad 0\le w<L .
+w=v+Q((u-v)Q^{-1}\bmod H),\qquad 0\le w\lt L .
 ```
 Every start in this pair has the form $z=w+Ls$ with $0\le s\le\lfloor(Z-w)/L\rfloor$. For each binary class $x\bmod P$ its only possible shift is
 ```math
 s=(x L^{-1}-w L^{-1})\bmod P.
 ```
-In fact $`Z/L<2^{35}<P`$. Group the transformed binary classes into bins of width $2^{35}$. Only the starting bin and the next one, cyclically, need inspection. The exact shift bound is checked before applying the remaining tests. The high block of four digits at 11 is
+In fact $`Z/L<2^{35}\lt P`$. Group the transformed binary classes into bins of width $2^{35}$. Only the starting bin and the next one, cyclically, need inspection. The exact shift bound is checked before applying the remaining tests. The high block of four digits at 11 is
 $\lfloor z/H\rfloor\bmod H=(\lfloor w/H\rfloor+Qs)\bmod H$.
 
 ### 3.2. Backward audit
@@ -96,7 +96,7 @@ Sorting the first summands makes the starting point monotone apart from a single
 
 The binary calculations intentionally use unsigned reduction modulo $2^{64}$ or $2^{128}$. For 32 pairs even ignoring gains of precision, the divisions lose at most $8\cdot14=112$ bits. Binary inversion by $x\mapsto x(2-ax)$ doubles the precision for odd $a$. The shorter backward lifts use moduli at most $2^{57}$, and require only low bits. The 11-adic modulus never exceeds $`11^{17}<2^{59}`$. The initial reduction of $z$ is done before multiplication by 286 at 11.
 
-At 13 the forward search uses at most $`13^{22}<2^{82}`$ and splits a large argument into two limbs in base $13^{11}$. The square of the high limb times $13^{22}$ vanishes at the working modulus. The retained terms fit in 128 bits since $`3\cdot13^{33}<2^{128}`$. The audit uses three limbs in base $13^7$ for products modulo divisors of $13^{21}$. Products of two limbs fit in 64 bits and the retained terms use fewer than 128 bits. When $m\le2^{63}$ a direct 128-bit product suffices. Larger CRT products are reduced or split before multiplication. In the audit $`F+Lt<Z+3L<2^{128}`$, and the forward reconstruction never exceeds $Z$. The product $PL$ need not be stored.
+At 13 the forward search uses at most $`13^{22}<2^{82}`$ and splits a large argument into two limbs in base $13^{11}$. The square of the high limb times $13^{22}$ vanishes at the working modulus. The retained terms fit in 128 bits since $`3\cdot13^{33}<2^{128}`$. The audit uses three limbs in base $13^7$ for products modulo divisors of $13^{21}$. Products of two limbs fit in 64 bits and the retained terms use fewer than 128 bits. When $m\le2^{63}$ a direct 128-bit product suffices. Larger CRT products are reduced or split before multiplication. In the audit $`F+Lt\lt Z+3L<2^{128}`$, and the forward reconstruction never exceeds $Z$. The product $PL$ need not be stored.
 
 | Filter | Forward | Backward |
 |---|---:|---:|
@@ -131,7 +131,7 @@ Here $\widehat\mu(h)=\mathbb E_{x\sim\mu}\exp(2\pi \mathrm i hx/Q)$. At nonzero 
 **Lemma.** For $`I=\{0,\ldots,Q-1\}`$ we have
 ```math
 \sigma(I)\le\frac2P+\frac{13 Q^{-\delta}}{\sqrt B}.
-\tag{1}
+\qquad (1)
 ```
 
 **Proof.** A character at frequency $h$ factors as

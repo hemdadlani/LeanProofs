@@ -8,13 +8,13 @@ Fix a permitted trim with $s=h=2$ in the
 puts every high member of $D\setminus K$ in $U_X$ and puts $R,J$
 in the $Y$ overlap. In particular $b\ge2$.
 
-Write $A_0,B_0$ for the low counts in $X,Y$. All high members of $X$
+Write $`A_0,B_0`$ for the low counts in $X,Y$. All high members of $X$
 lie in its overlap, so there are $a$ of them. Remove $W$ from each
 high member of $X$ to obtain its trace in $L$. Let $m$ count traces
 which also occur as low members of $X$.
 
 **Theorem.** With $s=h=2$ we have $r\ge42$. More precisely,
-$l_X=r>l_Y$, $R=L$, $A_0\le a$, $a\ge38$ and
+$`l_X=r>l_Y`$, $R=L$, $A_0\le a$, $a\ge38$ and
 $$
 m\ge 2\gamma+2(r-a)+2l_Y-1-b.
 $$
@@ -29,7 +29,7 @@ a second, tagged copy of $\mathcal T$ using one fresh point. It is
 union-closed, has size $2a+A_0-m$, and is smaller than the original
 family since $X$ and its partner alone supply $A_0+2a$ copies.
 
-Suppose $A_0>m$. Strip the common intersection of this family.
+Suppose $`A_0>m`$. Strip the common intersection of this family.
 There are at least three distinct low members by the
 [loss-list bound](Incomparable.md), so a nonempty member remains.
 By minimality some point $p$ occurs in at least half the members.
@@ -79,26 +79,26 @@ in $D\setminus K$, since $H,J$ contain $p$. The $c_0$ remainders
 are unavailable, and the latter high members are in $U_X$, leaving
 at most $\gamma-3-c_0+q+a-i$ remainders. Count two base labels
 each, at most $q+a-i$ partner copies on side $X$, $a-i$ original
-copies there and at most $u_Y-l_Y$ partner copies on side $Y$.
+copies there and at most $`u_Y-l_Y`$ partner copies on side $Y$.
 Neither $Y$ nor $E$ contributes. Hence
 $$
 N\le 2\gamma-6-2c_0+3q+4(a-i)+u_Y-l_Y.
 $$
 
-Substitute the trace inequality, $c_0+d_0=b-2$ and
+Substitute the trace inequality, $`c_0+d_0=b-2`$ and
 $\delta\le r-2-a-b$. This yields
 $$
 0\ge N'-N-\delta\ge
 2\gamma+3l_X+2l_Y-1-b+d_0-2a-r-m+f+2j.
 $$
 If $l_Y=r$, the right side is positive because $m\le a\le l_X$,
-$b\le l_Y$ and $\gamma\ge3$. Thus $l_X=r>l_Y$ and discarding the
+$b\le l_Y$ and $\gamma\ge3$. Thus $`l_X=r>l_Y`$ and discarding the
 nonnegative terms $d_0,f,2j$ gives the stated bound on $m$.
 
 ## From repeated traces to the overlap bound
 
 Since $R$ is low in the $Y$ overlap, $l_Y\ge b+1$. We have
-$r-a\ge b+2$ and $\gamma\ge3$. In particular $m>r-a$.
+$r-a\ge b+2$ and $\gamma\ge3$. In particular $`m>r-a`$.
 Only $r-a$ low members of $X$ belong to its overlap. Thus a low
 member of $X$ lies in the original difference and hence in $D$.
 It is contained in $R$ by union with $R$, the only low member of
@@ -115,10 +115,10 @@ misses. Substituting $i\le a-m+j$ and $A_0\ge m$ into the trace
 inequality gives $a\ge2m-f-j\ge34+f+3j\ge38$.
 Thus $r\ge a+b+2\ge42$.
 
-Finally, if $A_0>a$, apply minimality directly to $X$ after removing
+Finally, if $`A_0>a`$, apply minimality directly to $X$ after removing
 its common intersection. No point of $W$ reaches half, so there is
 a varying point of $L$ with $2(i+f)\ge a+A_0$. For this choice,
-$4i+3f\ge3(a+A_0)/2\ge2a+A_0$. The same counts then give the
+$`4i+3f\ge3(a+A_0)/2\ge2a+A_0`$. The same counts then give the
 displayed margin with the term $-m+f+2j$ replaced by zero, strictly
 positive since $l_X=r$. This proves $A_0\le a$. $\square$
 

@@ -11,7 +11,7 @@ f(x)=|\{A\in F:x\in A\}|,\qquad N=|F|.
 ```
 The empty set is optional. We assume only that the family is finite and $|X|\le6$. Members meeting $B$ may contain arbitrarily many further points. We prove that some $x\in B\cup X$ satisfies $2f(x)\ge N$.
 
-For $|X|\le5$ apply **fiveExteriorClaim** in the linked Lean file. Suppose $|X|=6$. Then $X$ is a nonempty finite union of members and belongs to $F$. Assume for contradiction that every point of $B\cup X$ is rare, meaning $`2f(x)<N`$.
+For $|X|\le5$ apply **fiveExteriorClaim** in the linked Lean file. Suppose $|X|=6$. Then $X$ is a nonempty finite union of members and belongs to $F$. Assume for contradiction that every point of $B\cup X$ is rare, meaning $`2f(x)\lt N`$.
 
 * No singleton or pair contained in $B\cup X$ can belong to $F$. For a singleton, adjoining it embeds the avoiding members into the containing members. For a pair, adjoining it embeds the members avoiding both points into those containing both, so the two frequencies sum to at least $N$.
 * For each $b\in B$, put $`\{c,d\}=B\setminus\{b\}`$. The number of members avoiding both $c,d$ exceeds the number containing both, since the difference is $`N-f(c)-f(d)>0`$. Adjoining $B$ therefore has a collision on the avoiding members. The two inputs must be $R$ and $`R\cup\{b\}`$ for some $R\subseteq X$. Taking the union of the latter with $X$ gives $`X\cup\{b\}\in F`$. Consequently all eight sets $X\cup T$ for $T\subseteq B$ occur.
@@ -26,7 +26,7 @@ Y=A\setminus(B\cup X),\qquad R=A\cap X,\qquad T=A\cap B.
 Define $d(T)=2|T|-3$ and $w(A)=6-2|R|-5d(T)$. Rarity implies
 ```math
 \sum_{A\in F}w(A)
-=\sum_{x\in X}(N-2f(x))+5\sum_{b\in B}(N-2f(b))\ge6+15=21. \tag{1}
+=\sum_{x\in X}(N-2f(x))+5\sum_{b\in B}(N-2f(b))\ge6+15=21. \qquad (1)
 ```
 
 Fix $Y,R$ occurring together. The resulting traces $T$ are distinct, union-closed and include $B$ by adjoining it. Let $e$ indicate the empty trace and let $m,q$ count singleton and pair traces. Put $n=1+e+m+q$ and $D=\sum_T d(T)=3-3e-m+q$. Closure gives $q\ge\binom m2$.

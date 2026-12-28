@@ -126,7 +126,7 @@ to $D$. For each $x\in L\setminus R$ at most two distinct low
 remainders in $A\cup B$ other than $L$ can contain $x$, since three
 would require at least $8+9=17$ occurrences against at most sixteen.
 
-Now $|B\setminus V|\ge\gamma+u-6>0$. Its minimal member is low by
+Now $`|B\setminus V|\ge\gamma+u-6>0`$. Its minimal member is low by
 the proposition and distinct from both low members of $M_b$ outside
 $L$. Thus some low member of $B$ omits $x$, forcing **every** member
 of $A$ to contain $x$ by cross coverage. The two low members of $M_a$
@@ -175,7 +175,7 @@ $D\setminus K$ lies outside $V$**.
 
 Fix $w,x$ as in [the frequency count](#a-frequency-cost-of-the-chain).
 Let $q$ be the number of remainders in $C\setminus D$ containing $w$
-but omitting $x$, with $q_U,q_V$ counting those also in $U,V$
+but omitting $x$, with $`q_U,q_V`$ counting those also in $U,V$
 respectively. In the original family the number of occurrences of
 $w$ without $x$ is
 ```math
@@ -191,7 +191,7 @@ outside $V$, and inside $V$ at most $v-4-q_V$ are possible. Indeed
 the four members of $B\cap V$ and the $q_V$ counted remainders are
 disjoint and unavailable, the latter being outside $D$.
 
-Let $a_0,b_0$ count low members of $A,B$ respectively other than $L$.
+Let $`a_0,b_0`$ count low members of $A,B$ respectively other than $L$.
 Subtracting $H,L$ and the proper high members gives
 ```math
 \begin{aligned}
@@ -199,7 +199,7 @@ a_0 &\ge t-u-2-(1+v-4-q_V)\ge\gamma-1+q_V,\\
 b_0 &\ge t-v-2-1\ge\gamma+u-5\ge\gamma-3+q_U.
 \end{aligned}
 ```
-Here $t\ge\gamma+u+v-2$ and $u\ge l+q_U\ge2+q_U$ since the
+Here $t\ge\gamma+u+v-2$ and $`u\ge l+q_U\ge2+q_U`$ since the
 counted remainders are absent from $A$.
 
 Cross coverage forces either all of $A$ or all of $B$ to contain

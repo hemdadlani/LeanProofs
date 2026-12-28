@@ -18,7 +18,7 @@ Continue the prescribed equations **over the rationals**, even after they cease 
 q_i=(D_i+b)/a,\qquad D_{i+1}=D_i q_i,\qquad
 L_i=\frac{D_{i+8}+D_i+b}{q_i^2}.
 ```
-Let $`S=\{2,11,13\}`$. A unit at $p$ has valuation zero. A run is **genuine forever** if all $D_i$ are units at every $p\in S$. Indeed then every $q_i$ is an odd integer, all fractions are reduced, and $`0<b<2a`$ ensures the greedy choice. Conversely, on an infinite repetition no cancellation can occur and any prime in $S$ dividing a denominator would persist until it met a numerator divisible by that prime. See [the cancellation argument](PrimeTest.md#4-six-periods-and-the-first-failure) and [the checkpoint theorem](ProductRuns.md#3-an-integer-test-using-only-the-endpoint) for the equivalence with the original existence question.
+Let $`S=\{2,11,13\}`$. A unit at $p$ has valuation zero. A run is **genuine forever** if all $D_i$ are units at every $p\in S$. Indeed then every $q_i$ is an odd integer, all fractions are reduced, and $`0\lt b<2a`$ ensures the greedy choice. Conversely, on an infinite repetition no cancellation can occur and any prime in $S$ dividing a denominator would persist until it met a numerator divisible by that prime. See [the cancellation argument](PrimeTest.md#4-six-periods-and-the-first-failure) and [the checkpoint theorem](ProductRuns.md#3-an-integer-test-using-only-the-endpoint) for the equivalence with the original existence question.
 
 For a positive rational $x$ let $`[x]_S=\prod_{p\in S}p^{v_p(x)}`$, including **negative** exponents. Define
 ```math
@@ -72,13 +72,13 @@ Write $`s_p=v_p(q_i)`$ and $`t_p=v_p(L_i)`$ at the current index. The exact iden
 ```math
 R_i=G_i\prod_{p\in S}p^{\,t_p-254s_p},\qquad
 G_i=\frac{(D_i+b)^{256}}{C_i(D_{i+8}+D_i+b)}
-\tag{1}
+\qquad (1)
 ```
 separates a real factor from the three local factors.
 
 **Lemma 1.** For all indices,
 ```math
-1<G_i<(1+16/D_i)^{256}.
+1\lt G_i<(1+16/D_i)^{256}.
 ```
 In particular $G_i\to1$ and $`G_i<16/15`$ for $i\ge2$.
 
@@ -87,7 +87,7 @@ In particular $G_i\to1$ and $`G_i<16/15`$ for $i\ge2$.
 For the other direction observe that
 ```math
 a_j(D_{j+1}+h)<(D_j+a_{j+1})^2
-\qquad\text{whenever}\qquad h<a_{j+1}q_j.
+\qquad\text{whenever}\qquad h\lt a_{j+1}q_j.
 ```
 Indeed the difference of the two sides, larger minus smaller, is $`a_j(a_{j+1}q_j-h)`$. In the first seven steps take $h=a_{j+2}$, which works because $`q_j>2`$. In the eighth take $`h=D_i+b=a_iq_i`$. This works because $`a_{i+8}=a_i`$ and $`16q_{i+7}>D_{i+7}\ge D_{i+1}=D_iq_i>16q_i`$. Iterating gives $`C_i(D_{i+8}+D_i+b)<(D_i+b)^{256}`$. $\square$
 
@@ -151,7 +151,7 @@ Set $`E_i=D_{i+8}-D_i`$ and $`m_i=v_p(E_i)\ge0`$. Since $q_i$ is a unit here, th
 ```math
 m_{i+1}=m_i+t_p-v_p(a_i),\qquad q_i^2L_i=E_i+2D_i+b.
 ```
-Thus $`v_p(L_j)>0`$ implies $m_j=0$. For $`i<j`$ in the window, summing the first identity gives $`v_p(L_i)\le m_j+\sum_{k=i}^{j-1}v_p(a_k)\le m_j+2`$. If the later valuation is positive, the earlier one is at most two. $\square$
+Thus $`v_p(L_j)>0`$ implies $m_j=0$. For $`i\lt j`$ in the window, summing the first identity gives $`v_p(L_i)\le m_j+\sum_{k=i}^{j-1}v_p(a_k)\le m_j+2`$. If the later valuation is positive, the earlier one is at most two. $\square$
 
 **Mixed case.** Suppose at least one prime is good and at least one has failed. Choose two positions in the window where $a$ is a power of a good prime and $b$ is a power of a failed one. If 2 is good, use the two positions entering a failed odd prime. If 2 has failed, use the two positions leaving a good odd prime.
 

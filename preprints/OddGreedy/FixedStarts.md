@@ -11,7 +11,7 @@ A fixed ordinary integer surviving the word $W$ must eventually take the zero li
 Repeat $`(a_0,\ldots,a_7)=(13,16,11,8,13,8,11,16)`$, the rotation of $W$ to its first 13. Starting at $z\in\mathbb Z_{\ge0}$ set
 ```math
 D_0=205+286z,\quad D_{j+1}=D_j(D_j+a_{j+1})/a_j,\quad
-G_s(z)=\gcd\big(2288,\operatorname{num}((D_{8s}+224)^2+143)\big),
+G_s(z)=\gcd\big(2288,\mathrm{num}((D_{8s}+224)^2+143)\big),
 ```
 using rational arithmetic and reduced numerators. Call $z$ passing at depth $s$ if $G_s(z)=2288$. The [return gcd results](ReturnGcd.md#31-a-single-quadratic-at-the-checkpoint) give $`G_{s+1}\mid G_s`$ and identify infinite repetition with passing at all depths.
 
@@ -21,13 +21,13 @@ M=2^{10}11^2 13^2=20939776,\qquad B=512,\qquad R=M/B=40898,\qquad L_s=4M^s.
 ```
 Passing depends on $z\bmod L_s$. The least passing representatives at depth zero are 2 and 3. At depth $s$ each least passing representative $u_s$ has exactly $B$ passing children
 ```math
-u_{s+1}=u_s+L_s d_s,\qquad 0\le d_s<M.
+u_{s+1}=u_s+L_s d_s,\qquad 0\le d_s\lt M.
 ```
 This uses the [three local lifting laws](ReturnGcd.md#32-exact-distribution-of-the-first-decrease) with 16, 8 and 4 choices at 2, 11 and 13 respectively. Take a random infinite path by choosing the root uniformly, then choosing uniformly among the passing children at each node.
 
 For any $z\ge0$ define the height and first deficit by
 ```math
-h(z)=\min\{s\ge0:z<L_s\},\qquad \tau(z)=\inf\{s\ge0:G_s(z)<2288\}
+h(z)=\min\{s\ge0:z\lt L_s\},\qquad \tau(z)=\inf\{s\ge0:G_s(z)<2288\}
 ```
 with $\inf\varnothing=\infty$. At depth $i$ two different lengths arise.
 
@@ -60,10 +60,10 @@ N=M^n,\qquad y=(u_{r+n}-u_r)/L_r\in[0,N).
 ```
 Let $\mu$ be the conditional law of $y$ on $\mathbb Z/N$. The three prime coordinates remain independent. Indeed, local continuation at each prime selects a regular tree and the Chinese remainder theorem combines all choices bijectively. Let $\nu$ be the law of the contribution from 11 alone, meaning the element equal to $y$ modulo $121^n$ and zero modulo $N/121^n$. Write $\widehat\mu(h)=\mathbb E\exp(2\pi\mathrm i hy/N)$, and likewise for $\nu$.
 
-**Lemma 1.** For $p=13$, $\delta=1/1152$ and $`0<h<N`$,
+**Lemma 1.** For $p=13$, $\delta=1/1152$ and $`0\lt h\lt N`$,
 ```math
 |\widehat\mu(h)|\le \tfrac76\,13^{-n/576}13^{\delta \min(v_{13}(h),2n)}
-|\widehat\nu(h)|. \tag{1}
+|\widehat\nu(h)|. \qquad (1)
 ```
 
 **Proof.** The binary contribution to the Fourier product has modulus at most one. We check the 13-adic estimate with the prefix held fixed. Use the [inverse branches and phases](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) $g_U$ for the coordinate $x_0=17+22z$. At depth $s$ the $4^s$ passing residues at 13 correspond precisely to the $2^{2s}$ values $g_U(0)\bmod p^{2s}$. Indeed passing forces all the half-period coordinates $`x_j=(D_{4j}+a_{4j+1})/13`$ through $j=2s$ integral at 13, including the endpoint by its residue $10\bmod13$. This gives inclusion in the inverse tree, and the sizes agree.
@@ -93,13 +93,13 @@ Cauchy–Schwarz, the collision estimate and [the binary tree moment bound](Four
 
 **Theorem 2.** Given any passing prefix of depth $r$, fix $k\ge1$ and $n\ge3000k+1152$. Put $H=M^k$ and $\Delta=13^{-n/576}H^{19/24}$. For every cyclic interval $I$ of $N/H$ integers modulo $N$,
 ```math
-|H\mu(I)-1|\le9\Delta^{2/3}<1/3. \tag{2}
+|H\mu(I)-1|\le9\Delta^{2/3}<1/3. \qquad (2)
 ```
 In particular, each prescribed block of the last $k$ digits $`d_{r+n-k},\ldots,d_{r+n-1}`$ occurs with conditional probability $(1+E)/H$, $|E|\le9\Delta^{2/3}$. These are the highest $k$ digits of $y$ in base $M$.
 
 **Proof.** Write $L=N/H$. For every interval $K$ of at most $2L$ integers,
 ```math
-\nu(K)\le16 H^{-5/12}. \tag{3}
+\nu(K)\le16 H^{-5/12}. \qquad (3)
 ```
 To see this, write the contribution from 11 as $(N/121^n)b$ where $b$ is the 11-coordinate multiplied by a unit modulo $121^n$. The base-121 digits of $b$ have eight equiprobable choices at each stage from low to high, since the unit permutes the lifts of every residue. Put $a=\lfloor\log_{121}(H/2)\rfloor\le n$, using $`M<121^4`$. Given the lowest $n-a$ digits, the remaining $8^a$ possibilities are spaced at least $N/121^a\ge2L$ apart on the circle. At most one lies in $K$. Now $8^{-a}\le 8(2/H)^{5/12}$ by $`8^{12}>121^5`$, proving (3).
 
@@ -108,9 +108,9 @@ We have $\Delta\le13^{-2}$ since $`M^{19}<13^{125}`$. Put $\eta=\Delta^{2/3}$, $
 Write $`S_K(h)=\sum_{x\in K}\exp(2\pi\mathrm i hx/N)`$. For either $J$ the zero frequency gives $|J|/N$, within $\eta L/N$ of $L/N$. For the other frequencies use (1) and Cauchy–Schwarz. The two sums needed are
 ```math
 \begin{aligned}
-\frac1N\sum_{0<h<N}13^{2\delta\min(v_{13}(h),2n)}|S_A(h)|^2
+\frac1N\sum_{0\lt h\lt N}13^{2\delta\min(v_{13}(h),2n)}|S_A(h)|^2
 &\le b\sum_{j=0}^{2n}13^{(2\delta-1)j}\le \tfrac{13}{11} b,\\
-\frac1N\sum_{0\le h<N}|\widehat\nu(h)S_J(h)|^2
+\frac1N\sum_{0\le h\lt N}|\widehat\nu(h)S_J(h)|^2
 &\le |J|\sup_x\nu(x+J)\le32 LH^{-5/12}.
 \end{aligned}
 ```
@@ -128,7 +128,7 @@ using $`13^4>27^3`$. $\square$
 **Proof of Theorem 1.** Throughout condition on $u_r$. For $i-r\ge2999k+1152$ take $n=i+k-r$ in (2) and prescribe the all-zero block. Then
 ```math
 \Pr(C_i\ge k)=(1+E)M^{-k},\qquad
-\Pr(Z_i\ge k)=(1+E)R^{-k},\qquad |E|\le 1/3. \tag{4}
+\Pr(Z_i\ge k)=(1+E)R^{-k},\qquad |E|\le 1/3. \qquad (4)
 ```
 Indeed, conditional on $u_i$, the probability of actually taking $k$ zero digits is $`B^{-k}\mathbf1_{Z_i\ge k}`$, since each such next digit is unique if available.
 

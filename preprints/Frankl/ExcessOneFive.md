@@ -32,7 +32,7 @@ six occurrences are forced by cross coverage and the two copies
 of $H$, in addition to one in $K$ and two in $E$, against a threshold
 drop of eight when forming $G$. Thus one list contains $x$ only at
 $H$, the other throughout. Denote the corresponding sides by $X,Y$
-respectively, with partners $U_X,U_Y$ and overlap sizes $l_X,l_Y$.
+respectively, with partners $`U_X,U_Y`$ and overlap sizes $`l_X,l_Y`$.
 Every member of $Y$ contains $x$ by cross coverage.
 
 Adjoining the two copies of $J$ to a member of the first list

@@ -6,7 +6,7 @@ Together with [excess one](UniformExcess.md), this means that when
 $s=2$ and $r\le8$, every permitted trim has $h\ge3$.
 
 Use the [common layer](CommonLayer.md) and its notation. Denote the
-overlap sizes by $l_X,l_Y$, and their high counts by $a,b$ respectively.
+overlap sizes by $`l_X,l_Y`$, and their high counts by $a,b$ respectively.
 Thus $a+b=z$ and $a+b+\delta+2\le r$ by (1) of block deletion.
 Each loss list contains at least three low members since the other
 list has at least one high copy and the total high count is at most
@@ -28,7 +28,7 @@ the reverse count. Then $N'\le N+\delta$.
 
 ## Empty remaining difference on Y
 
-Suppose $t-u_Y=r$. Then $\gamma+u_X\le r+2$, so $l_X\le u_X<r$
+Suppose $t-u_Y=r$. Then $\gamma+u_X\le r+2$, so $`l_X\le u_X\lt r`$
 and $l_Y=r$. All of $Y$ is its overlap. The trim on $X$ is low,
 since a high trimmed member would belong to $\mathcal Q$ but be
 absent from the common projected layer. Thus at least $r-a$ low
@@ -48,9 +48,9 @@ outside the $X$ overlap. Indeed a qualifying member of $D$ is high
 and cannot be $H$. Even $J$ belongs to the common projected layer
 by union with a minimal member of $\mathcal Q$ contained in $J$.
 All of $X$ contains $p$. Thus there are at most
-$\gamma-3+u_X-l_X$ qualifying remainders. Count $P$, one of $D,C$
+$`\gamma-3+u_X-l_X`$ qualifying remainders. Count $P$, one of $D,C$
 and possibly $U_Y$ per remainder, one extra for $J$, at most
-$u_X-l_X$ for $U_X$ and at most $b-1$ for $Y$. Neither $E$ copy
+$`u_X-l_X`$ for $U_X$ and at most $b-1$ for $Y$. Neither $E$ copy
 qualifies. This gives
 $$
 N\le3(\gamma-3+u_X-l_X)+u_X-l_X+b.
@@ -60,8 +60,8 @@ so $z\ge7$.
 
 ## Nonempty remaining difference on Y
 
-Now suppose $t-u_Y>r$. Choose $p$ using the low members of $X$.
-Let $A_0,B_0$ count low members of $X,Y$, and $q$ count copies
+Now suppose $`t-u_Y>r`$. Choose $p$ using the low members of $X$.
+Let $`A_0,B_0`$ count low members of $X,Y$, and $q$ count copies
 in $U_X$ outside $X$ containing $w$ without $p$. By the
 [common layer result](CommonLayer.md#when-an-original-difference-survives),
 all of $\mathcal Q$ lies in $U_X$. The same holds for $J$ by union.
@@ -79,13 +79,13 @@ B_0\ge t-u_Y-b-(u_X-l_X-q-1)\ge\gamma+l_X+q-1-b.
 $$
 Count three labels per low member of $Y$ and per low hit of $X$,
 allowing a loss of three for a shared $L$, then add its $E$ copy.
-This gives $N'\ge3B_0+3A_0/2-2$.
+This gives $`N'\ge3B_0+3A_0/2-2`$.
 
 Remainders counted by $N$ lie in $C\setminus D$ or in $\mathcal Q$
 since $J,H$ contain $p$. There are at most $\gamma-3+q+a-1$,
 allowing all proper high overlap members on $X$. Each gives two
 base labels from $P,D,C$. Allow $q+a-1$ partner copies on side $X$,
-$a-1$ original copies there, and $u_Y-l_Y$ partner copies on side
+$a-1$ original copies there, and $`u_Y-l_Y`$ partner copies on side
 $Y$. Neither $Y$ nor $E$ contributes. Hence
 $$
 N\le2\gamma-6+3q+4(a-1)+u_Y-l_Y.
@@ -95,8 +95,8 @@ $$
 0\ge 2(N'-N-\delta)\ge
 5\gamma+u_Y+6l_X+2l_Y+4-11a-6b-2\delta.
 $$
-Using $\gamma\ge3$, $u_Y\ge l_Y$ and $\delta\le r-2-a-b$ gives
-a lower bound $23+6l_X+3l_Y-2r-9a-4b$. If $r=l_Y$, this is at
+Using $\gamma\ge3$, $`u_Y\ge l_Y`$ and $\delta\le r-2-a-b$ gives
+a lower bound $`23+6l_X+3l_Y-2r-9a-4b`$. If $r=l_Y$, this is at
 least $23-3z$ since $l_X\ge a$ and $l_Y\ge b$. If $r=l_X$ it is
 at least $23-5a-b$. For $z\le6$ both are positive since $b\ge2$
 from $J,H$ in the $Y$ overlap. Thus $z\ge7$.

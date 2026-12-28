@@ -10,13 +10,13 @@ Use [the checkpoint and tree definitions](FixedStarts.md#1-the-question-for-a-fi
 ```math
 (a_0,\ldots,a_7)=(13,16,11,8,13,8,11,16).
 ```
-Put $`G_s(z)=\gcd(2288,\operatorname{num}((D_{8s}+224)^2+143))`$, using reduced numerators. Passing means $G_s=2288$. Write
+Put $`G_s(z)=\gcd(2288,\mathrm{num}((D_{8s}+224)^2+143))`$, using reduced numerators. Passing means $G_s=2288$. Write
 ```math
 M=20939776=2^{10}11^2 13^2,\quad B=512,\quad R=M/B=40898,\quad L_s=4M^s.
 ```
-Let $h(z)$ be the least $s$ with $`z<L_s`$, and $\tau(z)$ the first failing depth, possibly infinite.
+Let $h(z)$ be the least $s$ with $`z\lt L_s`$, and $\tau(z)$ the first failing depth, possibly infinite.
 
-**Theorem.** Fix a passing representative $`0\le u_r<L_r`$ at depth $r$, integers $k\ge1$, $a\ge0$, $1\le q\le M^a$ with $\gcd(q,M)=1$, and any residue $c\bmod q$. For
+**Theorem.** Fix a passing representative $`0\le u_r\lt L_r`$ at depth $r$, integers $k\ge1$, $a\ge0$, $1\le q\le M^a$ with $\gcd(q,M)=1$, and any residue $c\bmod q$. For
 ```math
 i\ge r+321(k+1)+322a+193
 ```
@@ -33,7 +33,7 @@ In particular, taking the least allowed $i$ as $k$ increases gives starts with $
 
 **Corollary.** For any modulus $m\ge1$, write $m=dq$ where $d$ contains exactly the prime powers of $m$ supported on $2,11,13$. Let $s$ be the least nonnegative index with $d\mid L_s$, and $a$ the least nonnegative integer with $q\le M^a$. For a residue $c\bmod m$ count
 ```math
-J=\#\{0\le u<L_s:G_s(u)=2288,\ u\equiv c\pmod d\}.
+J=\#\{0\le u\lt L_s:G_s(u)=2288,\ u\equiv c\pmod d\}.
 ```
 If $J=0$, every nonnegative start in the class fails by depth $s$. Otherwise, for each $k\ge1$ and $i\ge s+321(k+1)+322a+193$, the number of starts in the class with $h(z)=i$ and $\tau(z)=i+k+1$ lies between
 ```math
@@ -171,7 +171,7 @@ Here $`(C_0 C_1/8)11^{3/8}<99/100`$ and $m(99/100)^m\le100$ by geometric summati
 
 **Interval estimate.** Suppose $n\ge322b+192$, $b\ge1$. The probability of any progression of $L$ terms modulo $N$ with invertible step, where $2\le H=N/L\le2M^b$, is within relative error $1/4$ of $L/N$.
 
-Multiply by the inverse step to work with intervals. This unit does not affect any valuation or local branching count. Write $\nu$ for the contribution from 2 alone after multiplication. By the lemma and [conditional decay at 13](FixedStarts.md#2-fourier-decay-survives-conditioning), at $`0<h<N`$ we have
+Multiply by the inverse step to work with intervals. This unit does not affect any valuation or local branching count. Write $\nu$ for the contribution from 2 alone after multiplication. By the lemma and [conditional decay at 13](FixedStarts.md#2-fourier-decay-survives-conditioning), at $`0\lt h\lt N`$ we have
 ```math
 |\widehat\mu(h)|\le\frac{28}6\,D\,11^{j_{11}/128}13^{j_{13}/1152}|\widehat\nu(h)|,
 \quad D=(11^9\cdot13)^{-n/576},\quad j_p=\min(v_p(h),2n).
@@ -181,9 +181,9 @@ On any interval $K$ of at most $2L$ terms we have $\nu(K)\le32H^{-2/5}$. Fix the
 Apply the [interval smoothing proof](FixedStarts.md#3-distant-blocks-of-digits) with $\eta=1/16$, $s=\lceil\eta L\rceil$, $A=[0,s)$ and $J=[0,L+s-1)$ or $[s-1,L)$, translating $J$ as needed. The normalized count of representations $j-a$ with $j\in J,a\in A$ bounds the interval indicator above or below. The zero frequency differs from $L/N$ by at most $\eta L/N$. With $S_K$ the unnormalized character sum over $K$, the two estimates for the other frequencies are
 ```math
 \begin{aligned}
-N^{-1}\sum_{0<h<N}11^{j_{11}/64}13^{j_{13}/576}|S_A(h)|^2
+N^{-1}\sum_{0\lt h\lt N}11^{j_{11}/64}13^{j_{13}/576}|S_A(h)|^2
 &\le (11/9)(13/11)s,\\
-N^{-1}\sum_{0\le h<N}|\widehat\nu(h) S_J(h)|^2
+N^{-1}\sum_{0\le h\lt N}|\widehat\nu(h) S_J(h)|^2
 &\le64 L H^{-2/5}.
 \end{aligned}
 ```

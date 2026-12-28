@@ -23,7 +23,7 @@ $\mathcal I$ and $u,v$ count their copies in $\widehat X,\widehat Y$.
 Let $\rho(x)$ count all copies in $G$ of these remainders containing
 $x$, and put
 $$
-\eta=\min_{w\in W}\big(k'+2-\operatorname{occ}_G(w)+\rho(w)\big),
+\eta=\min_{w\in W}\big(k'+2-\mathrm{occ}_G(w)+\rho(w)\big),
 \qquad c=\min_{x\in L}\rho(x).
 $$
 Thus after deleting the copies the largest frequency on $W$ is
@@ -31,7 +31,7 @@ $k'+2-\eta$. For every integer $1\le q\le2\gamma+1$ we claim
 $$
 \eta+q\ge n+u+2,\quad \eta+2q\ge n+v+2
 \quad\Longrightarrow\quad
-n+2q+\max(u,v-1)\ge c+4. \tag{1}
+n+2q+\max(u,v-1)\ge c+4. \qquad (1)
 $$
 
 Indeed, deleting the copies preserves closure by restriction to the
@@ -102,7 +102,7 @@ $n\ge6$, using the extra term for $t=3$.
 
 ## Two intersections
 
-The remainders $T_0,T_0'$ show that $t\ge2$.
+The remainders $`T_0,T_0'`$ show that $t\ge2$.
 Suppose $t=2$. One intersection contains $w$ without $w'$ and
 the other contains $w'$ without $w$. Write $\eta'$ for the weight
 of this reverse group. Since the two points have frequencies within

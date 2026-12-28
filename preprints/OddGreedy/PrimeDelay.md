@@ -33,11 +33,11 @@ Write $m$ for the period, and call $p$ eligible if it does not divide $`2\prod_{
 
 **Theorem 1.** For every row and every eligible prime,
 ```math
-D(p)\le 1+\frac{m(3p+1)}8. \tag{1}
+D(p)\le 1+\frac{m(3p+1)}8. \qquad (1)
 ```
 In particular $D(p)\le3p+2$ for W. As eligible primes tend to infinity,
 ```math
-D(p)\le(2m+o(1))\frac{p}{\log_2\log_2 p}. \tag{2}
+D(p)\le(2m+o(1))\frac{p}{\log_2\log_2 p}. \qquad (2)
 ```
 Equivalently, every eligible prime factor of $q_j$ satisfies
 ```math
@@ -62,12 +62,12 @@ Since $`q_i=1/c_i-y_i`$, the exact update gives $`y_{i+1}=h_i(y_i)`$. Zero stays
 
 The pairs (phase, nonzero residue) through time $j$ are distinct. A repeated pair would give a loop of nonzero states and preclude a first zero. Thus $j+1\le m(p-1)$. This already proves finiteness. For the sharper bounds let $I_{s,k}$ be the image in $\mathbb F_p$ of the composition of the $k$ consecutive maps immediately **preceding** phase $s$, in their chronological order. Each state at time $i\ge k$ lies in the corresponding image. Since all images contain zero,
 ```math
-j+1\le k+\sum_{s=0}^{m-1}\bigl(\# I_{s,k}-1\bigr). \tag{3}
+j+1\le k+\sum_{s=0}^{m-1}\bigl(\# I_{s,k}-1\bigr). \qquad (3)
 ```
 
 **Realization lemma.** Every first visit to zero in this finite graph is attained by genuine fractions following the row for arbitrarily many further finite steps. More generally one may prescribe such a path for each of finitely many distinct eligible primes, provided the initial phase is the same.
 
-*Proof.* Choose the desired length. By [the local constructions in §3 of the classification](Recurrence.md), the row can be realized through this length starting at the desired phase. To rotate a row, start with an extra complete period and discard the unwanted prefix. At each excluded prime $\ell$, keep the starting denominator fixed modulo $`\ell^{2+\sum_i v_\ell(a_i g_i)}`$ over the desired steps. This preserves every required local divisibility, parity and reduction test, since the map $`d\mapsto d(d+r_i)/(a_i g_i)`$ loses at most $`v_\ell(a_i g_i)`$ digits. At every eligible $p$ impose $`d_0\equiv-a_0y_0\bmod p`$. The Chinese remainder theorem gives infinitely many odd starting denominators satisfying all these requirements, with $`a_0/d_0<2/3`$. No eligible prime divides the denominators of the maps or any reduced numerator. Thus the steps remain integral and reduced, and $`0<r_i<2a_i`$ forces the prescribed greedy choices. This proves the claim for each finite length. ∎
+*Proof.* Choose the desired length. By [the local constructions in §3 of the classification](Recurrence.md), the row can be realized through this length starting at the desired phase. To rotate a row, start with an extra complete period and discard the unwanted prefix. At each excluded prime $\ell$, keep the starting denominator fixed modulo $`\ell^{2+\sum_i v_\ell(a_i g_i)}`$ over the desired steps. This preserves every required local divisibility, parity and reduction test, since the map $`d\mapsto d(d+r_i)/(a_i g_i)`$ loses at most $`v_\ell(a_i g_i)`$ digits. At every eligible $p$ impose $`d_0\equiv-a_0y_0\bmod p`$. The Chinese remainder theorem gives infinitely many odd starting denominators satisfying all these requirements, with $`a_0/d_0<2/3`$. No eligible prime divides the denominators of the maps or any reduced numerator. Thus the steps remain integral and reduced, and $`0\lt r_i<2a_i`$ forces the prescribed greedy choices. This proves the claim for each finite length. ∎
 
 The lemma shows why finding one prime whose graph cannot accommodate a late first visit cannot by itself rule out an infinite run. For example one can keep $y_i=0$ at any fixed finite set of eligible primes by including them all in $d_0$. This puts none of them into the $q_i$.
 
@@ -106,7 +106,7 @@ The following argument uses a finite-field image estimate of [Jamie Juul, Theore
 
 Fix a consecutive string $`h_0,\ldots,h_{k-1}`$ with any initial phase. Consider the $k$ numbers
 ```math
-v_i=h_{k-1}\circ\cdots\circ h_{i+1}\left(\frac1{4c_i}\right),\qquad 0\le i<k.
+v_i=h_{k-1}\circ\cdots\circ h_{i+1}\left(\frac1{4c_i}\right),\qquad 0\le i\lt k.
 ```
 They record the value of the composition at each possible stage of first passing through a critical point. The critical point of $h_i$ is $1/(2c_i)$ and its image is $1/(4c_i)$. We first work over the rationals.
 
@@ -114,13 +114,13 @@ They record the value of the composition at each possible stage of first passing
 
 *Proof.* Throughout each row,
 ```math
-1/2<c_i<5/2,\qquad c_i<3c_{i-1}.
+1/2\lt c_i<5/2,\qquad c_i<3c_{i-1}.
 ```
 These are finite inequalities checked in [PrimeDelay.lean](../../lean/OddGreedy/PrimeDelay.lean). Immediately before map $h_i$, every earlier critical image $z$ satisfies
 ```math
-0<z\le 1/(4c_{i-1})<3/(4c_i).
+0\lt z\le 1/(4c_{i-1})<3/(4c_i).
 ```
-Induct on the number of maps, using the positivity of $h_i$ on $`0<z<1/c_i`$ and its maximum $1/(4c_i)$. In addition,
+Induct on the number of maps, using the positivity of $h_i$ on $`0\lt z<1/c_i`$ and its maximum $1/(4c_i)$. In addition,
 ```math
 \frac1{h_i(z)}=\frac1z+\frac{c_i}{1-c_i z}>\frac1z+\frac12.
 ```
@@ -142,7 +142,7 @@ For a rational number $u/v$ in lowest terms put $H(u/v)=\max(|u|,|v|)$. A critic
 ```
 Since $a_i\le43$ and $r_i\le78$, the new height is at most $121H^2$. After at most $k$ maps, $`\log_2 H<8\cdot2^k`$ by iterating the bound. Thus the nonzero cross determinant between two of the critical images has absolute value less than $2^{1+16\cdot 2^k}$. In particular all critical images remain distinct modulo $p$ whenever
 ```math
-\log_2 p\ge32\cdot2^k. \tag{4}
+\log_2 p\ge32\cdot2^k. \qquad (4)
 ```
 This argument is uniform over the eight rows and all ending phases. The large constant makes (4) chiefly an asymptotic tool.
 
@@ -206,7 +206,7 @@ M=16\cdot 11\cdot 13\cdot\left(\prod_{i=0}^7 W_i\right)^{100}
 ```
 and imposing $d\equiv2497\bmod9949$. This input follows W for at least **800 transitions**. Of the 800 chosen denominators, exactly $q_{751}$ is divisible by 9,949.
 
-The script recovers the greedy quotient from a denominator representative, retaining a modulus initially equal to $9949M$ and dividing it by $a_i$ after each step. It checks parity, the full raw numerator and cancellation. Lean instead starts with modulus $9949(16\cdot11\cdot13)^{801}$, dividing by $16\cdot11\cdot13$ at each step. For the target numerator $b$, it checks $d+b\equiv a\bmod 2a$ and $`0<b<2a`$. These force the greedy quotient to be $(d+b)/a$. It then checks that $d$ and $q$ are each coprime to $b$. The current modulus is divisible by both $2a\cdot9949$ and $ab$ in both methods, so changing the representative preserves the quotient modulo $b$ and 9,949 as well as the raw numerator. Both next moduli divide the previous modulus divided by $a$. Thus these checks determine all required data of the exact integer trajectory.
+The script recovers the greedy quotient from a denominator representative, retaining a modulus initially equal to $9949M$ and dividing it by $a_i$ after each step. It checks parity, the full raw numerator and cancellation. Lean instead starts with modulus $9949(16\cdot11\cdot13)^{801}$, dividing by $16\cdot11\cdot13$ at each step. For the target numerator $b$, it checks $d+b\equiv a\bmod 2a$ and $`0\lt b<2a`$. These force the greedy quotient to be $(d+b)/a$. It then checks that $d$ and $q$ are each coprime to $b$. The current modulus is divisible by both $2a\cdot9949$ and $ab$ in both methods, so changing the representative preserves the quotient modulo $b$ and 9,949 as well as the raw numerator. Both next moduli divide the previous modulus divided by $a$. Thus these checks determine all required data of the exact integer trajectory.
 
 **An explicit example.** The reduced input $16/44675013$ follows W from phase 4 for twelve transitions. Full integer subtraction and reduction give the following residues of the chosen denominators modulo 7.
 

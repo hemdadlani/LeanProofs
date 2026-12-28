@@ -41,16 +41,16 @@ Combine the two uniform laws independently modulo $N=PQ$ by the Chinese remainde
 Take $I=[0,Q)$ and $J=[0,2Q-1)$ in integer residues. Each point of $I$ equals $y-x$ modulo $N$ for at least $Q$ pairs in $J\times I$. With $S_K$ the unnormalized character sum over $K$, orthogonality and Cauchy–Schwarz give
 ```math
 \sigma(I)\le 2/P+\frac{7Q^{-\delta}}{6Q}
-\left(\frac1N\sum_{0<j<N}13^{2\delta w(j)}|S_I(j)|^2\right)^{1/2}
-\left(\frac1N\sum_{0\le j<N}|\widehat\nu(j)S_J(j)|^2\right)^{1/2}.
+\left(\frac1N\sum_{0\lt j\lt N}13^{2\delta w(j)}|S_I(j)|^2\right)^{1/2}
+\left(\frac1N\sum_{0\le j\lt N}|\widehat\nu(j)S_J(j)|^2\right)^{1/2}.
 ```
-The first normalized sum is at most $13Q/11$. For $d=13^i$ with $0\le i\le n$, the unweighted contribution of nonzero multiples of $d$ is $(v-v^2/(N/d))/d$ where $v=Q\bmod(N/d)$, by orthogonality after removing full periods. This is at most $Q/d$. Sum over $i$ with weights $13^{2\delta i}$ using $13^{2\delta}<2$.
+The first normalized sum is at most $13Q/11$. For $d=13^i$ with $0\le i\le n$, the unweighted contribution of nonzero multiples of $d$ is $(v-v^2/(N/d))/d$ where $v=Q\bmod(N/d)$, by orthogonality after removing full periods. This is at most $Q/d$. Sum over $i$ with weights $13^{2\delta i}$ using $`13^{2\delta}<2`$.
 
-The second sum is the squared norm of $\nu*\mathbf1_J$. The convolution has mass $2Q-1$ and maximum at most $2/B$, since each translate of $J$ meets at most two multiples of $Q$. Hence the sum is at most $4Q/B$. Using $(7/6)\sqrt{52/11}<8/3$, multiply the probability bound by the number $2^n B$ of equal atoms. All surviving indices lie in $I$, so their count is at most
+The second sum is the squared norm of $`\nu*\mathbf1_J`$. The convolution has mass $2Q-1$ and maximum at most $2/B$, since each translate of $J$ meets at most two multiples of $Q$. Hence the sum is at most $4Q/B$. Using $`(7/6)\sqrt{52/11}<8/3`$, multiply the probability bound by the number $2^n B$ of equal atoms. All surviving indices lie in $I$, so their count is at most
 ```math
 2^n\left(2B/P+(8/3)Q^{-\delta}\sqrt B\right).
 ```
-Now $Q^{5\delta/4}\le P<2Q^{5\delta/4}$. Thus $B/P\le2Q^{-3\delta/4}$ and $Q^{-\delta}\sqrt B\le2^{7/10}Q^{-3\delta/4}$. With $2^{7/10}<5/3$, $Q<13X$ and $\log_{13}2<237/877$, the result is less than
+Now $`Q^{5\delta/4}\le P<2Q^{5\delta/4}`$. Thus $B/P\le2Q^{-3\delta/4}$ and $Q^{-\delta}\sqrt B\le2^{7/10}Q^{-3\delta/4}$. With $`2^{7/10}<5/3`$, $`Q<13X`$ and $`\log_{13}2<237/877`$, the result is less than
 ```math
 17 X^{\log_{13}2-1/1536}<17 X^{0.26959}.
 ```
@@ -58,7 +58,7 @@ Now $Q^{5\delta/4}\le P<2Q^{5\delta/4}$. Thus $B/P\le2Q^{-3\delta/4}$ and $Q^{-\
 ## An obstruction to short averages
 
 The same conditional tree gives a restriction even on sets too small for the numerical bound to help.
-Suppose $z_1,\ldots,z_k$ are nonnegative checkpoint starts, repetitions allowed, with integer average $y$, where $2\le k\le12$. Unless all equal $y$, put
+Suppose $`z_1,\ldots,z_k`$ are nonnegative checkpoint starts, repetitions allowed, with integer average $y$, where $2\le k\le12$. Unless all equal $y$, put
 ```math
 a=\min_{i:z_i\ne y} v_{13}(z_i-y).
 ```
@@ -78,7 +78,7 @@ This is impossible for $1\le m\le k\le12$. The argument ceases to contradict the
 ```
 In particular the two possible leading digits depend only on the valuation, even when comparing pairs from different parts of the tree.
 
-**Proof.** Use the [forward polynomials and root table](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) and write $\Delta_k=x_k(z)-x_k(z')$, so $\Delta_0=22d$. Whenever $13\mid\Delta_k$ with $k<a$, the polynomial difference quotient gives
+**Proof.** Use the [forward polynomials and root table](Fourier13.md#2-inverse-branches-over-the-13-adic-integers) and write $`\Delta_k=x_k(z)-x_k(z')`$, so $\Delta_0=22d$. Whenever $13\mid\Delta_k$ with $k\lt a$, the polynomial difference quotient gives
 ```math
 13\Delta_{k+1}=\Delta_k U_k,\qquad
 U_k\equiv H'_{k\bmod 2}(x_k(z))\equiv
@@ -87,7 +87,7 @@ U_k\equiv H'_{k\bmod 2}(x_k(z))\equiv
 \pm6 & k\text{ odd}
 \end{cases}\pmod{13}.
 ```
-Indeed the two roots in each phase have opposite derivatives modulo 13. Each $U_k$ is a unit, so induction gives $v_{13}(\Delta_k)=a-k$ through $k=a$. At that point the roots differ, giving $\Delta_a\equiv\pm1$ in even phase and $\pm4$ in odd phase. Dividing by the accumulated units proves the law since $22^{-1}\equiv3$, $(9\cdot6)^{-1}\equiv7$ and $4/9\equiv-1$ modulo 13. This includes $a=0$ with an empty product.
+Indeed the two roots in each phase have opposite derivatives modulo 13. Each $U_k$ is a unit, so induction gives $`v_{13}(\Delta_k)=a-k`$ through $k=a$. At that point the roots differ, giving $\Delta_a\equiv\pm1$ in even phase and $\pm4$ in odd phase. Dividing by the accumulated units proves the law since $22^{-1}\equiv3$, $(9\cdot6)^{-1}\equiv7$ and $4/9\equiv-1$ modulo 13. This includes $a=0$ with an empty product.
 
 **Consequences.** Let $S$ be the set of starts passing forever and $`D=(S-S)\setminus\{0\}`$. Then the six sets $D,2D,3D,4D,5D,6D$ are pairwise disjoint. Indeed $id=je$ for $d,e\in D$ and $1\le i,j\le6$ forces equal valuations and then $i\equiv\pm j\pmod{13}$, hence $i=j$.
 
