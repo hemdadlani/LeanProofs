@@ -7,7 +7,10 @@ From the repository root run [sixExterior.cjs](Frankl/sixExterior.cjs) to check 
 ~~~sh
 node experiments/Frankl/sixExterior.cjs
 node experiments/Frankl/sevenExterior.cjs
+node experiments/Frankl/traceWeights.cjs
 ~~~
+
+[traceWeights.cjs](Frankl/traceWeights.cjs) tests a [proposed frequency inequality](../preprints/Frankl/TraceRestriction.md#a-sufficient-inequality-for-all-overlaps) on all eligible pairs of four-point trace families. These families are too small to meet the size constraints of the original counterexample problem.
 
 ## Odd greedy experiments
 
