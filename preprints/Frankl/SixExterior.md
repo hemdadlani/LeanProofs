@@ -73,4 +73,4 @@ node experiments/Frankl/sixExterior.cjs
 
 These enumerate all union-closed trace collections containing the top on three points, test the table and check the seven singleton counts. They do not enumerate general families. The proof above uses the already formalized five-point theorem and four-point trace lemma. No claim of literature priority or general resolution is made.
 
-For context, [Fischetti's preprint on disjoint height at most three](https://aixiv.online/abs/2612.06434) studies a different hypothesis. Even after excluding members of size one or two and the empty set, a six-point exterior permits a chain of four disjoint-from-$B$ members of sizes 3, 4, 5 and 6. Conversely a bound on chain length need not bound the number of exterior points.
+For context, [Fischetti's preprint on disjoint height at most three](https://aixiv.online/abs/2612.06434) studies a different hypothesis. Even after excluding members of size one or two and the empty set, a six-point exterior permits a chain of four members of sizes 3, 4, 5 and 6 disjoint from $B$. Conversely a bound on chain length need not bound the number of exterior points.

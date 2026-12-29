@@ -21,9 +21,9 @@ $u_X\ge l\ge2$. All of $Y$ lies in $P=D\cup C$. At most $\gamma-3$
 members lie in $C\setminus D$ and only $H$ can lie in $K$.
 Thus the number of members of $D\setminus K$ outside the downset
 of $J$ is at least
-$$
+```math
 |Y|-1-(\gamma-3)=t-u_Y-\gamma+2\ge u_X\ge2.
-$$
+```
 All are high. Take the first two in an inclusion-respecting order
 of this collection, calling them $`Q_1,Q_2`$.
 

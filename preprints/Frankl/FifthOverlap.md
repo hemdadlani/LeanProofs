@@ -79,20 +79,21 @@ of $L$ occur by unions of its $D,C,A,B$ copies. Thus
 5+3(h+\delta)\le N_{x,w}\le 3(\gamma-3)+q_U+\alpha+\beta+\delta.
 ```
 
-* For $r=5$, use $q_U\le\gamma-3$ and $\alpha+\beta\le4-h$ to get
-  $4(\gamma-3)\ge4h+1$, hence $v\ge5$ suffices. Also $q_U\le u-2$
-  since neither $H$ nor $L$ qualifies. Using $\alpha+\beta\le4-h$
-  and $u\ge2$ gives
-  ```math
-  3(\gamma+u)\ge4h+12+2u\ge4h+16.
-  ```
-  This gives $\gamma+u\ge11,10,8$ for $h=4,3,2$ respectively.
-* For $r\ge6$, $\alpha=\beta=0$ gives
-  $3(\gamma+q_U)\ge3h+14$, so $\gamma+q_U\ge h+5$.
-  The $q_U$ remainders are disjoint from $A\cap U$ since that
-  overlap has no high member other than $H$. Therefore
-  $\gamma+u\ge\gamma+q_U+l\ge h+r+2$. Exchanging the roles of
-  $U,V$ gives the bound for $\gamma+v$ in the same way.
+For $r=5$, use $q_U\le\gamma-3$ and $\alpha+\beta\le4-h$ to get
+$4(\gamma-3)\ge4h+1$, hence $v\ge5$ suffices. Also $q_U\le u-2$
+since neither $H$ nor $L$ qualifies. Using $\alpha+\beta\le4-h$
+and $u\ge2$ gives
+```math
+3(\gamma+u)\ge4h+12+2u\ge4h+16.
+```
+This gives $\gamma+u\ge11,10,8$ for $h=4,3,2$ respectively.
+
+For $r\ge6$, $\alpha=\beta=0$ gives
+$3(\gamma+q_U)\ge3h+14$, so $\gamma+q_U\ge h+5$.
+The $q_U$ remainders are disjoint from $A\cap U$ since that
+overlap has no high member other than $H$. Therefore
+$\gamma+u\ge\gamma+q_U+l\ge h+r+2$. Exchanging the roles of
+$U,V$ gives the bound for $\gamma+v$ in the same way.
 
 In $G$ the available original differences after trimming have sizes
 ```math

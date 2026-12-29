@@ -193,6 +193,6 @@ $env:ELAN_HOME="$PWD\.elan"
 .\.elan\bin\lean lean/OddGreedy/ProductWitness.lean
 ~~~
 
-Add `--denominator` after the final dash of the Node command to print the constructed integer. For background see [Pihko on numerator sequences](https://www.fq.math.ca/Scanned/39-3/pihko.pdf) and [Kingsbery, Levin, Preygel and Silva on the $p$-adic shift](https://arxiv.org/abs/0903.4226). Our argument uses explicit finite congruences and does not rely on a general symbolic dynamics theorem. Priority for these specific results has not been established.
+Add `--denominator` after the final dash of the Node command to print the constructed integer. For background see [Pihko on numerator sequences](https://www.fq.math.ca/Scanned/39-3/pihko.pdf) and [Kingsbery, Levin, Preygel and Silva](https://arxiv.org/abs/0903.4226) on the $p$-adic shift. Our argument uses explicit finite congruences and does not rely on a general symbolic dynamics theorem. Priority for these specific results has not been established.
 
 The unresolved question is now whether every nonnegative integer eventually has a noninteger iterate under $T$. The freedom to prescribe all finite strings explains why checking more adjacent windows alone cannot settle it.

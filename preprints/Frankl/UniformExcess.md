@@ -17,7 +17,7 @@ so **every trim at overlap six has $h\ge2$**.
 
 Use the [notation and bounds](BlockDeletion.md#inputs-from-the-first-descent)
 of block deletion. Suppose $h=1$. We have
-[$s\ge2$](BlockDeletion.md#consequences) and $z\le r+1-s$ by (1).
+$s\ge2$ by [block deletion](BlockDeletion.md#consequences) and $z\le r+1-s$ by (1).
 Since $d\ge t=|B|+v\ge2r$, inequality (2) gives
 $`3n\ge1+d+l-2s-z\ge r+l-s>0`$.
 
@@ -77,7 +77,7 @@ overlap copy $Z$ contains $J$ and fixes $X$ independently of $Q$.
 Fix $y\in J\setminus R$. Adjoining $R$ to any member of either side
 gives $Z$ or $H$, so all of $X,Y$ contain $y$.
 
-Each of the $r-1$ non-$H$ members of the $X$ loss list supplies its
+Each of the $r-1$ members of the $X$ loss list other than $H$ supplies its
 own label, $P$ and at least one of $D,C$ containing $y$ without $x$.
 There must be at least as many occurrences of $x$ without $y$ since
 $x$ has frequency $k$. Their remainders lie in $C\setminus D$, since

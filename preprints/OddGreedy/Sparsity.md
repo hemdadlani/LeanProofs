@@ -76,7 +76,7 @@ j+\lambda\le N-1+(D-1)s\lt DN.
 ```
 Here $\lambda\le(D-1)s$ follows from the leading coefficient of $R$. Consequently this child contributes at most $b^{N-s-1}$ inputs, since an interval of length $p^N$ has at most one integer in each final class.
 
-Stop at the children of the first regular parent on each branch. At depth $s=0$ there is one possible parent. At later depths there are at most $p(D-1)$ candidate parents, as their own parents were nonregular. Thus each depth contributes at most $p^2D b^{N-s-1}$ from stopped children. At most $p(D-1)$ depth-$N$ nodes have no earlier regular parent. For clarity, account for these final nodes together with all children at $s=N-1$, where the bound $p^2D$ already counts *every* child of every remaining parent. Summing $p^2D\sum_{j=0}^{N-1} b^j$ proves the stated bound. ∎
+Stop at the children of the first regular parent on each branch. At depth $s=0$ there is one possible parent. At later depths there are at most $p(D-1)$ candidate parents, as their own parents were nonregular. Thus each depth contributes at most $p^2D b^{N-s-1}$ from stopped children. At most $p(D-1)$ nodes at depth $N$ have no earlier regular parent. For clarity, account for these final nodes together with all children at $s=N-1$, where the bound $p^2D$ already counts *every* child of every remaining parent. Summing $p^2D\sum_{j=0}^{N-1} b^j$ proves the stated bound. ∎
 
 ## 4. Consequences for arbitrary initial steps
 

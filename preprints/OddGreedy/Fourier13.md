@@ -86,7 +86,7 @@ g_U(x+h)=g_U(x)+p^rD_U(x)h+p^rh^2 E,\qquad E\in\mathbb Z_{13}.
 ```
 To see the stated divisibility without dividing by factorials, compose the single-branch expansions inductively. Every existing error term gains a factor $p$ under the next outer branch.
 
-For a fixed starting phase let $\mathcal C_n$ be the residues $g_U(0)\bmod p^n$ over all length-$n$ words. These form a binary tree with exactly $2^n$ distinct residues, each equally likely under independent fair bits. In fact two words agreeing for $k$ outermost bits before differing yield values whose difference has valuation exactly $k$ by (2). In particular, any specified residue modulo $p^k$ has probability at most $2^{-k}$ for $k\le n$. A start in the set on the left of (1) must have $17+22z\bmod p^n\in\mathcal C_n$ with starting phase zero.
+For a fixed starting phase let $\mathcal C_n$ be the residues $g_U(0)\bmod p^n$ over all words of length $n$. These form a binary tree with exactly $2^n$ distinct residues, each equally likely under independent fair bits. In fact two words agreeing for $k$ outermost bits before differing yield values whose difference has valuation exactly $k$ by (2). In particular, any specified residue modulo $p^k$ has probability at most $2^{-k}$ for $k\le n$. A start in the set on the left of (1) must have $17+22z\bmod p^n\in\mathcal C_n$ with starting phase zero.
 
 ## 3. Why the derivatives separate
 
