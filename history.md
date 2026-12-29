@@ -12,6 +12,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Excess at most two forces three high collisions](preprints/Frankl/LiftContradiction.md) rules out the one-high and two-high cases at every overlap when the excess is one or two. The two-high proof compares frequencies on both projected traces and their original sets. This removes the earlier cutoff of 3240. [Lean](lean/Frankl/LiftContradiction.lean) checks structural lemmas and the numerical contradiction. The family constructions, counts and applications of minimality are written arguments. The general weighted inequality remains open.
+
 - [Matching repeated traces](preprints/Frankl/WeightFibres.md) proves the proposed weighted frequency inequality when the matching size is at most the disagreement bound. A [four-point check](experiments/Frankl/weightFibres.cjs) tests the estimate on 1,841,108 pairs. [Lean](lean/Frankl/WeightFibres.lean) checks tagged closure and arithmetic.
 
 - With three collisions, two high and excess two, [counting lifts](preprints/Frankl/WeightedProof.md) and [covering them by points](preprints/Frankl/Dominance.md) give $d_0\ge30$, $\gamma\ge512$ and $r\ge3240$ in a smallest counterexample. The family constructions and frequency comparisons are written arguments. Lean checks the [lift estimates](lean/Frankl/WeightedProof.lean) and [numerical bounds](lean/Frankl/Dominance.lean).

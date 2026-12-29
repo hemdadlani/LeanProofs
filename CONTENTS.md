@@ -68,6 +68,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Matching repeated traces](preprints/Frankl/WeightFibres.md) | Proves the weighted inequality under a matching condition for all overlap sizes. | [Lean](lean/Frankl/WeightFibres.lean) · [Experiment](experiments/Frankl/weightFibres.cjs) |
 | [Multiple lifts](preprints/Frankl/WeightedProof.md) | Enlarges the trace family and bounds how many remainders must share a trace. | [Lean arithmetic](lean/Frankl/WeightedProof.lean) |
 | [Covering the lifts](preprints/Frankl/Dominance.md) | A second frequency comparison raises the conditional overlap bound to 3240 for two high collisions and excess two. | [Lean arithmetic](lean/Frankl/Dominance.lean) |
+| [Excess at most two forces three high collisions](preprints/Frankl/LiftContradiction.md) | Excludes one or two high collisions at every overlap for excess one or two. | [Lean structural lemmas and arithmetic](lean/Frankl/LiftContradiction.lean) |
 
 ### Formal results
 
