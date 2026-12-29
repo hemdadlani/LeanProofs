@@ -22,11 +22,13 @@ At overlap four the [excess-one argument](../../preprints/Frankl/ChainClosure.md
 
 At overlap five, [a second high member](../../preprints/Frankl/FifthOverlap.md) must occur among the three shared remainders. The same conclusion holds for larger overlaps differing by at most three when each overlap has just one high member.
 
-The [excess-one proof](../../preprints/Frankl/UniformExcess.md) restricts all overlap sizes and eliminates excess one at overlap six. [UniformExcess.lean](UniformExcess.lean) checks numerical implications in both arguments.
+The [initial excess-one argument](../../preprints/Frankl/UniformExcess.md) restricts all overlap sizes and eliminates excess one at overlap six. [UniformExcess.lean](UniformExcess.lean) checks numerical implications in both arguments.
 
 The [three remaining cases](../../preprints/Frankl/OverlapSix.md) rule out overlap five entirely. In a minimum counterexample, exactly three collisions for one marker of a triple now force at least six pairs on one of the other two sides.
 
-For arbitrary overlaps, [excess at most two forces all three collisions to be high](../../preprints/Frankl/LiftContradiction.md). The proof combines the [excess-one restriction](../../preprints/Frankl/UniformExcess.md), the [chain exclusion](../../preprints/Frankl/ChainExcessTwo.md) and two frequency comparisons. This leaves larger excesses and the all-high case open in general. [Lean](LiftContradiction.lean) verifies selected structural lemmas and the numerical contradiction from the counting inputs.
+For arbitrary overlaps, [excess at most two forces all three collisions to be high](../../preprints/Frankl/LiftContradiction.md). The proof combines the [excess-one restriction](../../preprints/Frankl/UniformExcess.md), the [chain exclusion](../../preprints/Frankl/ChainExcessTwo.md) and two frequency comparisons. [Lean](LiftContradiction.lean) verifies selected structural lemmas and the numerical contradiction from the counting inputs.
+
+[Restoring a trimmed member](../../preprints/Frankl/NoExcessOne.md) excludes excess one even when all three collisions are high. Every permitted trim therefore has excess at least two. [Lean](NoExcessOne.lean) checks closure implications, changes in frequencies and the two final numerical contradictions. Excess two with three high collisions and higher excesses remain open in general.
 
 The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
@@ -51,6 +53,7 @@ lean lean/Frankl/WeightFibres.lean
 lean lean/Frankl/WeightedProof.lean
 lean lean/Frankl/Dominance.lean
 lean lean/Frankl/LiftContradiction.lean
+lean lean/Frankl/NoExcessOne.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
