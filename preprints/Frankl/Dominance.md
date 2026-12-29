@@ -173,3 +173,5 @@ existence of the points and families, the count of labels and the
 uses of minimality are written arguments. Neither the general
 [weighted inequality](TraceRestriction.md#a-sufficient-inequality-for-all-overlaps)
 nor the exclusion of larger overlaps follows from this result.
+A [subsequent argument](LiftContradiction.md) excludes the entire
+two-high, excess-two case by applying minimality to the lifts.

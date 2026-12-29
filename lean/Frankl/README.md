@@ -26,7 +26,9 @@ The [excess-one proof](../../preprints/Frankl/UniformExcess.md) restricts all ov
 
 The [three remaining cases](../../preprints/Frankl/OverlapSix.md) rule out overlap five entirely. In a minimum counterexample, exactly three collisions for one marker of a triple now force at least six pairs on one of the other two sides.
 
-For arbitrary overlaps, [excess one](../../preprints/Frankl/UniformExcess.md) and [the chain exclusion](../../preprints/Frankl/ChainExcessTwo.md) leave a narrower question when exactly two of the three collisions are high. At excess two, [replacing a single copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md) and [restricting high traces](../../preprints/Frankl/TraceRestriction.md) force overlap at least 134. [Counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md) raise this to **3240** under the same hypotheses. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves the proposed weighted inequality in a sufficient class at every overlap size. The general case remains open here.
+For arbitrary overlaps, [excess at most two forces all three collisions to be high](../../preprints/Frankl/LiftContradiction.md). The proof combines the [excess-one restriction](../../preprints/Frankl/UniformExcess.md), the [chain exclusion](../../preprints/Frankl/ChainExcessTwo.md) and two frequency comparisons. This leaves larger excesses and the all-high case open in general. [Lean](LiftContradiction.lean) verifies selected structural lemmas and the numerical contradiction from the counting inputs.
+
+The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
 ~~~sh
 lean lean/Frankl/SevenExterior.lean
@@ -48,6 +50,7 @@ lean lean/Frankl/TraceRestriction.lean
 lean lean/Frankl/WeightFibres.lean
 lean lean/Frankl/WeightedProof.lean
 lean lean/Frankl/Dominance.lean
+lean lean/Frankl/LiftContradiction.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 

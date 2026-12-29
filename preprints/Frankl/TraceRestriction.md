@@ -126,7 +126,9 @@ to obtain the stated result. $\square$
 It would suffice to prove that some varying $p\in L$ satisfies
 $`4i_p+3f_p\ge2a+A`$ under the trace hypotheses. The positive term $D_\ast$
 in (1) would then force a contradiction. This stronger inequality
-is a research question.
+is a research question. The [argument using all the lifts](LiftContradiction.md)
+now excludes the original two-high, excess-two case independently of
+this abstract inequality.
 
 As a small test, [the enumeration](../../experiments/Frankl/traceWeights.cjs)
 uses four points after stripping the common intersection of both

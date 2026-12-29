@@ -83,6 +83,24 @@ The result therefore concerns exactly three collisions, exactly two
 high ones and excess two for a permitted trim. It does not remove all
 overlaps below 42 from the original problem.
 
+### Subsequent exclusion at arbitrary overlap
+
+The [argument using all lifts](preprints/Frankl/LiftContradiction.md)
+eliminates the two-high, excess-two case, including overlaps above the
+earlier bound of 3240. It uses the earlier trace comparison and the
+two-deletion witness. It needs neither the numerical cutoff nor the
+conjectured weighted inequality. A separate deletion argument covers
+one high collision. Together with the existing excess-one proof, these
+force all three collisions to be high if the excess is at most two.
+
+[Lean](lean/Frankl/LiftContradiction.lean) proves selected structural
+implications and a contradiction given the two frequency witnesses
+and counting inputs. The proof that an actual minimum counterexample
+supplies those inputs remains written. Independent AI reviewers checked
+the witnesses, the lower bound on the number of lifts, the partner
+counts and the exceptional copies in the final comparison. External
+peer review and a full formalization remain outstanding.
+
 ## Odd greedy Egyptian fractions
 
 * [The report, §§2–3](preprints/OddGreedy/report.md#2-selected-conjecture-and-previous-work)
