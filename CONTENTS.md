@@ -69,6 +69,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Multiple lifts](preprints/Frankl/WeightedProof.md) | Enlarges the trace family and bounds how many remainders must share a trace. | [Lean arithmetic](lean/Frankl/WeightedProof.lean) |
 | [Covering the lifts](preprints/Frankl/Dominance.md) | A second frequency comparison raises the conditional overlap bound to 3240 for two high collisions and excess two. | [Lean arithmetic](lean/Frankl/Dominance.lean) |
 | [Excess at most two forces three high collisions](preprints/Frankl/LiftContradiction.md) | Excludes one or two high collisions at every overlap for excess one or two. | [Lean structural lemmas and arithmetic](lean/Frankl/LiftContradiction.lean) |
+| [Excess one is impossible](preprints/Frankl/NoExcessOne.md) | Proves excess at least two for every permitted trim in the three-collision setting. | [Lean closure lemmas and arithmetic](lean/Frankl/NoExcessOne.lean) |
 
 ### Formal results
 

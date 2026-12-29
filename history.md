@@ -4,6 +4,12 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 29 December 2026
+
+### Frankl’s union-closed sets conjecture
+
+- [Excluding excess one](preprints/Frankl/NoExcessOne.md) shows that every permitted trim in the three-collision setting has excess at least two, at every overlap size. The written proof restores one trimmed member and compares frequencies in two cases. [Lean](lean/Frankl/NoExcessOne.lean) verifies closure implications, changes in frequencies and both numerical contradictions from their counting assumptions. Excess two with three high collisions remains open in general.
+
 ## 28 December 2026
 
 ### Repository

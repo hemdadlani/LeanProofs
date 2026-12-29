@@ -1,5 +1,7 @@
 # Excess one at arbitrary overlap
 
+The [subsequent argument](NoExcessOne.md) uses the witness below to exclude excess one at every overlap size.
+
 [Block deletion](BlockDeletion.md) · [Overlap six](OverlapSix.md) · [Lean arithmetic](../../lean/Frankl/UniformExcess.lean)
 
 **Theorem.** In the [three-collision setting](BlockDeletion.md#result-and-hypotheses)

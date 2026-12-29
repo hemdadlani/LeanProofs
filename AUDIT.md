@@ -101,6 +101,23 @@ the witnesses, the lower bound on the number of lifts, the partner
 counts and the exceptional copies in the final comparison. External
 peer review and a full formalization remain outstanding.
 
+### Excess one with three high collisions
+
+The [restoration argument](preprints/Frankl/NoExcessOne.md) uses the
+earlier excess-one witness. A low remainder in the unlabelled layer
+forces all points of slack one in the low block to have the same
+orientation. This is needed when a trimmed copy is restored. The
+two frequency comparisons use different smaller families. Taking
+an abundant point of the entire original side could instead select
+a point of the high block.
+
+Independent AI review checked the restoration, the two choices of
+point and the count of repeated traces, including the case of a
+single high member on the longer side. [Lean](lean/Frankl/NoExcessOne.lean)
+checks closure implications and arithmetic. Construction of the
+witnesses and the counting bounds from actual families remain written.
+The case of excess two with three high collisions remains unresolved.
+
 ## Odd greedy Egyptian fractions
 
 * [The report, §§2–3](preprints/OddGreedy/report.md#2-selected-conjecture-and-previous-work)
