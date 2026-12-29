@@ -26,6 +26,8 @@ repository root. The two exhaustive C searches run separately.
 
 [dropWindows.cjs](OddGreedy/dropWindows.cjs) computes the first drops in the [finite sharpness examples](../preprints/OddGreedy/DropWindows.md).
 
+[thresholdTwo.cjs](OddGreedy/thresholdTwo.cjs) checks the local tables and replays both endpoint examples for the [three error patterns](../preprints/OddGreedy/ThresholdTwo.md). Run it with `node experiments/OddGreedy/thresholdTwo.cjs`.
+
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 
 ## What are the `.cjs` files?

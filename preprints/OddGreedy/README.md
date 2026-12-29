@@ -11,6 +11,7 @@ W=(8,11,16,13,16,11,8,13).
 We can choose a different starting denominator for each requested number of repetitions. Whether **one fixed denominator** can make this continue forever remains open here. The reports distinguish finite experiments, computer-assisted arguments and results checked in Lean.
 
 - [Real power targets](PowerTargets.md) gives an equivalent test for infinite repetition from a fixed start using distances to two residue classes. It explains the remaining obstacle for transcendental bases.
+- [Three error patterns](ThresholdTwo.md) classifies finite runs at the first nonzero error threshold. Only the all-zero pattern describes exact repetition.
 
 - [Return ratios at every lag](ReturnRatios.md) shows that for an infinite run the normalized ratio must come arbitrarily close to one from above for each fixed lag. After failure, every sufficiently late eight-step window has a small ratio at every lag.
 - [Fixed starts](FixedStarts.md) shows that every passing prefix has deeper descendants whose own representatives stay unchanged for arbitrarily long finite runs. The original representative may fail immediately. For example, $G_0(2)=2288$ but $G_1(2)=1$. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
