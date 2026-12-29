@@ -103,6 +103,8 @@ proves the second bound. $\square$
 
 ## Which real bases could work?
 
+The [finite classification at error two](ThresholdTwo.md) treats the boundary case of the next criterion.
+
 The next criterion does not require constructing $\alpha$ from a
 rational orbit first. Take $`\beta>1`$. At each $i$ choose a positive integer
 $m_i$ coprime to 286 and put

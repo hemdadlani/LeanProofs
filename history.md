@@ -10,6 +10,10 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 - [Excluding excess one](preprints/Frankl/NoExcessOne.md) shows that every permitted trim in the three-collision setting has excess at least two, at every overlap size. The written proof restores one trimmed member and compares frequencies in two cases. [Lean](lean/Frankl/NoExcessOne.lean) verifies closure implications, changes in frequencies and both numerical contradictions from their counting assumptions. Excess two with three high collisions remains open in general.
 
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Three error patterns](preprints/OddGreedy/ThresholdTwo.md) classifies finite words in the perturbed recurrence with defects at most two in absolute value. The proof of finite realization uses lifting and the Chinese remainder theorem. [Lean](lean/OddGreedy/ThresholdTwo.lean) rules out the interior repeated pair from the return equations. [Exact checks](experiments/OddGreedy/thresholdTwo.cjs) verify the residue tables and examples at both endpoints. The starting integer can depend on the finite word.
+
 ## 28 December 2026
 
 ### Repository

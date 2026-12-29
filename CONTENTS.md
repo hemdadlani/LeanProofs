@@ -41,6 +41,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Fourier decay at 11](preprints/OddGreedy/Fourier11.md) | Gives longer finite delays in any prescribed residue class modulo a number coprime to 286. | [Lean arithmetic](lean/OddGreedy/Fourier11.lean) · [Branches](experiments/OddGreedy/fourier11.cjs) · [Independent audit](experiments/OddGreedy/fourier11Audit.cjs) |
 | [Arbitrary progressions](preprints/OddGreedy/Progressions.md) | Bounds possible infinite starts by $17X^{0.26959}$ among $X$ terms and excludes nonconstant short averages. | [Lean arithmetic](lean/OddGreedy/Progressions.lean) |
 | [Real power targets](preprints/OddGreedy/PowerTargets.md) | Separates passing and failing checkpoints by distance to two residue classes and gives an equivalent approximation criterion. | [Lean constants and arithmetic](lean/OddGreedy/PowerTargets.lean) |
+| [Three error patterns](preprints/OddGreedy/ThresholdTwo.md) | Classifies finite sequences of defects of magnitude at most two in the perturbed recurrence. | [Lean obstruction](lean/OddGreedy/ThresholdTwo.lean) · [Residues and examples](experiments/OddGreedy/thresholdTwo.cjs) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
