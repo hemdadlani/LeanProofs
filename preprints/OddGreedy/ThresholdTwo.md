@@ -224,6 +224,67 @@ with residue 5 as in the table, giving $m_0\equiv7\pmod{11}$. The
 phase-0 division by 13 forces $m_0\equiv10\pmod{13}$. With oddness
 these give $m_0\equiv205\pmod{286}$, as claimed. $\square$
 
+## What a fixed start determines
+
+At a fixed input and phase there is at most one admissible next
+integer. Two possible defects differ by a multiple of $a_i\ge8$
+and by at most four in absolute value.
+
+Start a window at phase 5 of the preceding block, and take steps
+$5,6,7,0,1,2,3,4$. The first three defects are zero for every
+block. The entry residue modulo 169 determines which block can follow.
+
+| Following block | Phase-5 entries modulo 169 passing the test at 13 |
+| --- | --- |
+| $A$ | 17, 56, 102, 141 |
+| $B$ | 51, 55, 103, 107 |
+| $C$ | 76, 82, 160, 167 |
+
+To reproduce the table, start with each residue modulo 169. Require
+all eight inputs to be nonzero modulo 13. Divide by units in the
+current modulus. At phase 0 require divisibility by 13 and continue
+modulo 13. At phase 4 require divisibility again. The
+[enumeration](../../experiments/OddGreedy/thresholdTwo.cjs) also
+checks that every surviving input at every step has
+$2m_i+b_i\not\equiv0\pmod{13}$. Each listed residue has 13 lifts
+modulo $13^3$ giving all 13 output residues once each, of which 12
+are units. This is a local test and omits the restrictions at 2 and 11.
+
+**Agreement lemma.** Compare two runs with $t\ge1$ such windows
+available, spaced eight steps apart. Write $x_j,y_j$ for their
+respective phase-5 entries, indexed from zero. Then
+
+```math
+\bigl(x_j\equiv y_j\pmod{169}\text{ for }0\le j\lt t\bigr)
+\quad\Longleftrightarrow\quad
+x_0\equiv y_0\pmod{169^t}.
+```
+
+**Proof.** Equal entry residues select the same row and hence the
+same defects. The inputs agree modulo 13 before each step because
+only one digit is lost before the last division. For corresponding
+states $u,v$ and successors $u',v'$ we have
+
+```math
+a_i(u'-v')=(u-v)(u+v+b_i).
+```
+
+The second factor on the right is a unit at 13 by the table check.
+Thus for every $j$ with equal entry residues and every $k\ge0$,
+divisibility of $x_j-y_j$ by $13^{k+2}$ is equivalent to divisibility
+of $x_{j+1}-y_{j+1}$ by $13^k$. This proves the claim by induction
+and includes coincident inputs. It extends the
+[exact agreement argument](ProductRuns.md#21-odd-primes) to runs
+whose defects need not be fixed in advance. $\square$
+
+Consequently the phase-5 residues modulo 169 of an infinite run
+cannot be eventually periodic. Two positions one period apart in
+such a tail would have equal integer entries by the lemma for all
+$t$. Yet every listed positive entry is at least 17, and from there
+$m_i(m_i+b_i)-2>a_i m_i$ ensures strict growth. A periodic sequence
+of defect letters, including the exact sequence of $A$ blocks, is
+still possible as far as this test is concerned.
+
 ## Checks and scope
 
 The two endpoints really differ from an interior pair. The

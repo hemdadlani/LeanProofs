@@ -30,6 +30,8 @@ For arbitrary overlaps, [excess at most two forces all three collisions to be hi
 
 [Restoring a trimmed member](../../preprints/Frankl/NoExcessOne.md) excludes excess one even when all three collisions are high. Every permitted trim therefore has excess at least two. [Lean](NoExcessOne.lean) checks closure implications, changes in frequencies and the two final numerical contradictions. Excess two with three high collisions and higher excesses remain open in general.
 
+For [three high collisions with a shared low remainder](../../preprints/Frankl/ThreeHighLifts.md), excess is at least three if the two proper collisions are incomparable and both overlaps contain $L$. The [Lean comparison](LiftContradiction.lean) allows one exceptional collision in the count.
+
 The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
 ~~~sh

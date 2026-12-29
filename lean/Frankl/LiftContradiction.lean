@@ -5,7 +5,7 @@ namespace LiftContradiction
 abbrev Row (α : Type) := α → Prop
 def join {α : Type} (r s : Row α) : Row α := fun v => r v ∨ s v
 
--- The high D ∩ U_Y subfamily is stable under adjoining any D member.
+-- U can be U_Y alone or the intersection of both partner layers.
 theorem stable {α : Type} (D U : Row α → Prop) (W : Row α)
     (dd : ∀ r s, D r → D s → D (join r s))
     (ud : ∀ r s, U r → D s → U (join r s))
@@ -14,7 +14,8 @@ theorem stable {α : Type} (D U : Row α → Prop) (W : Row α)
   ⟨dd _ _ hr.1 hs, ud _ _ hr.2.1 hs, fun v hv => .inl (hr.2.2 v hv)⟩
 
 -- An x-containing lift contains I₀. For each point take a member of Y
--- omitting it, then use the high overlap test.
+-- omitting it, then use the high overlap test. Here use U = U_Y
+-- even when the lift is also required to lie in U_X.
 theorem full {α : Type} (D U Y : Row α → Prop) (I W : Row α) (x : α)
     (miss : ∀ v, I v → ∃ y, Y y ∧ ¬ y v)
     (dy : ∀ r y, D r → Y y → Y (join r y))
@@ -36,6 +37,7 @@ theorem dominance {α : Type} (r : Row α) (x v : α) (miss : ¬ r v)
 
 -- g = γ, l = l_Y, y = |U_Y|, c and d count additional high Y
 -- overlaps in C and D, low = L₀, size = |R|, nx counts lifts hitting x.
+-- extra = 0 for two high collisions, 1 for three with L in both overlaps.
 structure Counts where
   a : Nat
   A : Nat
@@ -53,12 +55,14 @@ structure Counts where
   low : Nat
   size : Nat
   nx : Nat
+  extra : Nat
+  bound : extra ≤ 1
   split : c+d+2 = b
   overlap : b+1 ≤ l
-  gap : a+b+δ+2 ≤ r
+  gap : a+b+δ+2+extra ≤ r
   slots : g+y+ρ = A+a+2
-  deficit : Δ+b+2*a+1 = 2*g+2*r+2*l+d
-  lifts : y+b+3 ≤ size+g+l+low
+  deficit : Δ+b+2*a+1+3*extra = 2*g+2*r+2*l+d
+  lifts : y+b+3 ≤ size+g+l+low+extra
 
 -- One comparison for a point of L common to Y. u counts hits in R
 -- outside X and Y. t counts all hits in R outside Y.
@@ -71,8 +75,8 @@ structure Point (m : Counts) where
   t : Nat
   subset : u ≤ t
   supply : m.g+m.r+q+m.d+u+m.ρ ≤ m.B+1+m.b
-  reverse : 3*m.B+3*f+m.l ≤ N+m.δ+m.b
-  forward : N+6+2*m.c+4*i+m.l+m.low+t ≤ 2*m.g+3*q+4*m.a+m.y
+  reverse : 3*m.B+3*f+m.l ≤ N+m.δ+m.b+m.extra
+  forward : N+6+2*m.c+4*i+m.l+m.low+t ≤ 2*m.g+3*q+4*m.a+m.y+3*m.extra
 
 variable {m : Counts}
 
@@ -90,6 +94,7 @@ theorem cap (p : Point m) :
 theorem no_common_point (p : Point m) (hx : p.i = m.a ∧ p.f = m.A) : False := by
   have := cap p
   have := m.gap
+  have := m.bound
   have := m.deficit
   omega
 
@@ -102,10 +107,10 @@ structure Tagged (p : Point m) where
   newHits : i' ≤ e ∧ i' ≤ p.u
   repeated : 1 ≤ j ∧ j ≤ p.f ∧ rep ≤ m.A
   abundant : 2*(m.a+e)+m.A+2*j ≤ 4*(p.i+i')+2*p.f+rep
-  missing : m.nx+p.i+i'+rep ≤ m.a+e+j+m.low+p.t+1
+  missing : m.nx+p.i+i'+rep ≤ m.a+e+j+m.low+p.t+1+m.extra
 
 theorem thin (p : Point m) (w : Tagged p) :
-    m.low + m.Δ + 4*m.ρ + 3 ≤ m.A ∧ 2*m.nx+2*m.Δ+2 ≤ m.a := by
+    m.low + m.Δ + 4*m.ρ + 3 ≤ m.A ∧ 2*m.nx+2*m.Δ+2 ≤ m.a+2*m.extra := by
   have := cap p
   have := w.newHits
   have := w.repeated
@@ -123,6 +128,7 @@ theorem exclude {α : Type} (S : α → Prop) (freq : α → Nat)
     (outside : ∀ v, ¬ S v → freq v ≤ m.nx+m.g)
     (inside : ∀ v, S v → ∃ s : Point m, freq v ≤ s.i+s.u+m.d+1) : False := by
   have := thin p w
+  have := m.bound
   have := m.split
   have := m.overlap
   have := m.gap
@@ -147,6 +153,18 @@ theorem reverse_hits (g nx vOnly xOnly both k fv : Nat)
     (maximal : xOnly + both = k) (rare : vOnly + both ≤ k)
     (labels : xOnly + 12 ≤ 4*g) (four : 4*fv ≤ 4*nx + vOnly) :
     fv + 3 ≤ nx + g := by omega
+
+-- Three high collisions and L in both overlaps. Two deletions are
+-- available, and every point of L starts with at least three slack.
+theorem three_high (r l d n z trimmed δ : Nat)
+    (overlaps : 2 ≤ l ∧ 2 ≤ z) (supply : 2*r ≤ d)
+    (excess : z+trimmed+δ+3 = r) (high : d+l ≤ 3*n+z+4) :
+    2 ≤ n ∧ 4 ≤ d+l := by omega
+
+theorem three_slack (r k g hits losses : Nat)
+    (threshold : g+r+3 = k) (old : hits+losses ≤ k)
+    (lists : r+2+2+2 ≤ losses) :
+    hits+3 ≤ g ∧ (g < hits+4 → hits+losses = k ∧ losses = r+6) := by omega
 
 -- The separate one-high case. h = 2 and s = 1 in the two block
 -- inequalities. An omitted point loses three K and two E copies.

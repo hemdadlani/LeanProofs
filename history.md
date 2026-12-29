@@ -8,9 +8,13 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Three high collisions with a shared low remainder](preprints/Frankl/ThreeHighLifts.md) excludes excess two at every overlap size when the two proper collisions are incomparable and both overlaps contain $L$. The written argument restricts the lifts to both partner layers. [Lean](lean/Frankl/LiftContradiction.lean) checks the supply, slack and final arithmetic from the counting hypotheses.
+
 - [Excluding excess one](preprints/Frankl/NoExcessOne.md) shows that every permitted trim in the three-collision setting has excess at least two, at every overlap size. The written proof restores one trimmed member and compares frequencies in two cases. [Lean](lean/Frankl/NoExcessOne.lean) verifies closure implications, changes in frequencies and both numerical contradictions from their counting assumptions. Excess two with three high collisions remains open in general.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- [Agreement at phase 5](preprints/OddGreedy/ThresholdTwo.md#what-a-fixed-start-determines) rules out eventually periodic residues modulo 169 for an infinite run at defect bound two. An [exhaustive check](experiments/OddGreedy/thresholdTwo.cjs) gives four disjoint entry classes per block. The agreement proof is written. Periodic defect sequences remain unresolved.
 
 - [Three error patterns](preprints/OddGreedy/ThresholdTwo.md) classifies finite words in the perturbed recurrence with defects at most two in absolute value. The proof of finite realization uses lifting and the Chinese remainder theorem. [Lean](lean/OddGreedy/ThresholdTwo.lean) rules out the interior repeated pair from the return equations. [Exact checks](experiments/OddGreedy/thresholdTwo.cjs) verify the residue tables and examples at both endpoints. The starting integer can depend on the finite word.
 

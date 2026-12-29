@@ -78,6 +78,35 @@ for (const [key, branches] of Object.entries(seeds)) {
 }
 assert(roots(2, [0, 0, 2]).some(t => t.x === 2 && t.simple))
 
+// Start at the preceding phase 5, where all three words have the
+// same last three defects. Keep a third digit to test the output.
+function phaseFive(x, errors) {
+  let modulus = 13 ** 3, simple = true
+  for (const i of [5, 6, 7, 0, 1, 2, 3, 4]) {
+    if (x % 13 === 0) return null
+    const b = a[(i + 1) % 8]
+    if ((2 * x + b) % 13 === 0) simple = false
+    const n = x * (x + b) + errors[i]
+    if (a[i] === 13) {
+      if (n % 13) return null
+      modulus /= 13
+      x = (n / 13) % modulus
+    } else x = divideUnit(n, a[i], modulus)
+  }
+  assert(simple)
+  return x
+}
+
+const rows = { A: [17, 56, 102, 141], B: [51, 55, 103, 107], C: [76, 82, 160, 167] }
+assert.equal(new Set(Object.values(rows).flat()).size, 12)
+for (const [letter, errors] of Object.entries(words)) {
+  for (const x of range(169)) {
+    const outputs = range(13).map(k => phaseFive(x + 169 * k, errors))
+    if (rows[letter].includes(x)) assert.deepEqual(outputs.sort((a, b) => a - b), range(13))
+    else assert(outputs.every(y => y === null))
+  }
+}
+
 // Phase 7 before C to the next phase 7. Four digits suffice for two
 // output digits. All Number operations are exact below 2^53.
 function returnC(j) {
