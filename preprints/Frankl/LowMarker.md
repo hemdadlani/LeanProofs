@@ -84,14 +84,14 @@ This contradicts minimality since the unlabelled $H$ survives.
 
 From now on let $Y$ contain a low member of $D$. All low members of
 $X$ are in $C$ and hence in the overlap. The surviving difference on
-$X$ is entirely high. Let $D_*$ be the union of the low members of
+$X$ is entirely high. Let $D_0$ be the union of the low members of
 $D$. This belongs to $D$ and is a proper subset of $L$. Fix
-$v\in L\setminus D_*$. Every member of $X$ contains $v$ by cross
+$v\in L\setminus D_0$. Every member of $X$ contains $v$ by cross
 coverage with a low member of $Y$ in $D$.
 
 Every point $x\in L$ omitted by a member of $X$ has slack at least
-**three**. Indeed all of $Y$ contains $x$, so $x\in D_*$. Adjoining
-$D_*$ to any low member of the $X$ overlap gives a low member of
+**three**. Indeed all of $Y$ contains $x$, so $x\in D_0$. Adjoining
+$D_0$ to any low member of the $X$ overlap gives a low member of
 that overlap containing $x$. This gives one more loss besides $H$
 on the $X$ list.
 
