@@ -245,5 +245,5 @@ slack arithmetic, selected structural implications and the numerical
 contradiction from the stated inputs. Set `extra` to one here and zero
 for the earlier two-high case. The layer counts, deletions and two
 uses of minimality to obtain frequency witnesses are written arguments.
-The chain case and the case where an overlap omits $L$ remain open
-in general.
+The [subsequent argument](LowMarker.md) removes the assumption that
+both overlaps contain $L$. The chain case remains open in general.

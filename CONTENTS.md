@@ -42,6 +42,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Arbitrary progressions](preprints/OddGreedy/Progressions.md) | Bounds possible infinite starts by $17X^{0.26959}$ among $X$ terms and excludes nonconstant short averages. | [Lean arithmetic](lean/OddGreedy/Progressions.lean) |
 | [Real power targets](preprints/OddGreedy/PowerTargets.md) | Separates passing and failing checkpoints by distance to two residue classes and gives an equivalent approximation criterion. | [Lean constants and arithmetic](lean/OddGreedy/PowerTargets.lean) |
 | [Three error patterns](preprints/OddGreedy/ThresholdTwo.md) | Classifies finite words at defect bound two and rules out eventually periodic phase-5 residues modulo 169 in an infinite run. | [Lean obstruction](lean/OddGreedy/ThresholdTwo.lean) · [Residues and examples](experiments/OddGreedy/thresholdTwo.cjs) |
+| [Sharp agreement at 11](preprints/OddGreedy/ElevenAgreement.md) | Proves a sharp initial agreement bound from five base-11 digits at phase 7 and explains why four do not suffice. | [Lean induction](lean/OddGreedy/ElevenAgreement.lean) · [Residue check](experiments/OddGreedy/elevenAgreement.cjs) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -72,6 +73,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excess at most two forces three high collisions](preprints/Frankl/LiftContradiction.md) | Excludes one or two high collisions at every overlap for excess one or two. | [Lean structural lemmas and arithmetic](lean/Frankl/LiftContradiction.lean) |
 | [Excess one is impossible](preprints/Frankl/NoExcessOne.md) | Proves excess at least two for every permitted trim in the three-collision setting. | [Lean closure lemmas and arithmetic](lean/Frankl/NoExcessOne.lean) |
 | [Three high collisions with a shared low remainder](preprints/Frankl/ThreeHighLifts.md) | Excludes excess two for incomparable proper collisions when both overlaps contain the smaller double-marker remainder. | [Lean structural lemmas and arithmetic](lean/Frankl/LiftContradiction.lean) |
+| [Excess two forces a chain](preprints/Frankl/LowMarker.md) · [Unlabelled case](preprints/Frankl/LowUnlabelled.md) | Removes the shared remainder assumption for incomparable collisions at every overlap size. | [Lean closure and counting lemmas](lean/Frankl/MissingLow.lean) |
 
 ### Formal results
 

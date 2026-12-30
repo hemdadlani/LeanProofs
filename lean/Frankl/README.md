@@ -32,6 +32,8 @@ For arbitrary overlaps, [excess at most two forces all three collisions to be hi
 
 For [three high collisions with a shared low remainder](../../preprints/Frankl/ThreeHighLifts.md), excess is at least three if the two proper collisions are incomparable and both overlaps contain $L$. The [Lean comparison](LiftContradiction.lean) allows one exceptional collision in the count.
 
+The [unlabelled case](../../preprints/Frankl/LowUnlabelled.md) and [the other location of the low remainder](../../preprints/Frankl/LowMarker.md) remove the shared remainder assumption. With exactly three collisions, **excess two forces all three to be high and nested**. [Lean](MissingLow.lean) checks closure implications, restoration estimates and the numerical contradictions from the counting inputs.
+
 The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
 ~~~sh
@@ -56,6 +58,7 @@ lean lean/Frankl/WeightedProof.lean
 lean lean/Frankl/Dominance.lean
 lean lean/Frankl/LiftContradiction.lean
 lean lean/Frankl/NoExcessOne.lean
+lean lean/Frankl/MissingLow.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 
