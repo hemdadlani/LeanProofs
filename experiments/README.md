@@ -28,6 +28,8 @@ repository root. The two exhaustive C searches run separately.
 
 [thresholdTwo.cjs](OddGreedy/thresholdTwo.cjs) checks the local tables and replays both endpoint examples for the [three error patterns](../preprints/OddGreedy/ThresholdTwo.md). Run it with `node experiments/OddGreedy/thresholdTwo.cjs`.
 
+[elevenAgreement.cjs](OddGreedy/elevenAgreement.cjs) enumerates the phase-7 entries modulo 121 and checks the exceptional windows for [agreement at 11](../preprints/OddGreedy/ElevenAgreement.md). Run it with `node experiments/OddGreedy/elevenAgreement.cjs`.
+
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 
 ## What are the `.cjs` files?

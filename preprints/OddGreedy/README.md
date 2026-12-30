@@ -12,6 +12,7 @@ We can choose a different starting denominator for each requested number of repe
 
 - [Real power targets](PowerTargets.md) gives an equivalent test for infinite repetition from a fixed start using distances to two residue classes. It explains the remaining obstacle for transcendental bases.
 - [Three error patterns](ThresholdTwo.md) classifies finite runs at the first nonzero error threshold. Only the all-zero pattern describes exact repetition.
+- [Sharp agreement at 11](ElevenAgreement.md) shows how five base-11 digits observed at phase 7 determine increasingly many initial digits, even with defects of size two. Four digits do not suffice.
 
 - [Return ratios at every lag](ReturnRatios.md) shows that for an infinite run the normalized ratio must come arbitrarily close to one from above for each fixed lag. After failure, every sufficiently late eight-step window has a small ratio at every lag.
 - [Fixed starts](FixedStarts.md) shows that every passing prefix has deeper descendants whose own representatives stay unchanged for arbitrarily long finite runs. The original representative may fail immediately. For example, $G_0(2)=2288$ but $G_1(2)=1$. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
