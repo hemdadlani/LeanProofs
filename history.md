@@ -8,7 +8,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
-- A [count of traces in the nested case](preprints/Frankl/NestedChain.md#a-size-bound-when-both-overlaps-have-low-members) shows that if both overlaps have low members at excess two, the smallest collision meets $L$ in at least three points. This is a written corollary.
+- A [count of traces in the nested case](preprints/Frankl/NestedChain.md#a-size-bound-when-both-overlaps-have-low-members) first gave three points in the intersection of the smallest collision with $L$ when both overlaps have low members at excess two. Cross coverage raises the bound to four. With only three points, the loss list would require six low members where at most four fit. This is a written corollary.
 
 - With exactly three collisions, [excess is at least three when both overlaps contain the low remainder](preprints/Frankl/NestedEnd.md). Assuming excess two, the [slack bound](preprints/Frankl/NestedTwo.md) forces an [extra high hit](preprints/Frankl/NestedThree.md) and [at least 19 pairs of lifts](preprints/Frankl/NestedPairs.md). The pair count supplies a low member needed for the last deletion. [Lean](lean/Frankl/NestedChain.lean) checks selected implications and arithmetic under the counting hypotheses. The family constructions are written arguments.
 

@@ -134,7 +134,7 @@ $H\setminus R$ as claimed. $\square$
 ## A size bound when both overlaps have low members
 
 **Corollary.** At excess two, if both overlaps have low members,
-then $|R\cap L|\ge3$.
+then $|R\cap L|\ge4$.
 
 Indeed [the shared remainder exclusion](NestedEnd.md) gives
 $L\notin D$. In the orientation above, $L$ belongs to the $X$
@@ -154,8 +154,28 @@ members lies in $Y$. Thus
 
 Every member counted here contains $H\setminus R$. Within each
 of the high and low parts it is therefore determined by its trace
-on $R\cap L$, since its membership on $W$ is fixed. Two points
-would allow at most eight members in total. $\square$
+on $R\cap L$, since its membership on $W$ is fixed. At most two
+points would allow at most eight members in total.
+
+Suppose $|R\cap L|=3$. The union $D_0$ of the low members of $D$
+contains $H\setminus R$ and is a proper subset of $L$. Thus the
+low members of $Y\cap D$ all omit a common point of $R\cap L$,
+leaving at most four low traces. At least six high traces remain.
+Only four subsets of a three-point set contain any specified point,
+so each point of $R\cap L$ is omitted by some high member of $Y$.
+Cross coverage forces every member of $X$ to contain $R\cap L$.
+
+Every member of $X\cap D$ is high, hence contains all of $R$.
+Joining it to the $C$ copy of $R$ puts it in $C$. Since
+$X\subseteq D\cup C$, this gives $X\subseteq C$. But
+$|X|\ge\gamma+u_Y-2\ge\gamma$ since the $Y$ overlap contains
+both $H$ and a low member. Therefore $X=C$. In particular all
+three collisions lie in the $X$ overlap, so $a\ge3$.
+
+Now $Y\cap C=Y\cap X=\lbrace H\rbrace$ since $L\notin Y$.
+Thus $Y\subseteq D$. Its loss list has at least
+$r-b-s(I)=a+\delta+3\ge6$ distinct low members, contradicting
+the bound of four. $\square$
 
 ## Remaining cases
 
