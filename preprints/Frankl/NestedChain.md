@@ -134,7 +134,7 @@ $H\setminus R$ as claimed. $\square$
 ## A size bound when both overlaps have low members
 
 **Corollary.** At excess two, if both overlaps have low members,
-then $|R\cap L|\ge4$.
+then $|R\cap L|\ge5$.
 
 Indeed [the shared remainder exclusion](NestedEnd.md) gives
 $L\notin D$. In the orientation above, $L$ belongs to the $X$
@@ -175,7 +175,45 @@ three collisions lie in the $X$ overlap, so $a\ge3$.
 Now $Y\cap C=Y\cap X=\lbrace H\rbrace$ since $L\notin Y$.
 Thus $Y\subseteq D$. Its loss list has at least
 $r-b-s(I)=a+\delta+3\ge6$ distinct low members, contradicting
-the bound of four. $\square$
+the bound of four.
+
+### Four points
+
+Suppose $|R\cap L|=4$. Let $c$ count the points of $R\cap L$
+common to all of $Y$. High traces in $Y\cap D$ contain these
+points. Low traces also omit a fixed point outside $D_0$, distinct
+from the common points since $Y\cap D$ has a low member. Thus
+$10\le |Y\cap D|\le 2^{4-c}+2^{3-c}$, so $c\le1$.
+
+If $c=0$, cross coverage again puts $R\cap L$ in every member
+of $X$. As above $X=C$, so $|X|\ge\gamma+u_Y-2$ forces $u_Y=2$.
+Hence $b=1$ since the overlap contains a low member and $H$.
+
+If $c=1$, write $p$ for the common point. Every member of $X$
+contains the other three points. At least $u_Y+1\ge3$ members
+of $X$ belong to $D$, since at most $\gamma-3$ lie outside $D$.
+These are high. Adjoining $R$ maps them into $K\cap X$ by the
+$D,C$ copies of $R$, and adds at most $p$. Each image thus has
+at most two preimages. Since every member of $K\cap X$ is in
+the overlap, $a\ge2$. Now $12\ge |Y\cap D|\ge a+2b+7$ forces
+$b=1$ here too.
+
+Join a low member of the $Y$ overlap to $D_0$. The result is a
+low member of that overlap distinct from $L$, so it misses some
+$v\in L\setminus D_0\subseteq R\cap L$. Every high member of $D$
+contains $v$, since adjoining it to this result gives a high member
+of the overlap, necessarily $H$.
+
+For $c=1$ the high traces in $Y\cap D$ now contain both $p$ and
+$v$, distinct since $p\in D_0$. There are at most four such traces
+and at most four low traces, contrary to the lower bound of ten.
+
+For $c=0$ all of $C=X$ contains $v$. Take $w\in W$ of original
+frequency $k-\delta$. Since every remainder lies in $D\cup C$,
+every hit of $w$ is a hit of $v$. The $A$ low members of $X$
+give additional hits. But $A\ge b+\delta+3$ by the same excess
+formula used above, so the frequency of $v$ exceeds $k$.
+This contradicts rarity and excludes four points. $\square$
 
 ## Remaining cases
 

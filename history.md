@@ -4,6 +4,12 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 31 December 2026
+
+### Frankl’s union-closed sets conjecture
+
+- The [four-point count](preprints/Frankl/NestedChain.md#four-points) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The written argument forces a unique high member in one overlap and then uses trace counts or original frequencies.
+
 ## 30 December 2026
 
 ### Frankl’s union-closed sets conjecture
