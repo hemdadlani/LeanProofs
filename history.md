@@ -8,6 +8,10 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) forces every member of $X$ to contain $H\setminus J$ at excess two with three collisions. The [shorter overlap restrictions](preprints/Frankl/NestedShort.md) therefore apply to every remaining case. [Lean](lean/Frankl/NestedChain.lean) checks the supply, restoration and frequency inequalities. The structural proof is written.
+
+- [Trimming the high members](preprints/Frankl/TrimHigh.md) excludes excess two whenever both overlaps have low members in the three-collision setting. The shorter overlap must now be entirely high. [Lean](lean/Frankl/NestedChain.lean) checks closure, a hit implication and numerical bounds. The construction, use of minimality and counts are written proofs.
+
 - [A common partner and three hits](preprints/Frankl/CommonPartner.md) forces the longer side into its partner at excess two when both overlaps have low members. This gives at least three common points, $|R\cap L|\ge7$ and a critical point with only three hits on the longer side. [Lean](lean/Frankl/NestedChain.lean) checks numerical implications. The structural proof is written.
 
 - [Excluding a single common point](preprints/Frankl/OneCommon.md) forces at least two common points on the $Y$ side at every overlap size when both overlaps have low members at excess two. Together with four omitted points this gives $|R\cap L|\ge6$. [Lean](lean/Frankl/NestedChain.lean) checks three numerical steps. The deletions and frequency counts are written arguments.
@@ -17,6 +21,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) strengthens the agreement at 11 for zero defects and shows that the difference between matching phase-7 values in one run is divisible by the square of the earlier value times the agreement modulus. The written proof also gives a congruence involving the gap in blocks. A [modular check](experiments/OddGreedy/exactMatching.cjs) tests that congruence in 4,180 cases.
 
 - [All four classes can occur](preprints/OddGreedy/Matching.md#all-four-classes-can-occur) proves sharpness across four finite runs with zero defects and arbitrarily long finite continuations. This written result leaves recurrence within one run open.
 

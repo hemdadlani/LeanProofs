@@ -137,5 +137,6 @@ proper predecessor could be placed in these first two positions,
 proving the claim. $\square$
 
 The argument is written and uses the stated projection and
-restoration results. The proposition gives necessary conditions
-for this orientation of the shorter overlap.
+restoration results. By [trimming the high members](TrimHigh.md)
+and [coverage on the longer side](ShortCoverage.md), these necessary
+conditions now apply to every excess-two trim with three collisions.

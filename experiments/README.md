@@ -32,6 +32,8 @@ repository root. The two exhaustive C searches run separately.
 
 [binaryAgreement.cjs](OddGreedy/binaryAgreement.cjs) checks the nine-bit table and replays four pairs of integer runs attaining the [simultaneous bound](../preprints/OddGreedy/BinaryAgreement.md). Run it with `node experiments/OddGreedy/binaryAgreement.cjs`.
 
+[exactMatching.cjs](OddGreedy/exactMatching.cjs) tests the [return congruence](../preprints/OddGreedy/ExactMatching.md) by modular iteration over 209 starting values and 20 gaps. Run it with `node experiments/OddGreedy/exactMatching.cjs`.
+
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 
 ## What are the `.cjs` files?
