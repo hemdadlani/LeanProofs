@@ -237,4 +237,24 @@ theorem lastDeletion (i j d w slack hits : Nat)
     (onL : 4 ≤ slack ∨ (3 ≤ slack ∧ 2 ≤ hits)) :
     d ≤ 4 ∧ d+2 ≤ w ∧ d ≤ slack+hits := by omega
 
+-- OneCommon.md. A peak without v has at most five possible labels.
+theorem peakWitness (A δ outside : Nat) (low : δ+4 ≤ A)
+    (few : outside ≤ 3) (rare : 4*A+1 ≤ 5*outside+δ) : False := by
+  omega
+
+-- Balance j single copies by j hits throughout H minus R.
+theorem balancedPair (j slack hits : Nat) (copies : j ≤ 2)
+    (coverage : (2 ≤ slack ∧ j ≤ hits) ∨
+      (3 ≤ slack ∧ (j = 2 → 1 ≤ hits)) ∨ 4 ≤ slack) :
+    2+j ≤ slack+hits := by omega
+
+theorem oneCommon (A a B b r g q i f d N rev δ : Nat)
+    (long : r = A+a) (low : b+δ+3 ≤ A) (base : A+3 ≤ g)
+    (length : 7 ≤ r) (slots : d+b ≤ 4)
+    (abundant : a ≤ 2*i) (top : 1 ≤ f)
+    (count : g+r+q ≤ B+3+b)
+    (forward : N+2*A+4*i ≤ 2*g+3*q+4*a+3*d+2)
+    (reverse : 3*B+4*f ≤ rev+1) :
+    N+δ < rev := by omega
+
 end NestedChain

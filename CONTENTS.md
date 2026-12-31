@@ -44,6 +44,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Three error patterns](preprints/OddGreedy/ThresholdTwo.md) | Classifies finite words at defect bound two and rules out eventually periodic phase-5 residues modulo 169 in an infinite run. | [Lean obstruction](lean/OddGreedy/ThresholdTwo.lean) · [Residues and examples](experiments/OddGreedy/thresholdTwo.cjs) |
 | [Sharp agreement at 11](preprints/OddGreedy/ElevenAgreement.md) | Proves a sharp initial agreement bound from five base-11 digits at phase 7 and explains why four do not suffice. | [Lean induction](lean/OddGreedy/ElevenAgreement.lean) · [Residue check](experiments/OddGreedy/elevenAgreement.cjs) |
 | [Nine binary digits](preprints/OddGreedy/BinaryAgreement.md) | Determines the phase-0 observation width and proves simultaneous sharpness at 2, 11 and 13 for finite runs. | [Lean table and induction](lean/OddGreedy/BinaryAgreement.lean) · [Integer examples](experiments/OddGreedy/binaryAgreement.cjs) |
+| [Repeated observations](preprints/OddGreedy/Matching.md) | Bounds occurrences of the same observations below a given phase-5 entry size. | Written proof |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -77,6 +78,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excess two forces a chain](preprints/Frankl/LowMarker.md) · [Unlabelled case](preprints/Frankl/LowUnlabelled.md) | Removes the shared remainder assumption for incomparable collisions at every overlap size. | [Lean closure and counting lemmas](lean/Frankl/MissingLow.lean) |
 | [Nested chain](preprints/Frankl/NestedChain.md) · [Entirely high shorter overlap](preprints/Frankl/NestedShort.md) | Locates a low member containing the complement of the smallest collision and restricts the shorter overlap in one orientation. | [Lean implications](lean/Frankl/NestedChain.lean) |
 | [Slack two](preprints/Frankl/NestedTwo.md) · [Forced extra hit](preprints/Frankl/NestedThree.md) · [Pairs of lifts](preprints/Frankl/NestedPairs.md) · [Final deletion](preprints/Frankl/NestedEnd.md) | Excludes excess two at every overlap size when both overlaps contain the low remainder of the double-marker layer. | [Lean implications and arithmetic](lean/Frankl/NestedChain.lean) |
+| [Excluding a single common point](preprints/Frankl/OneCommon.md) | At excess two with low members in both overlaps, at least two points of the intersection are common to the side with a low unlabelled member. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 
