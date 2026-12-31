@@ -13,7 +13,7 @@ Use the [layer notation](NoExcessOne.md#setup) and the
 Suppose some member of $X$ misses a point of $M$. Cross coverage
 puts that point in every member of $Y$. Thus every member of
 $Y\cap D$ contains $H\setminus R$, since its union with $R$ belongs
-to $K=\{R,J,H\}$ and must be $H$.
+to $K=\lbrace R,J,H\rbrace$ and must be $H$.
 
 ## The projected family
 
