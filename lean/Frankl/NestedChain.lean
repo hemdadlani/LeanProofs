@@ -300,4 +300,26 @@ theorem trimmedContradiction (n g A hits : Nat)
     (many : g ≤ n) (abundant : n+(n-1) ≤ 2*hits)
     (reverse : 4*hits+4*A+12 ≤ 4*g+8) : False := by omega
 
+-- ShortCoverage.md. The shorter overlap has only high members.
+theorem shortSupply (a b r d n : Nat)
+    (long : a+b+3 ≤ r) (size : 2*r ≤ d)
+    (supply : d ≤ 3*n+4+a) (tops : 1 ≤ a ∧ 1 ≤ b) :
+    r+b ≤ 3*n+1 ∧ 2 ≤ n := by omega
+
+-- Restore at most j copies hitting a point after two base deletions.
+-- Outside R all j lost singles hit it. In R the original slack
+-- covers either two restorations or all the hits in the trim.
+theorem shortRestore (j restored lost slack trimHits : Nat)
+    (count : restored ≤ j ∧ j ≤ 2 ∧ restored ≤ trimHits)
+    (coverage : (2 ≤ slack ∧ j ≤ lost) ∨ 4 ≤ slack ∨
+      3+trimHits ≤ slack) :
+    2+restored ≤ slack+lost := by omega
+
+theorem shortComparison (a b r s δ g i f B q u ε τ N rev : Nat)
+    (excess : r = a+b+s+δ+3) (abundant : a ≤ 2*i) (top : 1 ≤ f)
+    (exception : ε+τ ≤ 1) (slots : g+r+q ≤ B+2+b+ε)
+    (reverse : 3*B+3*f ≤ rev+1)
+    (forward : N+4*i ≤ 2*g+2*τ+3*q+4*a+u) (partner : u+1 ≤ g) :
+    N+δ+a+3+2*δ+3*s ≤ rev ∧ N+δ < rev := by omega
+
 end NestedChain

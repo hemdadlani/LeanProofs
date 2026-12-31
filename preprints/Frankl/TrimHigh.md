@@ -74,5 +74,6 @@ contradicting $n\ge\gamma$. $\square$
 retained family given the upper set, the transfer of a hit, the
 lower bound on $n$ and the final numerical contradiction. The
 choice of the upper set, minimality and the counts are written
-arguments. The [entirely high shorter overlap](NestedShort.md)
-remains open.
+arguments. For an entirely high shorter overlap, the
+[coverage argument](ShortCoverage.md) leaves only the orientation
+studied in [the shorter overlap note](NestedShort.md).

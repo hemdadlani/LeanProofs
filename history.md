@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) forces every member of $X$ to contain $H\setminus J$ at excess two with three collisions. The [shorter overlap restrictions](preprints/Frankl/NestedShort.md) therefore apply to every remaining case. [Lean](lean/Frankl/NestedChain.lean) checks the supply, restoration and frequency inequalities. The structural proof is written.
+
 - [Trimming the high members](preprints/Frankl/TrimHigh.md) excludes excess two whenever both overlaps have low members in the three-collision setting. The shorter overlap must now be entirely high. [Lean](lean/Frankl/NestedChain.lean) checks closure, a hit implication and numerical bounds. The construction, use of minimality and counts are written proofs.
 
 - [A common partner and three hits](preprints/Frankl/CommonPartner.md) forces the longer side into its partner at excess two when both overlaps have low members. This gives at least three common points, $|R\cap L|\ge7$ and a critical point with only three hits on the longer side. [Lean](lean/Frankl/NestedChain.lean) checks numerical implications. The structural proof is written.

@@ -82,6 +82,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Excluding a single common point](preprints/Frankl/OneCommon.md) | At excess two with low members in both overlaps, at least two points of the intersection are common to the side with a low unlabelled member. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [A common partner and three hits](preprints/Frankl/CommonPartner.md) | Forces at least three common points and a critical point with exactly three hits on the longer side in the same setting. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [Trimming the high members](preprints/Frankl/TrimHigh.md) | With exactly three collisions, excess two forces the shorter overlap to be entirely high. | [Lean closure and counting lemmas](lean/Frankl/NestedChain.lean) |
+| [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) | Every member of the longer side must then contain the complement of the middle collision in the top remainder. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 
