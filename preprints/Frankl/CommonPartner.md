@@ -199,5 +199,5 @@ $\square$
 [Lean](../../lean/Frankl/NestedChain.lean) checks the numerical
 implications of (1) and the reverse count. The deletions, layer
 counts and minimality arguments are written proofs.
-These are necessary conditions. Neither the existence of such a
-configuration nor the separate entirely high overlap case is settled.
+The [next argument](TrimHigh.md) rules out this configuration.
+The entirely high shorter overlap remains open.

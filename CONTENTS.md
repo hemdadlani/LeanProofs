@@ -45,6 +45,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Sharp agreement at 11](preprints/OddGreedy/ElevenAgreement.md) | Proves a sharp initial agreement bound from five base-11 digits at phase 7 and explains why four do not suffice. | [Lean induction](lean/OddGreedy/ElevenAgreement.lean) · [Residue check](experiments/OddGreedy/elevenAgreement.cjs) |
 | [Nine binary digits](preprints/OddGreedy/BinaryAgreement.md) | Determines the phase-0 observation width and proves simultaneous sharpness at 2, 11 and 13 for finite runs. | [Lean table and induction](lean/OddGreedy/BinaryAgreement.lean) · [Integer examples](experiments/OddGreedy/binaryAgreement.cjs) |
 | [Repeated observations](preprints/OddGreedy/Matching.md) | Bounds occurrences of the same observations below a given phase-5 entry size. | Written proof |
+| [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) | Gives a spacing bound and a congruence for repeated observations in one zero-defect run. | [Modular check](experiments/OddGreedy/exactMatching.cjs) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -80,6 +81,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Slack two](preprints/Frankl/NestedTwo.md) · [Forced extra hit](preprints/Frankl/NestedThree.md) · [Pairs of lifts](preprints/Frankl/NestedPairs.md) · [Final deletion](preprints/Frankl/NestedEnd.md) | Excludes excess two at every overlap size when both overlaps contain the low remainder of the double-marker layer. | [Lean implications and arithmetic](lean/Frankl/NestedChain.lean) |
 | [Excluding a single common point](preprints/Frankl/OneCommon.md) | At excess two with low members in both overlaps, at least two points of the intersection are common to the side with a low unlabelled member. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [A common partner and three hits](preprints/Frankl/CommonPartner.md) | Forces at least three common points and a critical point with exactly three hits on the longer side in the same setting. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
+| [Trimming the high members](preprints/Frankl/TrimHigh.md) | With exactly three collisions, excess two forces the shorter overlap to be entirely high. | [Lean closure and counting lemmas](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 

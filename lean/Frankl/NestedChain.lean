@@ -270,4 +270,34 @@ theorem partnerBounds (A a b r g l d i δ : Nat)
 theorem extraReverse (i A g : Nat)
     (reverse : 4*i+4*A+12 ≤ 4*g+5+8) : i+A ≤ g := by omega
 
+-- Keep all misses of s and a final segment of the hits.
+def retained {α : Type} (F U : Row α → Prop) (s : α) (Q : Row α) : Prop :=
+  F Q ∧ (Q s → U Q)
+
+theorem retainedClosed {α : Type} (F U : Row α → Prop) (s : α)
+    (closed : ∀ P Q, F P → F Q → F (join P Q))
+    (upper : ∀ P Q, U P → F Q → Q s → (∀ z, P z → Q z) → U Q)
+    (P Q : Row α) (hp : retained F U s P) (hq : retained F U s Q) :
+    retained F U s (join P Q) := by
+  have h := closed P Q hp.1 hq.1
+  refine ⟨h, fun hit => ?_⟩
+  rcases hit with p | q
+  · exact upper P _ (hp.2 p) h (.inl p) (fun _ hz => .inl hz)
+  · exact upper Q _ (hq.2 q) h (.inr q) (fun _ hz => .inr hz)
+
+-- A high miss of y in X suffices, even without a D copy.
+theorem transferHit {α : Type} (x y : α) (P Q : Row α)
+    (miss : ¬ P y) (force : join P Q x → join P Q y)
+    (hit : Q x) : Q y :=
+  Or.resolve_left (force (.inr hit)) miss
+
+theorem missCount (n g A b l δ : Nat)
+    (comparison : 4*g+2*A+3*l ≤ 4*n+3*b+14+δ)
+    (low : b+δ+3 ≤ A) (top : 1 ≤ b) (overlap : b+1 ≤ l) :
+    g ≤ n := by omega
+
+theorem trimmedContradiction (n g A hits : Nat)
+    (many : g ≤ n) (abundant : n+(n-1) ≤ 2*hits)
+    (reverse : 4*hits+4*A+12 ≤ 4*g+8) : False := by omega
+
 end NestedChain

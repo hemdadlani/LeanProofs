@@ -240,16 +240,15 @@ and [extra hit](NestedThree.md) force
 [at least 19 pairs of lifts](NestedPairs.md). These pairs enable
 [a final deletion](NestedEnd.md) that excludes excess two. This
 includes the case $L\in D$ when both overlaps contain low members.
-There are two possibilities left at excess two.
 
-* If both overlaps have low members, [excluding a single common point](OneCommon.md)
-  gives $|R\cap L|\ge6$. The [general partner argument](CommonPartner.md)
-  raises this to seven and forces a point with just three hits on
-  the longer side. Then $L\notin D$ and at
-  least one overlap lacks $L$. The theorem above controls the
-  side containing a low member of $D$.
-* If one overlap is entirely high, it is the shorter one. The
-  [shorter overlap argument](NestedShort.md) treats one orientation.
+More generally, if both overlaps contain low members,
+[excluding a single common point](OneCommon.md) and the
+[general partner argument](CommonPartner.md) lead to a point
+with just three hits on the longer side. [Trimming the high
+members](TrimHigh.md) contradicts this configuration.
+
+Thus at excess two the shorter overlap must be entirely high.
+The [shorter overlap argument](NestedShort.md) treats one orientation.
 
 These are necessary conditions. Neither the nested case nor the
 general conjecture is resolved here.
