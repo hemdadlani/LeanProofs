@@ -46,6 +46,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Nine binary digits](preprints/OddGreedy/BinaryAgreement.md) | Determines the phase-0 observation width and proves simultaneous sharpness at 2, 11 and 13 for finite runs. | [Lean table and induction](lean/OddGreedy/BinaryAgreement.lean) · [Integer examples](experiments/OddGreedy/binaryAgreement.cjs) |
 | [Repeated observations](preprints/OddGreedy/Matching.md) | Bounds occurrences of the same observations below a given phase-5 entry size. | Written proof |
 | [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) | Gives a spacing bound and a congruence for repeated observations in one zero-defect run. | [Modular check](experiments/OddGreedy/exactMatching.cjs) |
+| [Least start at a fixed gap](preprints/OddGreedy/FixedGap.md) | Determines the exponential growth rate of the least start for matching words, including matches of prescribed least period. | [Construction and replay](experiments/OddGreedy/fixedGap.cjs) |
 
 ## 002. Frankl’s union-closed sets conjecture
 

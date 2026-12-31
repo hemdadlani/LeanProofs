@@ -34,6 +34,8 @@ repository root. The two exhaustive C searches run separately.
 
 [exactMatching.cjs](OddGreedy/exactMatching.cjs) tests the [return congruence](../preprints/OddGreedy/ExactMatching.md) by modular iteration over 209 starting values and 20 gaps. Run it with `node experiments/OddGreedy/exactMatching.cjs`.
 
+[fixedGap.cjs](OddGreedy/fixedGap.cjs) constructs 21 integer runs with [prescribed periods](../preprints/OddGreedy/FixedGap.md) and checks them by forward iteration. Run it with `node experiments/OddGreedy/fixedGap.cjs`.
+
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 
 ## What are the `.cjs` files?

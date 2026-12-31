@@ -22,6 +22,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Odd greedy Egyptian fractions · Erdős #282
 
+- [Least start at a fixed gap](preprints/OddGreedy/FixedGap.md) proves that for two fixed positions, the smallest starting integer permitting a match of length $t$ grows as $20939776^{t+o(t)}$, even with prescribed least period equal to the gap. The written proof uses the Subspace Theorem. A [construction and replay](experiments/OddGreedy/fixedGap.cjs) checks 21 witnesses through length 64. There is no Lean formalization of this estimate.
+
 - [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) strengthens the agreement at 11 for zero defects and shows that the difference between matching phase-7 values in one run is divisible by the square of the earlier value times the agreement modulus. The written proof also gives a congruence involving the gap in blocks. A [modular check](experiments/OddGreedy/exactMatching.cjs) tests that congruence in 4,180 cases.
 
 - [All four classes can occur](preprints/OddGreedy/Matching.md#all-four-classes-can-occur) proves sharpness across four finite runs with zero defects and arbitrarily long finite continuations. This written result leaves recurrence within one run open.
