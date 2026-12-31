@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- A [frequency comparison](preprints/Frankl/NestedChain.md#when-the-high-overlap-member-is-unique) shows that if the $Y$ overlap has only one high member, at least two points of $R\cap L$ are common to $Y$. This written refinement excludes that branch whenever only one point is common, including the five-point case.
+
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ## 30 December 2026

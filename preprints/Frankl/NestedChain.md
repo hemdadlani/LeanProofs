@@ -196,6 +196,43 @@ The $A$ low members of $X$ give additional hits. But
 $A\ge b+\delta+3$ by the same excess formula used above, so the
 frequency of $v$ exceeds $k$. This contradicts rarity. $\square$
 
+### When the high overlap member is unique
+
+Keep the hypotheses and orientation of the corollary. If $b=1$,
+at least **two** points of $R\cap L$ are common to all of $Y$.
+In particular, if $|R\cap L|=5$ then $b\ge2$.
+
+Write $c$ for the number of common points in $R\cap L$. Take
+$v,w$ as above. Every high member of $D$ contains $v$ since
+$b=1$, and all of $X$ contains $v$ by cross coverage. Thus any
+original hit of $w$ without $v$ has remainder in $C\setminus X$.
+It cannot have label $Y$, since a high member of $Y$ in $C$
+would belong to the overlap and hence equal $H$. Neither member
+of $E$ contributes. Only $C,P,U_X,U_Y$ remain.
+
+Conversely each low member of $X$ hits $v$ without $w$ in four
+labels $X,C,P,U_X$, and $L$ supplies one more copy in $E$.
+Since $v$ has frequency at most $k$ and $w$ has frequency
+$k-\delta$, we obtain
+
+```math
+4|C\setminus X|\ge4A+1-\delta\ge17+3\delta.
+```
+
+Thus $|C\setminus X|\ge5$. Using $|X|\ge\gamma+u_Y-2$ gives
+$|X\setminus C|\ge u_Y+3\ge5$. Each member of $X\setminus C$
+is high and in $D$. Adjoining $R$ maps it into $K\cap X$ and
+adds only points common to $Y$ by cross coverage. At least one
+point is added since the image belongs to $C$. Each image has
+at most $2^c-1$ preimages, giving
+
+```math
+5\le u_Y+3\le |X\setminus C|\le |K\cap X|(2^c-1)\le3(2^c-1).
+```
+
+This forces $c\ge2$. The four omitted points from the corollary
+then give $|R\cap L|\ge6$. $\square$
+
 ## Remaining cases
 
 If both overlaps contain $L$, the [slack restriction](NestedTwo.md)
