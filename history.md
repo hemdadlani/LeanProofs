@@ -8,7 +8,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
-- The [four-point count](preprints/Frankl/NestedChain.md#four-points) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The written argument forces a unique high member in one overlap and then uses trace counts or original frequencies.
+- The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ## 30 December 2026
 

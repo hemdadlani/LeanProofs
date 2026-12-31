@@ -152,68 +152,49 @@ members lies in $Y$. Thus
 \ge a+2b+7\ge10.
 ```
 
-Every member counted here contains $H\setminus R$. Within each
-of the high and low parts it is therefore determined by its trace
-on $R\cap L$, since its membership on $W$ is fixed. At most two
-points would allow at most eight members in total.
+### A restriction at every size
 
-Suppose $|R\cap L|=3$. The union $D_0$ of the low members of $D$
-contains $H\setminus R$ and is a proper subset of $L$. Thus the
-low members of $Y\cap D$ all omit a common point of $R\cap L$,
-leaving at most four low traces. At least six high traces remain.
-Only four subsets of a three-point set contain any specified point,
-so each point of $R\cap L$ is omitted by some high member of $Y$.
-Cross coverage forces every member of $X$ to contain $R\cap L$.
+Partition $R\cap L$ into the points common to all of $Y$ and the
+set $S$ of points omitted by at least one member of $Y$. We show
+that **at least four points are omitted and at least one is common**.
+The omissions may come from different members.
 
+First $a\ge2$. The argument above gives an $X$ member missing some
+$x\in M$. Adjoin $J$ using its $D$ and $C$ copies. The union is
+high and belongs to both $X$ and $U_X$. It still misses $x$, so
+it is distinct from $H$.
+
+Let $D_0$ be the union of the low members of $D$. Join it to a low
+member of the $Y$ overlap. The result is in that overlap and is
+a proper subset of $L$ since $L\notin Y$. It misses some
+$v\in L\setminus D_0\subseteq R\cap L$, so $v\in S$. In particular,
+if $b=1$, **every high member of $D$ contains $v$**. Joining it
+to this low overlap member must give $H$.
+
+Each member of $Y\cap D$ contains $H\setminus R$. Within each of
+the high and low parts it is determined by its trace on $S$, since
+the common points are fixed and membership on $W$ is fixed.
+If $|S|\le3$, there are at most eight high traces and four low
+ones, as the low traces omit $v$. Then
+$12\ge |Y\cap D|\ge a+2b+7$ forces $b=1$. Thus the high traces
+all contain $v$, leaving at most four of them too. This contradicts
+$|Y\cap D|\ge10$, proving $|S|\ge4$.
+
+Finally suppose there is no common point in $R\cap L$. Cross
+coverage puts all of $R\cap L$ in every member of $X$.
 Every member of $X\cap D$ is high, hence contains all of $R$.
 Joining it to the $C$ copy of $R$ puts it in $C$. Since
 $X\subseteq D\cup C$, this gives $X\subseteq C$. But
 $|X|\ge\gamma+u_Y-2\ge\gamma$ since the $Y$ overlap contains
-both $H$ and a low member. Therefore $X=C$. In particular all
-three collisions lie in the $X$ overlap, so $a\ge3$.
+both $H$ and a low member. Therefore $X=C$ and $u_Y=2$, forcing
+$b=1$ again.
 
-Now $Y\cap C=Y\cap X=\lbrace H\rbrace$ since $L\notin Y$.
-Thus $Y\subseteq D$. Its loss list has at least
-$r-b-s(I)=a+\delta+3\ge6$ distinct low members, contradicting
-the bound of four.
-
-### Four points
-
-Suppose $|R\cap L|=4$. Let $c$ count the points of $R\cap L$
-common to all of $Y$. High traces in $Y\cap D$ contain these
-points. Low traces also omit a fixed point outside $D_0$, distinct
-from the common points since $Y\cap D$ has a low member. Thus
-$10\le |Y\cap D|\le 2^{4-c}+2^{3-c}$, so $c\le1$.
-
-If $c=0$, cross coverage again puts $R\cap L$ in every member
-of $X$. As above $X=C$, so $|X|\ge\gamma+u_Y-2$ forces $u_Y=2$.
-Hence $b=1$ since the overlap contains a low member and $H$.
-
-If $c=1$, write $p$ for the common point. Every member of $X$
-contains the other three points. At least $u_Y+1\ge3$ members
-of $X$ belong to $D$, since at most $\gamma-3$ lie outside $D$.
-These are high. Adjoining $R$ maps them into $K\cap X$ by the
-$D,C$ copies of $R$, and adds at most $p$. Each image thus has
-at most two preimages. Since every member of $K\cap X$ is in
-the overlap, $a\ge2$. Now $12\ge |Y\cap D|\ge a+2b+7$ forces
-$b=1$ here too.
-
-Join a low member of the $Y$ overlap to $D_0$. The result is a
-low member of that overlap distinct from $L$, so it misses some
-$v\in L\setminus D_0\subseteq R\cap L$. Every high member of $D$
-contains $v$, since adjoining it to this result gives a high member
-of the overlap, necessarily $H$.
-
-For $c=1$ the high traces in $Y\cap D$ now contain both $p$ and
-$v$, distinct since $p\in D_0$. There are at most four such traces
-and at most four low traces, contrary to the lower bound of ten.
-
-For $c=0$ all of $C=X$ contains $v$. Take $w\in W$ of original
-frequency $k-\delta$. Since every remainder lies in $D\cup C$,
-every hit of $w$ is a hit of $v$. The $A$ low members of $X$
-give additional hits. But $A\ge b+\delta+3$ by the same excess
-formula used above, so the frequency of $v$ exceeds $k$.
-This contradicts rarity and excludes four points. $\square$
+All of $C=X$ contains $v$. Take $w\in W$ of original frequency
+$k-\delta$. Since every remainder lies in $D\cup C$ and every
+high member of $D$ contains $v$, every hit of $w$ is a hit of $v$.
+The $A$ low members of $X$ give additional hits. But
+$A\ge b+\delta+3$ by the same excess formula used above, so the
+frequency of $v$ exceeds $k$. This contradicts rarity. $\square$
 
 ## Remaining cases
 
