@@ -79,6 +79,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Nested chain](preprints/Frankl/NestedChain.md) · [Entirely high shorter overlap](preprints/Frankl/NestedShort.md) | Locates a low member containing the complement of the smallest collision and restricts the shorter overlap in one orientation. | [Lean implications](lean/Frankl/NestedChain.lean) |
 | [Slack two](preprints/Frankl/NestedTwo.md) · [Forced extra hit](preprints/Frankl/NestedThree.md) · [Pairs of lifts](preprints/Frankl/NestedPairs.md) · [Final deletion](preprints/Frankl/NestedEnd.md) | Excludes excess two at every overlap size when both overlaps contain the low remainder of the double-marker layer. | [Lean implications and arithmetic](lean/Frankl/NestedChain.lean) |
 | [Excluding a single common point](preprints/Frankl/OneCommon.md) | At excess two with low members in both overlaps, at least two points of the intersection are common to the side with a low unlabelled member. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
+| [A common partner and three hits](preprints/Frankl/CommonPartner.md) | Forces at least three common points and a critical point with exactly three hits on the longer side in the same setting. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 

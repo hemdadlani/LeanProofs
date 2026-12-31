@@ -45,6 +45,32 @@ supplies $13^{2t}\mid w-w'$ directly. This proves the class bound.
 Each class contains at most $\lceil X/H_t\rceil$ positive integers
 up to $X$. Strict growth makes these values distinct. $\square$
 
-This written argument gives a spacing restriction at phase 5, two
-steps earlier than the simultaneous bound at phase 7. It does not
-exclude an infinite run or establish sharpness of the four classes.
+## All four classes can occur
+
+For every $t\ge2$ and every prescribed finite number of further
+blocks (at least two), four integer runs can realize the same word
+in four distinct classes. Use only $A$ blocks.
+
+At 11 fix a common continuation from the preceding phase 7 using the
+[simple-root construction](ThresholdTwo.md#simple-roots-at-13-and-11).
+The preceding phases 3 through 6 admit both
+$(m_3,m_4,w,u)=(1,10,2,6)$ and $(3,6,9,6)$ modulo 11.
+In each case $u(u+16)$ vanishes modulo 11 and all four factors
+$2m_i+a_{i+1}$ are units. Thus each choice lifts to the prescribed
+$z$ by solving $u(u+16)=11z$. The first window for $A$ lifts
+back to the start of the preceding block for either $m_3$.
+
+At 2 fix a common continuation from the first observed phase 0.
+By [backward lifting](BinaryAgreement.md#reading-a-pair), either
+$u\equiv7$ or $9\pmod{16}$ in the preceding block reaches that
+target, and both choices lift through the earlier pairs. They
+give distinct $w$ modulo 32 since $8u=w(w+11)$.
+At 13 use one common lift for the entire run.
+
+Combine the two independent choices at each of 11 and 2 by the
+[integer construction](ThresholdTwo.md#returning-to-positive-integers),
+retaining enough digits for all observations and both distinctions.
+All triples agree, while the four pairs $(w\bmod11,w\bmod32)$
+are distinct and $11\cdot32\mid H_t$. This proves sharpness across
+finite runs. It leaves open whether one run can visit all four
+classes or continue forever. $\square$

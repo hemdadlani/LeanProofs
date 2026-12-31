@@ -257,4 +257,17 @@ theorem oneCommon (A a B b r g q i f d N rev δ : Nat)
     (reverse : 3*B+4*f ≤ rev+1) :
     N+δ < rev := by omega
 
+-- CommonPartner.md retains the unused surplus from the abundant point.
+theorem partnerBounds (A a b r g l d i δ : Nat)
+    (size : r = A+a) (slots : g+d+l ≤ r+2)
+    (low : b+δ+3 ≤ A) (base : A+3 ≤ g)
+    (top : 1 ≤ b) (overlap : b+1 ≤ l) (abundant : a ≤ 2*i)
+    (comparison : g+r+4*A+4*i ≤ 3*b+8+3*d+δ+2*a) :
+    4*b+15+5*δ ≤ 2*d ∧ 10 ≤ d ∧
+    3*b+8+d+δ+2*a < g+r+4*A+4*i ∧
+    g < i+A ∧ g < a-i+A+3 := by omega
+
+theorem extraReverse (i A g : Nat)
+    (reverse : 4*i+4*A+12 ≤ 4*g+5+8) : i+A ≤ g := by omega
+
 end NestedChain
