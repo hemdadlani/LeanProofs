@@ -243,7 +243,9 @@ includes the case $L\in D$ when both overlaps contain low members.
 There are two possibilities left at excess two.
 
 * If both overlaps have low members, [excluding a single common point](OneCommon.md)
-  strengthens the bound to $|R\cap L|\ge6$. Then $L\notin D$ and at
+  gives $|R\cap L|\ge6$. The [general partner argument](CommonPartner.md)
+  raises this to seven and forces a point with just three hits on
+  the longer side. Then $L\notin D$ and at
   least one overlap lacks $L$. The theorem above controls the
   side containing a low member of $D$.
 * If one overlap is entirely high, it is the shorter one. The
