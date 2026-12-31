@@ -72,7 +72,7 @@ entire trim. Consequently
 * on $R\cap L$ slack is at least four for points omitted by $X$
   and at least three plus the number of trim hits for all others.
 
-## Forcing low minima on the projected shorter side
+## Excluding high minima on the projected shorter side
 
 Deleting all copies of the first two members of $\mathcal Q$ in
 any inclusion-respecting order preserves closure. Every surviving
@@ -87,8 +87,8 @@ we can take such a balancing deletion from $T$.
 
 Call a second member eligible if the chosen pair can start an
 inclusion-respecting order. No minimal member of $\mathcal Q$ has
-both singles. Deleting its
-four copies would lower the threshold and both marker counts by
+both singles. Deleting its four copies would lower the threshold
+and both marker counts by
 two and remove four hits on $W$, giving a smaller counterexample.
 If one has only the $X$ single, no minimal member of $\widehat Y$
 can be high, by deleting its three copies and that high single.
@@ -121,15 +121,16 @@ restoring a maximal trim member. As above restoration preserves
 closure after removing $Q_0$. It cannot create a proper $Y$
 predecessor of $Q$ since the restored member contains $M$.
 The same drop of one and loss of three hits on $W$ give a
-contradiction. This proves that every minimal member of
-$\widehat Y$ is low.
+contradiction. This proves that no minimal member of
+$\widehat Y$ is high.
 
 ## Passing to the partner
 
 Every member of $\mathcal Q\cap\widehat Y$ therefore contains a
 low member of $Y\cap D$ and hence contains $H\setminus R$.
 Indeed any minimal projected $Y$ member below it lies in
-$D\setminus K$ and cannot be low in $U_Y$.
+$D\setminus K$. In $D$ the high and low alternatives are
+exhaustive, so this minimum is low and cannot be in $U_Y$.
 
 At most one member of $\mathcal Q$ lacks the $X$ single.
 Otherwise take the first two such absentees, possible since they
@@ -155,8 +156,8 @@ Otherwise take $Q$ first and any eligible second member. Then $Q$ has no
 $Y$ single, so $j\le1$. The same argument works for $i=1$.
 For $i=2$ the drop is four. Choose all $2-j$ balancing deletions
 from the remaining $T$ if possible. If this is impossible then
-$|T|=1$, so $\gamma=3$ and $C=K$. Every low member of
-$\widehat Y$ then lies in $D$ and hence in $Y$. Every member of
+$|T|=1$, so $\gamma=3$ and $C=K$. Now $P=D$, so every minimal
+member of $\widehat Y$ is low and hence in $Y$. Every member of
 $\widehat Y$ contains such a low minimum, so arbitrary balancing
 minima suffice in this case. Thus both lost $Y$ singles contain
 $H\setminus R$, and at least one balancing single contains a
