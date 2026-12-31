@@ -30,6 +30,8 @@ repository root. The two exhaustive C searches run separately.
 
 [elevenAgreement.cjs](OddGreedy/elevenAgreement.cjs) enumerates the phase-7 entries modulo 121 and checks the exceptional windows for [agreement at 11](../preprints/OddGreedy/ElevenAgreement.md). Run it with `node experiments/OddGreedy/elevenAgreement.cjs`.
 
+[binaryAgreement.cjs](OddGreedy/binaryAgreement.cjs) checks the nine-bit table and replays four pairs of integer runs attaining the [simultaneous bound](../preprints/OddGreedy/BinaryAgreement.md). Run it with `node experiments/OddGreedy/binaryAgreement.cjs`.
+
 [Catalogue](../CONTENTS.md) | [Research report](../preprints/OddGreedy/report.md)
 
 ## What are the `.cjs` files?

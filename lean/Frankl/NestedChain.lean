@@ -1,0 +1,200 @@
+import Std
+
+namespace NestedChain
+
+-- A collision above R is R, J or H. Meeting H \ J forces the last.
+abbrev Row (α : Type) := α → Prop
+def join {α : Type} (r s : Row α) : Row α := fun v => r v ∨ s v
+
+theorem gap {α : Type} (R J H Q : Row α)
+    (sub : ∀ v, R v → J v) (meet : ∃ v, Q v ∧ ¬ J v)
+    (collision : join Q R = R ∨ join Q R = J ∨ join Q R = H) :
+    ∀ v, H v → ¬ R v → Q v := by
+  obtain ⟨x, hx, miss⟩ := meet
+  have h : join Q R x := .inl hx
+  rcases collision with r | j | top
+  · rw [r] at h
+    exact False.elim (miss (sub x h))
+  · rw [j] at h
+    exact False.elim (miss h)
+  · intro v hv noR
+    rw [← top] at hv
+    exact Or.resolve_right hv noR
+
+-- In the shared-L case a point of slack two hits just one
+-- collision, starts at frequency k and has only two hits on
+-- the loss list opposite the full list.
+theorem slackTwo (deficit hits other : Nat)
+    (top : 1 ≤ hits) (shared : 2 ≤ other)
+    (slack : deficit + hits + other = 3) :
+    deficit = 0 ∧ hits = 1 ∧ other = 2 := by omega
+
+-- In the short-overlap case the first two high remainders
+-- supply m-1 hits apiece when the threshold drops by m.
+theorem pairSupply (i j m x y : Nat)
+    (bounds : i ≤ 2 ∧ j ≤ 2) (drop : m = 2 + max i j)
+    (one : i = 2 → x ≥ 3 ∧ y ≥ 3)
+    (two : j = 2 → x ≥ 3 ∧ y ≥ 3) (base : x ≥ 2 ∧ y ≥ 2) :
+    m ≤ 4 ∧ m ≤ x+1 ∧ m ≤ y+1 := by omega
+
+-- Counts from NestedTwo. g = |C|, l = l_X, h = l_Y, y = |U_Y|.
+-- k counts proper collisions in the Y overlap, d and c count
+-- other high members there in D and C respectively.
+structure Counts where
+  g : Nat
+  l : Nat
+  h : Nat
+  r : Nat
+  a : Nat
+  b : Nat
+  A : Nat
+  B : Nat
+  k : Nat
+  d : Nat
+  c : Nat
+  e : Nat
+  δ : Nat
+  ρ : Nat
+  y : Nat
+  low : Nat
+  split : 1+k+d+c = b
+  left : a+1 ≤ l
+  right : b+1 ≤ h
+  base : 3 ≤ g
+  slots : y+g+ρ = A+a+2
+  excess : a+b+δ+3 ≤ r
+  absent : e ≤ k
+
+structure Point (m : Counts) where
+  i : Nat
+  f : Nat
+  u : Nat
+  t : Nat
+  q : Nat
+  N : Nat
+  ε : Nat
+  τ : Nat
+  exception : ε+τ ≤ 1
+  subset : u ≤ t
+  Bbound : m.g+m.l+q+u+m.d+m.k+m.ρ ≤ m.B+2+m.b+m.e+ε
+  forward : N+2*m.c+3*m.k+4*i+m.h+t+m.low ≤ 2*m.g+2*τ+3*q+4*m.a+m.y
+  reverse : 3*m.B+3*f+m.h ≤ N+m.δ+m.b
+
+variable {m : Counts}
+
+-- The unweakened comparison with all exceptional terms retained.
+theorem comparison (p : Point m) :
+    4*p.i+3*p.f+2*m.g+3*m.l+2*m.h+4*m.k+m.d+4*m.ρ+3*p.u+p.t+m.low ≤
+    4*m.a+m.A+m.r+7+m.b+3*m.e+3*p.ε+2*p.τ := by
+  have := p.Bbound
+  have := p.forward
+  have := p.reverse
+  have := m.slots
+  have := m.split
+  have := m.excess
+  omega
+
+theorem orientation (p : Point m) (rep j : Nat)
+    (tag : 2*m.a+m.A+2*j ≤ 4*p.i+2*p.f+rep)
+    (repeated : rep ≤ m.a ∧ 1 ≤ j ∧ j ≤ p.f)
+    (long : m.r = m.l ∨ m.r = m.h) :
+    m.l = m.r ∧ m.h < m.r := by
+  have := comparison p
+  have := p.exception
+  have := m.absent
+  have := m.left
+  have := m.excess
+  have := m.base
+  omega
+
+-- Once J lies in both partner layers one exception is saved.
+def Strong (m : Counts) (Δ : Nat) : Prop :=
+  m.l = m.r ∧ m.e+1 ≤ m.k ∧
+  Δ+2*m.a+7+m.b = 2*m.g+2*m.r+2*m.h+m.k+m.d
+
+theorem cap (p : Point m) (Δ : Nat) (s : Strong m Δ) :
+    4*p.i+3*p.f+Δ+4*m.ρ+3*p.u+p.t+m.low ≤ 2*m.a+m.A := by
+  have := comparison p
+  have := p.exception
+  unfold Strong at s
+  omega
+
+theorem reverseHits (g both xOnly vOnly k lifts : Nat)
+    (critical : k ≤ both+xOnly+1) (rare : both+vOnly ≤ k)
+    (outside : xOnly+12 ≤ 4*g) (copies : 4*lifts ≤ vOnly) :
+    lifts+3 ≤ g := by omega
+
+-- The first tagged point gives lowCredit and thin. A second point
+-- comes from removing the common intersection from the lift family.
+theorem liftContradiction (Δ size nx : Nat) (s : Strong m Δ)
+    (lowCredit : m.low+Δ+4*m.ρ+3 ≤ m.A)
+    (thin : 2*nx+2*Δ ≤ m.a)
+    (count : m.a+m.A+3+m.b ≤ size+2*m.g+m.ρ+m.h+m.low)
+    (abundant : size ≤ 2*(nx+m.g) ∨
+      ∃ p : Point m, 1 ≤ p.f ∧ size ≤ 2*(p.i+p.u+m.k+m.d)) :
+    False := by
+  have := m.base
+  have := m.right
+  have := m.split
+  have := m.excess
+  have strong := s
+  unfold Strong at strong
+  rcases abundant with outside | ⟨p, hf, hp⟩
+  · omega
+  · have := cap p Δ s
+    have := p.subset
+    omega
+
+-- In the extra-hit case, if all Y members in D contained V, a
+-- point of V would give this impossible comparison against w.
+theorem extraHit (m : Counts) (q N : Nat)
+    (slots : m.g+m.r+q ≤ m.B+2+m.b)
+    (forward : N+9 ≤ 3*m.g+3*q+m.y)
+    (reverse : 3*m.A+3*m.B+8 ≤ N+m.δ+3*m.g) : False := by
+  have := m.slots
+  have := m.excess
+  omega
+
+-- The proper high hit Z leaves a block V. Two lifts containing x
+-- agree if they have the same trace and the same bit on V.
+theorem sameLift {α : Type} (a b S V : Row α)
+    (fixed : ∀ z, ¬ S z → ¬ V z → a z ∧ b z)
+    (trace : ∀ z, S z → (a z ↔ b z))
+    (bit : ∀ z, V z → (a z ↔ b z)) : a = b := by
+  funext z
+  apply propext
+  by_cases hs : S z
+  · exact trace z hs
+  by_cases hv : V z
+  · exact bit z hv
+  obtain ⟨ha, hb⟩ := fixed z hs hv
+  exact ⟨fun _ => hb, fun _ => ha⟩
+
+-- In NestedPairs J saves three units, with no absentee penalty.
+theorem pairCap (p : Point m) (Δ : Nat)
+    (long : m.l = m.r) (saved : m.e+1 ≤ m.k)
+    (present : p.ε+p.τ = 0)
+    (value : Δ+2*m.a+4+m.b = 2*m.g+2*m.r+2*m.h+m.k+m.d) :
+    4*p.i+3*p.f+Δ+4*m.ρ+3*p.u+p.t+m.low ≤ 2*m.a+m.A := by
+  have := comparison p
+  omega
+
+-- pairs counts all double fibres of the projection deleting V.
+-- For s in S, the double fibre of Z,H restores at least one hit.
+theorem duplicatePairs (m : Counts) (Δ size n pairs : Nat)
+    (value : Δ+2*m.a+4+m.b = 2*m.g+2*m.r+2*m.h+m.k+m.d)
+    (b3 : 3 ≤ m.b)
+    (credit : m.low+Δ+4*m.ρ+3 ≤ m.A)
+    (thin : 2*n+2*Δ ≤ m.a)
+    (count : m.a+m.A+4+m.b ≤ size+2*m.g+m.ρ+m.h+m.low)
+    (abundance : size+6 ≤ pairs+2*(n+m.g) ∨
+      ∃ i u : Nat, size+2 ≤ 2*(i+u+m.k+m.d)+pairs ∧
+        4*(i+u)+3+Δ+4*m.ρ+m.low ≤ 2*m.a+m.A) :
+    2*m.r+m.h+5+3*m.ρ ≤ pairs+2*m.a+m.k+m.d ∧ 19 ≤ pairs := by
+  have := m.excess
+  have := m.right
+  have := m.base
+  have := m.split
+  rcases abundance with outside | ⟨i,u,h⟩ <;> omega
+
+end NestedChain

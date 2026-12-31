@@ -34,6 +34,8 @@ For [three high collisions with a shared low remainder](../../preprints/Frankl/T
 
 The [unlabelled case](../../preprints/Frankl/LowUnlabelled.md) and [the other location of the low remainder](../../preprints/Frankl/LowMarker.md) remove the shared remainder assumption. With exactly three collisions, **excess two forces all three to be high and nested**. [Lean](MissingLow.lean) checks closure implications, restoration estimates and the numerical contradictions from the counting inputs.
 
+In this [nested case](../../preprints/Frankl/NestedChain.md), a low member of the unlabelled layer must contain the complement of the smallest collision in $H$. If both overlaps contain $L$, a [slack bound](../../preprints/Frankl/NestedTwo.md) and a [forced extra hit](../../preprints/Frankl/NestedThree.md) imply that [at least 19 pairs of lifts](../../preprints/Frankl/NestedPairs.md) coincide after removing one block. [NestedChain.lean](NestedChain.lean) checks selected implications and the numerical bounds given the counts. The existence of the witnesses and the projection argument remain written. The nested case is open.
+
 The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
 ~~~sh
@@ -59,6 +61,7 @@ lean lean/Frankl/Dominance.lean
 lean lean/Frankl/LiftContradiction.lean
 lean lean/Frankl/NoExcessOne.lean
 lean lean/Frankl/MissingLow.lean
+lean lean/Frankl/NestedChain.lean
 lean lean/Frankl/OddTraceCounts.lean
 ~~~
 

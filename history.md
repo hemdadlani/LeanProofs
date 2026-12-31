@@ -4,6 +4,16 @@
 
 Entries follow the date work reached `main` in Pacific time. Each day's section grows as more results merge.
 
+## 30 December 2026
+
+### Frankl’s union-closed sets conjecture
+
+- In the [nested three-collision case](preprints/Frankl/NestedChain.md), excess two forces a low unlabelled member containing $H\setminus R$. A [separate argument](preprints/Frankl/NestedShort.md) restricts an entirely high shorter overlap in one orientation. When both overlaps contain $L$, the [slack bound](preprints/Frankl/NestedTwo.md) forces an [extra high hit](preprints/Frankl/NestedThree.md) and [at least 19 pairs of lifts](preprints/Frankl/NestedPairs.md) that coincide after deleting the block it omits. [Lean](lean/Frankl/NestedChain.lean) checks selected implications and arithmetic under the counting hypotheses. The family constructions are written arguments. The nested case remains open.
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Nine binary digits](preprints/OddGreedy/BinaryAgreement.md) proves a sharp phase-0 agreement threshold and combines it with the bounds at 11 and 13. The [finite check](experiments/OddGreedy/binaryAgreement.cjs) replays four pairs of integer runs attaining all three exponents. [Lean](lean/OddGreedy/BinaryAgreement.lean) checks the pair table and the induction given the loss rules. The lifting and simultaneous sharpness arguments are written. The starting integers may depend on the length.
+
 ## 29 December 2026
 
 ### Frankl’s union-closed sets conjecture
