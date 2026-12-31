@@ -190,11 +190,51 @@ theorem duplicatePairs (m : Counts) (Δ size n pairs : Nat)
     (abundance : size+6 ≤ pairs+2*(n+m.g) ∨
       ∃ i u : Nat, size+2 ≤ 2*(i+u+m.k+m.d)+pairs ∧
         4*(i+u)+3+Δ+4*m.ρ+m.low ≤ 2*m.a+m.A) :
-    2*m.r+m.h+5+3*m.ρ ≤ pairs+2*m.a+m.k+m.d ∧ 19 ≤ pairs := by
+    2*m.r+m.h+5+3*m.ρ ≤ pairs+2*m.a+m.k+m.d ∧
+      2*m.b+13 ≤ pairs ∧ 19 ≤ pairs := by
   have := m.excess
   have := m.right
   have := m.base
   have := m.split
   rcases abundance with outside | ⟨i,u,h⟩ <;> omega
+
+-- If all the low members of Y hit v, every high member of Y
+-- outside the overlap missing v must be in the trim.
+theorem lowWitness (m : Counts) (q N trimmed : Nat)
+    (low : m.r ≤ m.A+m.a)
+    (limit : trimmed+m.a+m.b+m.δ+3 ≤ m.r)
+    (slots : m.g+m.r+q ≤ m.B+2+m.b+trimmed)
+    (forward : N+9 ≤ 3*m.g+3*q+m.y+trimmed+m.b)
+    (reverse : 3*m.A+3*m.B ≤ N+m.δ+1) : False := by
+  have := m.slots
+  omega
+
+-- The two low witnesses are in D and respectively in Y and U_Y.
+-- Their join with a low D member lies in the low overlap.
+theorem lowForcesBlock {α : Type} (x v : α) (a b t : Row α)
+    (missA : ¬ a v) (missB : ¬ b v)
+    (onlyLowHit : join (join a b) t x → join (join a b) t v)
+    (hit : t x) : t v := by
+  have hv := onlyLowHit (.inr hit)
+  exact Or.resolve_left hv (fun h => h.elim missA missB)
+
+-- Every surviving subrow of the chosen row omits a fixed point.
+theorem noRegeneration {α : Type} (x : α) (T a b : Row α)
+    (hit : T x)
+    (missA : (∀ z, a z → T z) → ¬ a x)
+    (missB : (∀ z, b z → T z) → ¬ b x) : join a b ≠ T := by
+  intro eq
+  have ha : ∀ z, a z → T z := fun z hz => by rw [← eq]; exact .inl hz
+  have hb : ∀ z, b z → T z := fun z hz => by rw [← eq]; exact .inr hz
+  rw [← eq] at hit
+  exact hit.elim (missA ha) (missB hb)
+
+-- Two deletions and single-marker balancing. The loss on W covers
+-- excess two, and the slack and losses on L cover the threshold drop.
+theorem lastDeletion (i j d w slack hits : Nat)
+    (singles : i ≤ 2 ∧ j ≤ 2) (drop : d = 2 + max i j)
+    (onW : 4+i+j ≤ w)
+    (onL : 4 ≤ slack ∨ (3 ≤ slack ∧ 2 ≤ hits)) :
+    d ≤ 4 ∧ d+2 ≤ w ∧ d ≤ slack+hits := by omega
 
 end NestedChain

@@ -144,5 +144,5 @@ using $h\le b-1$. This proves the theorem. $\square$
 [Lean](../../lean/Frankl/NestedChain.lean) checks the numerical
 bound from the counting inequalities and the two abundance cases.
 The choice of the two witnesses and the projection argument are
-written proofs. The estimate gives no upper bound on the number
-of pairs, so it does not exclude the nested case.
+written proofs. The [final deletion](NestedEnd.md) uses the stronger
+bound $\lambda\ge2b+13$ to find a lift outside $Y$ that misses $V$.

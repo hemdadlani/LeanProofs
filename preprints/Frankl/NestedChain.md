@@ -133,12 +133,16 @@ $H\setminus R$ as claimed. $\square$
 
 ## Remaining cases
 
-* If both overlaps contain $L$, the [slack restriction](NestedTwo.md)
-  and [extra hit](NestedThree.md) force
-  [at least 19 pairs of lifts](NestedPairs.md). This includes the case
-  $L\in D$ when both overlaps contain low members.
-* If $L\notin D$ and both overlaps have low members, the theorem
-  above controls the side containing a low member of $D$.
+If both overlaps contain $L$, the [slack restriction](NestedTwo.md)
+and [extra hit](NestedThree.md) force
+[at least 19 pairs of lifts](NestedPairs.md). These pairs enable
+[a final deletion](NestedEnd.md) that excludes excess two. This
+includes the case $L\in D$ when both overlaps contain low members.
+There are two possibilities left at excess two.
+
+* If both overlaps have low members, then $L\notin D$ and at
+  least one overlap lacks $L$. The theorem above controls the
+  side containing a low member of $D$.
 * If one overlap is entirely high, it is the shorter one. The
   [shorter overlap argument](NestedShort.md) treats one orientation.
 

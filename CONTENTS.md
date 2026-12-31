@@ -76,7 +76,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Three high collisions with a shared low remainder](preprints/Frankl/ThreeHighLifts.md) | Excludes excess two for incomparable proper collisions when both overlaps contain the smaller double-marker remainder. | [Lean structural lemmas and arithmetic](lean/Frankl/LiftContradiction.lean) |
 | [Excess two forces a chain](preprints/Frankl/LowMarker.md) · [Unlabelled case](preprints/Frankl/LowUnlabelled.md) | Removes the shared remainder assumption for incomparable collisions at every overlap size. | [Lean closure and counting lemmas](lean/Frankl/MissingLow.lean) |
 | [Nested chain](preprints/Frankl/NestedChain.md) · [Entirely high shorter overlap](preprints/Frankl/NestedShort.md) | Locates a low member containing the complement of the smallest collision and restricts the shorter overlap in one orientation. | [Lean implications](lean/Frankl/NestedChain.lean) |
-| [Slack two](preprints/Frankl/NestedTwo.md) · [Forced extra hit](preprints/Frankl/NestedThree.md) · [Pairs of lifts](preprints/Frankl/NestedPairs.md) | When both overlaps contain the shared low remainder, excess two forces at least 19 pairs that coincide after a block is removed. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
+| [Slack two](preprints/Frankl/NestedTwo.md) · [Forced extra hit](preprints/Frankl/NestedThree.md) · [Pairs of lifts](preprints/Frankl/NestedPairs.md) · [Final deletion](preprints/Frankl/NestedEnd.md) | Excludes excess two at every overlap size when both overlaps contain the low remainder of the double-marker layer. | [Lean implications and arithmetic](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 
