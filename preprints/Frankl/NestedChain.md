@@ -131,6 +131,32 @@ It follows that some member of $X$ misses a point of $M$. That
 point is common to $Y$, so every member of $Y\cap D$ contains
 $H\setminus R$ as claimed. $\square$
 
+## A size bound when both overlaps have low members
+
+**Corollary.** At excess two, if both overlaps have low members,
+then $|R\cap L|\ge3$.
+
+Indeed [the shared remainder exclusion](NestedEnd.md) gives
+$L\notin D$. In the orientation above, $L$ belongs to the $X$
+overlap, so it cannot belong to $Y$ since its $C$ copy would put
+it in the other overlap too.
+
+All $A=l_X-a$ low members of $X$ lie in $C\setminus D$. If $X$
+is trimmed, its trim is entirely high, so $s(I)=r-l_X$. Otherwise
+$l_X=r$. In either case the excess formula gives $A\ge b+3$.
+Since $X\cap Y\subseteq\lbrace L,H\rbrace$, none of these $A$
+members lies in $Y$. Thus
+
+```math
+|Y\cap D|\ge |Y|-(\gamma-3-A)\ge u_X+A+1
+\ge a+2b+7\ge10.
+```
+
+Every member counted here contains $H\setminus R$. Within each
+of the high and low parts it is therefore determined by its trace
+on $R\cap L$, since its membership on $W$ is fixed. Two points
+would allow at most eight members in total. $\square$
+
 ## Remaining cases
 
 If both overlaps contain $L$, the [slack restriction](NestedTwo.md)
