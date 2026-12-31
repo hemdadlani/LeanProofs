@@ -242,7 +242,8 @@ and [extra hit](NestedThree.md) force
 includes the case $L\in D$ when both overlaps contain low members.
 There are two possibilities left at excess two.
 
-* If both overlaps have low members, then $L\notin D$ and at
+* If both overlaps have low members, [excluding a single common point](OneCommon.md)
+  strengthens the bound to $|R\cap L|\ge6$. Then $L\notin D$ and at
   least one overlap lacks $L$. The theorem above controls the
   side containing a low member of $D$.
 * If one overlap is entirely high, it is the shorter one. The

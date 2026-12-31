@@ -8,9 +8,15 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Excluding a single common point](preprints/Frankl/OneCommon.md) forces at least two common points on the $Y$ side at every overlap size when both overlaps have low members at excess two. Together with four omitted points this gives $|R\cap L|\ge6$. [Lean](lean/Frankl/NestedChain.lean) checks three numerical steps. The deletions and frequency counts are written arguments.
+
 - A [frequency comparison](preprints/Frankl/NestedChain.md#when-the-high-overlap-member-is-unique) shows that if the $Y$ overlap has only one high member, at least two points of $R\cap L$ are common to $Y$. This written refinement excludes that branch whenever only one point is common, including the five-point case.
 
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
+
+### Odd greedy Egyptian fractions · Erdős #282
+
+- [Repeated observations](preprints/OddGreedy/Matching.md) bounds the phase-5 entries for a fixed word of three simultaneous observations per block by four residue classes. The written proof gives a height bound for five occurrences on an increasing tail.
 
 ## 30 December 2026
 
