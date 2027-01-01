@@ -382,4 +382,21 @@ theorem eraseDelete (u v n m : Nat)
     1+max u v ≤ 2 ∧ (1+max u v)+1 ≤ 2+u+v ∧
       m+(1+max u v) ≤ 1+2*n+2 := by omega
 
+-- SevenLosses.md. A shortage of trim images leaves precisely one
+-- further X deletion after restoring the entire shorter layer.
+theorem sevenShortage (n i j allY d : Nat)
+    (sizes : 1 ≤ i ∧ n ≤ 6 ∧ 4 ≤ d ∧ allY ≤ n)
+    (images : allY ≤ d+j) (short : d+j-allY < j-i) :
+    n = 6 ∧ i = 1 ∧ d = 4 ∧ allY = 6 ∧ allY-d = i+1 := by omega
+
+-- If all fibres of size at least two contain q, all erasure
+-- losses hit q. The second alternative counts before trimming.
+theorem sevenOmitted (n i j m : Nat)
+    (cost : (4 ≤ n ∧ 1 ≤ i ∧ 1 ≤ j ∧ m = n+max i j) ∨
+      (n = 6 ∧ i = 1 ∧ j = 6 ∧ m = 12)) :
+    m+6 ≤ 1+2*n+i+j := by omega
+
+theorem threeAfterErasure (u v : Nat) (singles : u ≤ 3 ∧ v ≤ 3) :
+    3+max u v ≤ 6 ∧ (3+max u v)+3 ≤ 6+u+v := by omega
+
 end NestedChain

@@ -149,3 +149,7 @@ stated padding.
 This written argument uses an external approximation theorem.
 It gives no contradiction to infinite continuation and has no
 Lean formalization.
+
+[Counting all pairs](ReturnPairs.md) allows both positions to
+move. An elementary argument works for every positive power
+at the cost of an iterated logarithm in the number of positions.

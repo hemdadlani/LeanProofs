@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- In the three-collision, excess-two case, [three deletions after erasure](preprints/Frankl/SevenLosses.md) force at least five losses in $P$ and at least eight across $P$ and $\widehat X$. [Lean](lean/Frankl/NestedChain.lean) checks the exceptional shortage, slack and final arithmetic. The choices of remainders and closure arguments are written.
+
 - With three collisions and excess two, [trim replacement](preprints/Frankl/TrimMisses.md) allows a trim entirely inside $J$. [Erasing the high block](preprints/Frankl/EraseHigh.md) forces at least four losses in $P$ and at least seven across $P$ and the longer projected side. [Lean](lean/Frankl/NestedChain.lean) checks the downset swap, two implications about erasure and numerical bounds. The existence and counting arguments are written.
 
 - [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) forces every member of $X$ to contain $H\setminus J$ at excess two with three collisions. The [shorter overlap restrictions](preprints/Frankl/NestedShort.md) therefore apply to every remaining case. [Lean](lean/Frankl/NestedChain.lean) checks the supply, restoration and frequency inequalities. The structural proof is written.
@@ -23,6 +25,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- [Counting all pairs](preprints/OddGreedy/ReturnPairs.md) bounds the sums of every positive power of the normalized match lengths and of the normalized logarithms of the parts of differences supported on $2,11,13$ by $O_q(1+\log^* N)$. [Lean](lean/OddGreedy/ReturnPairs.lean) checks the first mismatch and common endpoint arguments for words, including finite boundaries. The counting and recurrence arguments are written.
 
 - [Long returns at varying gaps](preprints/OddGreedy/MovingGap.md) bounds the number of later matches from a fixed position relative to the later integer's digit length. The normalized lengths have uniformly bounded sums of powers for every exponent above $1/4$. This written argument uses Gross's quantitative Roth theorem and has no Lean formalization.
 
