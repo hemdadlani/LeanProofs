@@ -119,3 +119,5 @@ and checks the final drop and hit counts. The fibre argument,
 frequency estimates and exclusion are written proofs.
 The criterion does not cover arbitrary
 configurations where every point has several losses.
+See [five base losses](FiveLosses.md) for the restrictions on
+the remaining cases with $n=5$.

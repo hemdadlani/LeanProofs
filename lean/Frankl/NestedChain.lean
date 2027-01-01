@@ -413,4 +413,12 @@ theorem deleteHitSegment {α : Type} (P I : Row α → Prop) (p : α)
 theorem variableDrop (s u v : Nat) (copies : u ≤ s ∧ v ≤ s) :
     s+max u v ≤ 2*s ∧ (s+max u v)+(s+min u v) = 2*s+u+v := by omega
 
+-- A point of M with small slack forces enough proper D members
+-- meeting M when the longer single has i-1 pairs missing the point.
+theorem fiveSupply (i g D c ux uy r t : Nat)
+    (range : 4 ≤ i ∧ i ≤ 5)
+    (size : t ≤ D ∧ c+ux+uy ≤ t+2 ∧ 6 ≤ r ∧ r+2*(i-1) ≤ ux)
+    (count : D+c+t+2*(i-1)+2 ≤
+      2*(g+c)+t+(g+2+uy)+6) : i ≤ g := by omega
+
 end NestedChain

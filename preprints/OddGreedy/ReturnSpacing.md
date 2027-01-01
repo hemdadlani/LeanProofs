@@ -84,3 +84,5 @@ segments remain possible under these estimates.
 comparison after shifting. The cutoff and separation estimates
 are written arguments and depend on the fixed-gap result, which
 uses the $p$-adic Subspace Theorem.
+For a bound on the number of exceptional values at each gap,
+see [returns at a single prime](LocalSpacing.md).

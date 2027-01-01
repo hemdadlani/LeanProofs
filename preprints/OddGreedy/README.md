@@ -19,6 +19,7 @@ We can choose a different starting denominator for each requested number of repe
 - [Long returns at varying gaps](MovingGap.md) bounds how often a fixed position can match a later position for a substantial fraction of the later integer's digit length.
 - [Long returns across all pairs](ReturnPairs.md) allows both positions to move. Every positive power sum of normalized match lengths grows at most as an iterated logarithm.
 - [Separated segments](ReturnSpacing.md) shows that sufficiently late long matches near one another must all have the same gap.
+- [Returns at a single prime](LocalSpacing.md) counts exceptional values at a fixed gap across all starting integers beyond an initial range of positions. It also separates long returns for each prime.
 
 - [Return ratios at every lag](ReturnRatios.md) shows that for an infinite run the normalized ratio must come arbitrarily close to one from above for each fixed lag. After failure, every sufficiently late eight-step window has a small ratio at every lag.
 - [Fixed starts](FixedStarts.md) shows that every passing prefix has deeper descendants whose own representatives stay unchanged for arbitrarily long finite runs. The original representative may fail immediately. For example, $G_0(2)=2288$ but $G_1(2)=1$. [Fourier decay at 11](Fourier11.md) strengthens the delay bound and lets us prescribe a residue class for the starting integer.
