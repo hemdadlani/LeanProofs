@@ -124,3 +124,5 @@ from the valuation triangle inequalities and the integer gap given
 the divisibility. The branch, approximation and counting arguments
 are written. They do not force the three primes to have the same
 segments or rule out infinite continuation.
+See [simultaneous returns](JointReturns.md) for a sharp estimate
+of the least start under several fixed divisibility constraints.

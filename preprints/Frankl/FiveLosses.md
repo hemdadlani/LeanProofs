@@ -126,5 +126,5 @@ impossible. $\square$
 
 [Lean](../../lean/Frankl/NestedChain.lean) checks the bound on $g$
 from the size and frequency inequalities. The set constructions
-and frequency comparisons are written. Both remaining cases
-$(5,4)$ and $(5,5)$ are open.
+and frequency comparisons are written. The
+[shape of five losses](TwoPairs.md) excludes both remaining cases.
