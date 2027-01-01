@@ -185,3 +185,5 @@ The entries grow without bound by the normalized recurrence.
 Bounded lengths give zero in the limit, and $h$ is arbitrary.
 This written result leaves unbounded gaps and infinite
 continuation open. It has no Lean formalization.
+The [varying-gap estimate](MovingGap.md) counts exceptional
+returns from one position across all later gaps.

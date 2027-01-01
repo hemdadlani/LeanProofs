@@ -322,4 +322,64 @@ theorem shortComparison (a b r s δ g i f B q u ε τ N rev : Nat)
     (forward : N+4*i ≤ 2*g+2*τ+3*q+4*a+u) (partner : u+1 ≤ g) :
     N+δ+a+3+2*δ+3*s ≤ rev ∧ N+δ < rev := by omega
 
+-- TrimMisses.md. Swap a maximal trimmed member for a minimal
+-- survivor that does not contain it, in the same difference family.
+def below {α : Type} (A B : Row α) : Prop := ∀ v, A v → B v
+
+theorem swapTrim {α : Type} (D I : Row α → Prop) (S T : Row α)
+    (down : ∀ A B, D A → I B → below A B → I A)
+    (maximal : ∀ B, I B → below S B → B = S)
+    (minimal : ∀ A, D A → ¬ I A → below A T → A = T)
+    (separate : ¬ below S T)
+    (A B : Row α) (mem : D A) (sub : below A B)
+    (keep : (I B ∧ B ≠ S) ∨ B = T) :
+    (I A ∧ A ≠ S) ∨ A = T := by
+  rcases keep with ⟨hb, ne⟩ | rfl
+  · exact .inl ⟨down A B mem hb sub, fun eq => ne (maximal B hb (eq ▸ sub))⟩
+  · by_cases ha : I A
+    · exact .inl ⟨ha, fun eq => separate (eq ▸ sub)⟩
+    · exact .inr (minimal A mem ha sub)
+
+-- EraseHigh.md. Joining a low member preserves the distinction
+-- between two remainders that differ at a point of W.
+theorem preserveFibre {α : Type} (A B S : Row α) (w : α)
+    (ha : A w) (hb : ¬ B w) (low : ¬ S w) :
+    join A S ≠ join B S := by
+  intro eq
+  have hit : join A S w := .inl ha
+  rw [eq] at hit
+  exact hit.elim hb low
+
+-- A singleton fibre at V reflects inclusion below V by taking a union.
+def eraseBlock {α : Type} (W A : Row α) : Row α :=
+  fun x => A x ∧ ¬ W x
+
+theorem eraseReflect {α : Type} (W V T : Row α)
+    (unique : eraseBlock W (join V T) = eraseBlock W V → join V T = V)
+    (sub : below (eraseBlock W T) V) : below T V := by
+  have eq : eraseBlock W (join V T) = eraseBlock W V := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h, miss⟩
+      exact ⟨h.elim id (fun t => sub x ⟨t, miss⟩), miss⟩
+    · rintro ⟨h, miss⟩
+      exact ⟨.inl h, miss⟩
+  intro x hx
+  have hit : join V T x := .inr hx
+  rw [unique eq] at hit
+  exact hit
+
+-- Counts before the last deletion. For a point missed by X, either
+-- the ordinary bound suffices up to one hit or all base losses hit it.
+theorem eraseSlack (n i j d f m : Nat)
+    (loss : 1 ≤ i ∧ i ≤ n ∧ j ≤ n) (drop : n+i ≤ 6)
+    (cost : m = n + max i j) (trim : 4 ≤ d) (tops : 2 ≤ f) :
+    n ≤ d+i ∧ m ≤ 2*n ∧ (i = 1 ∧ f < 6 ∨ m ≤ f+6) := by omega
+
+theorem eraseDelete (u v n m : Nat)
+    (singles : u ≤ 1 ∧ v ≤ 1) (cost : m ≤ 2*n) :
+    1+max u v ≤ 2 ∧ (1+max u v)+1 ≤ 2+u+v ∧
+      m+(1+max u v) ≤ 1+2*n+2 := by omega
+
 end NestedChain

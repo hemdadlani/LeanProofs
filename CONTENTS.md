@@ -47,6 +47,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Repeated observations](preprints/OddGreedy/Matching.md) | Bounds occurrences of the same observations below a given phase-5 entry size. | Written proof |
 | [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) | Gives a spacing bound and a congruence for repeated observations in one zero-defect run. | [Modular check](experiments/OddGreedy/exactMatching.cjs) |
 | [Least start at a fixed gap](preprints/OddGreedy/FixedGap.md) | Determines the exponential growth rate of the least start for matching words, including matches of prescribed least period. | [Construction and replay](experiments/OddGreedy/fixedGap.cjs) |
+| [Long returns at varying gaps](preprints/OddGreedy/MovingGap.md) | Bounds the number of later matches from one position whose lengths exceed a fixed fraction of the logarithm of the later value. | Written proof using quantitative Roth |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -84,6 +85,8 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [A common partner and three hits](preprints/Frankl/CommonPartner.md) | Forces at least three common points and a critical point with exactly three hits on the longer side in the same setting. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [Trimming the high members](preprints/Frankl/TrimHigh.md) | With exactly three collisions, excess two forces the shorter overlap to be entirely high. | [Lean closure and counting lemmas](lean/Frankl/NestedChain.lean) |
 | [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) | Every member of the longer side must then contain the complement of the middle collision in the top remainder. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
+| [A trim inside the middle collision](preprints/Frankl/TrimMisses.md) | At most one trim member can escape the middle collision, and it can be replaced without changing the excess. | [Lean downset lemma](lean/Frankl/NestedChain.lean) |
+| [Erasing the high block](preprints/Frankl/EraseHigh.md) | Forces at least four losses in the top layer and at least seven across that layer and the longer projected side. | [Lean implications](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 
