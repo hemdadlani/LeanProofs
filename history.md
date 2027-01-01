@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [Variable deletion](preprints/Frankl/VariableDeletion.md) gives a criterion for any number of losses when a point has only one base loss. In the three-collision, excess-two setting it rules out $(n,i)=(5,3)$ by applying the same idea to the longer side. [Lean](lean/Frankl/NestedChain.lean) checks nonregeneration and the final arithmetic. The fibre and frequency arguments are written.
+
 - In the three-collision, excess-two case, [three deletions after erasure](preprints/Frankl/SevenLosses.md) force at least five losses in $P$ and at least eight across $P$ and $\widehat X$. [Lean](lean/Frankl/NestedChain.lean) checks the exceptional shortage, slack and final arithmetic. The choices of remainders and closure arguments are written.
 
 - With three collisions and excess two, [trim replacement](preprints/Frankl/TrimMisses.md) allows a trim entirely inside $J$. [Erasing the high block](preprints/Frankl/EraseHigh.md) forces at least four losses in $P$ and at least seven across $P$ and the longer projected side. [Lean](lean/Frankl/NestedChain.lean) checks the downset swap, two implications about erasure and numerical bounds. The existence and counting arguments are written.
@@ -25,6 +27,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- [Separated segments](preprints/OddGreedy/ReturnSpacing.md) shows that, for a fixed positive threshold, sufficiently late large matches are unique at each later position and nearby ones are consecutive shifts. [Lean](lean/OddGreedy/ReturnPairs.lean) checks the alignment of the earlier copies. The proof of separation uses the written fixed-gap estimate and gives no explicit cutoff.
 
 - [Counting all pairs](preprints/OddGreedy/ReturnPairs.md) bounds the sums of every positive power of the normalized match lengths and of the normalized logarithms of the parts of differences supported on $2,11,13$ by $O_q(1+\log^* N)$. [Lean](lean/OddGreedy/ReturnPairs.lean) checks the first mismatch and common endpoint arguments for words, including finite boundaries. The counting and recurrence arguments are written.
 

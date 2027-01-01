@@ -399,4 +399,18 @@ theorem sevenOmitted (n i j m : Nat)
 theorem threeAfterErasure (u v : Nat) (singles : u ≤ 3 ∧ v ≤ 3) :
     3+max u v ≤ 6 ∧ (3+max u v)+3 ≤ 6+u+v := by omega
 
+-- An initial segment among the remainders hitting p cannot be regenerated.
+theorem deleteHitSegment {α : Type} (P I : Row α → Prop) (p : α)
+    (hit : ∀ V, I V → V p)
+    (down : ∀ S V, P S → S p → I V → below S V → I S)
+    (A B : Row α) (ha : P A) (hb : P B) (ka : ¬ I A) (kb : ¬ I B) :
+    ¬ I (join A B) := by
+  intro del
+  rcases hit _ del with h | h
+  · exact ka (down A _ ha h del (fun _ h' => .inl h'))
+  · exact kb (down B _ hb h del (fun _ h' => .inr h'))
+
+theorem variableDrop (s u v : Nat) (copies : u ≤ s ∧ v ≤ s) :
+    s+max u v ≤ 2*s ∧ (s+max u v)+(s+min u v) = 2*s+u+v := by omega
+
 end NestedChain

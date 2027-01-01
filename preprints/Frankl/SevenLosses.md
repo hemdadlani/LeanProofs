@@ -196,4 +196,5 @@ $\square$
 [Lean](../../lean/Frankl/NestedChain.lean) checks the shortage
 calculation, slack for omitted points and the final drop and hit
 counts. The erasure, choice of three remainders and closure
-arguments are written proofs. The case $n\ge5$ remains open.
+arguments are written proofs. [Variable deletion](VariableDeletion.md)
+also excludes $(n,i)=(5,3)$. The general case remains open.

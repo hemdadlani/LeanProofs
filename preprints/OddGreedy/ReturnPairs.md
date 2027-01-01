@@ -129,3 +129,5 @@ comparison of two matches at a common endpoint. The estimates,
 growth argument and application to the recurrence are written
 proofs. The bound permits infinitely many isolated large pairs
 and leaves infinite continuation open.
+For triple words, [separation of long matches](ReturnSpacing.md)
+also determines the shape of each group of nearby large pairs.
