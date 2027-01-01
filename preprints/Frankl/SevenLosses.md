@@ -36,20 +36,20 @@ There are at least five low members of the longer overlap and at
 least four low trim members. No nonempty subset of $W$ lies in $P$,
 since adjoining it to those five low members would give $i\ge5$.
 
-Put $j=e(\widehat Y)$ and $j_*=e(Y\cup U_Y)$, so
-$1\le j\le j_*\le n$. Erasing $W$ in $G$ loses $n$ copies in
+Put $j=e(\widehat Y)$ and $j_0=e(Y\cup U_Y)$, so
+$1\le j\le j_0\le n$. Erasing $W$ in $G$ loses $n$ copies in
 each base layer and $i,j$ in the singles. When $j\le i$ delete
 $i-j$ successive minimal projected $Y$ singles. When $j>i$,
 restore $j-i$ images from the trim if available. There are exactly
-$d+j-j_*$ distinct images available outside $\pi\widehat Y$.
+$d+j-j_0$ distinct images available outside $\pi\widehat Y$.
 They form a downset in the untrimmed image by closure of
 $\pi\widehat Y$ under adjoining $\pi P$, so restoring successive
 maxima preserves closure.
 
-The only shortage is $n=6$, $i=1$, $d=4$, $j_*=6$. In this
+The only shortage is $n=6$, $i=1$, $d=4$, $j_0=6$. In this
 case keep the entire projected untrimmed $Y$ layer and delete
 one minimal projected $X$ single. Indeed the full $Y$ layer has
-lost $j_*-d=2$ singles relative to $G$.
+lost $j_0-d=2$ singles relative to $G$.
 
 Write $h$ for the threshold drop from $G$. It is $n+i$ normally,
 and eight in the shortage case. In each case both markers lose
@@ -66,7 +66,7 @@ is in addition to identifying $L,H$. Each extra loss costs at
 least two hits in the base layers. If $i=n$ or $j=n$ it costs
 at least three hits overall, since equality of the loss counts
 places every nonsingleton fibre entirely in the corresponding
-single layer. In the shortage case this also holds with $j_*=n$
+single layer. In the shortage case this also holds with $j_0=n$
 when counting directly from the untrimmed layer.
 
 We show that **every point exceeding the new threshold has excess
@@ -131,7 +131,7 @@ of $G$. Outside the shortage case its net slack is at least
 ```
 
 In the shortage case use
-$2n+i+j_*$ instead, counting from the full untrimmed layer and
+$2n+i+j_0$ instead, counting from the full untrimmed layer and
 charging all four trim hits in $m=12$. This gives slack at least
 $1+12+1+6-12=8$.
 
