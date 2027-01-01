@@ -48,4 +48,16 @@ theorem commonEndpoint {r : Nat} (m : Match w live i j t)
     exact False.elim (pair.stop g.1 (g.2.2.symm.trans h.2.2))
   · omega
 
+-- Shift the first pair to put its later copy at the second endpoint.
+theorem alignEarlier (m : Match w live i j t)
+    (n : Match w live i' j' t') (d : Nat) (pos : j+d = j')
+    (k : Nat) (hk : k < min (t-d) t') :
+    live (i+d+k) ∧ live (i'+k) ∧ w (i+d+k) = w (i'+k) := by
+  have a := m.agree (d+k) (by omega)
+  have b := n.agree k (by omega)
+  rw [Nat.add_assoc i d k]
+  have same : j+(d+k) = j'+k := by omega
+  rw [same] at a
+  exact ⟨a.1, b.1, a.2.2.symm.trans b.2.2⟩
+
 end ReturnPairs
