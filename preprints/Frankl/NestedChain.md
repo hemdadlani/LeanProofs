@@ -255,7 +255,7 @@ remaining case. In particular, $J$ belongs to the shorter overlap.
 The [trim replacement](TrimMisses.md) shows that at most one
 trim member meets $M$ and that we can choose a trim avoiding
 $M$ altogether. [Erasing the high block](EraseHigh.md) also
-forces at least three losses in $P$.
+forces at least four losses in $P$.
 
 These are necessary conditions. Neither the nested case nor the
 general conjecture is resolved here.

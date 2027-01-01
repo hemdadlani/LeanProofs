@@ -8,7 +8,7 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
-- With three collisions and excess two, [trim replacement](preprints/Frankl/TrimMisses.md) allows a trim entirely inside $J$. [Erasing the high block](preprints/Frankl/EraseHigh.md) forces at least three losses in $P$ and identifies the extra pairs at equality. [Lean](lean/Frankl/NestedChain.lean) checks the downset swap, a distinction between remainders and a slack calculation. The existence and counting arguments are written.
+- With three collisions and excess two, [trim replacement](preprints/Frankl/TrimMisses.md) allows a trim entirely inside $J$. [Erasing the high block](preprints/Frankl/EraseHigh.md) forces at least four losses in $P$ and at least seven across $P$ and the longer projected side. [Lean](lean/Frankl/NestedChain.lean) checks the downset swap, two implications about erasure and numerical bounds. The existence and counting arguments are written.
 
 - [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) forces every member of $X$ to contain $H\setminus J$ at excess two with three collisions. The [shorter overlap restrictions](preprints/Frankl/NestedShort.md) therefore apply to every remaining case. [Lean](lean/Frankl/NestedChain.lean) checks the supply, restoration and frequency inequalities. The structural proof is written.
 

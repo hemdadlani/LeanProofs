@@ -86,7 +86,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Trimming the high members](preprints/Frankl/TrimHigh.md) | With exactly three collisions, excess two forces the shorter overlap to be entirely high. | [Lean closure and counting lemmas](lean/Frankl/NestedChain.lean) |
 | [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) | Every member of the longer side must then contain the complement of the middle collision in the top remainder. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [A trim inside the middle collision](preprints/Frankl/TrimMisses.md) | At most one trim member can escape the middle collision, and it can be replaced without changing the excess. | [Lean downset lemma](lean/Frankl/NestedChain.lean) |
-| [Erasing the high block](preprints/Frankl/EraseHigh.md) | Forces at least three losses in the top layer and restricts the pairs when there are exactly three. | [Lean implications](lean/Frankl/NestedChain.lean) |
+| [Erasing the high block](preprints/Frankl/EraseHigh.md) | Forces at least four losses in the top layer and at least seven across that layer and the longer projected side. | [Lean implications](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 

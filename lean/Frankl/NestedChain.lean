@@ -350,12 +350,36 @@ theorem preserveFibre {α : Type} (A B S : Row α) (w : α)
   rw [eq] at hit
   exact hit.elim hb low
 
--- Minimum slack plus hits lost at L,H, less restored images.
-theorem eraseSlack (n i j j₀ credit : Nat)
-    (loss : 1 ≤ i ∧ i ≤ n ∧ j ≤ n)
-    (cost : (j₀+1 ≤ j ∧ 6 ≤ credit+(j₀-i)) ∨
-      (j₀ ≤ j ∧ 7 ≤ credit+(j₀-i))) (short : credit < n+i)
-    (cases : n+i ≤ 5 ∨ (n = 3 ∧ i = 3)) :
-    n = 4 ∧ i = 1 ∧ j = 4 ∧ credit = 4 := by omega
+-- A singleton fibre at V reflects inclusion below V by taking a union.
+def eraseBlock {α : Type} (W A : Row α) : Row α :=
+  fun x => A x ∧ ¬ W x
+
+theorem eraseReflect {α : Type} (W V T : Row α)
+    (unique : eraseBlock W (join V T) = eraseBlock W V → join V T = V)
+    (sub : below (eraseBlock W T) V) : below T V := by
+  have eq : eraseBlock W (join V T) = eraseBlock W V := by
+    funext x
+    apply propext
+    constructor
+    · rintro ⟨h, miss⟩
+      exact ⟨h.elim id (fun t => sub x ⟨t, miss⟩), miss⟩
+    · rintro ⟨h, miss⟩
+      exact ⟨.inl h, miss⟩
+  intro x hx
+  have hit : join V T x := .inr hx
+  rw [unique eq] at hit
+  exact hit
+
+-- Counts before the last deletion. For a point missed by X, either
+-- the ordinary bound suffices up to one hit or all base losses hit it.
+theorem eraseSlack (n i j d f m : Nat)
+    (loss : 1 ≤ i ∧ i ≤ n ∧ j ≤ n) (drop : n+i ≤ 6)
+    (cost : m = n + max i j) (trim : 4 ≤ d) (tops : 2 ≤ f) :
+    n ≤ d+i ∧ m ≤ 2*n ∧ (i = 1 ∧ f < 6 ∨ m ≤ f+6) := by omega
+
+theorem eraseDelete (u v n m : Nat)
+    (singles : u ≤ 1 ∧ v ≤ 1) (cost : m ≤ 2*n) :
+    1+max u v ≤ 2 ∧ (1+max u v)+1 ≤ 2+u+v ∧
+      m+(1+max u v) ≤ 1+2*n+2 := by omega
 
 end NestedChain
