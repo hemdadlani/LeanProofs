@@ -322,4 +322,40 @@ theorem shortComparison (a b r s δ g i f B q u ε τ N rev : Nat)
     (forward : N+4*i ≤ 2*g+2*τ+3*q+4*a+u) (partner : u+1 ≤ g) :
     N+δ+a+3+2*δ+3*s ≤ rev ∧ N+δ < rev := by omega
 
+-- TrimMisses.md. Swap a maximal trimmed member for a minimal
+-- survivor that does not contain it, in the same difference family.
+def below {α : Type} (A B : Row α) : Prop := ∀ v, A v → B v
+
+theorem swapTrim {α : Type} (D I : Row α → Prop) (S T : Row α)
+    (down : ∀ A B, D A → I B → below A B → I A)
+    (maximal : ∀ B, I B → below S B → B = S)
+    (minimal : ∀ A, D A → ¬ I A → below A T → A = T)
+    (separate : ¬ below S T)
+    (A B : Row α) (mem : D A) (sub : below A B)
+    (keep : (I B ∧ B ≠ S) ∨ B = T) :
+    (I A ∧ A ≠ S) ∨ A = T := by
+  rcases keep with ⟨hb, ne⟩ | rfl
+  · exact .inl ⟨down A B mem hb sub, fun eq => ne (maximal B hb (eq ▸ sub))⟩
+  · by_cases ha : I A
+    · exact .inl ⟨ha, fun eq => separate (eq ▸ sub)⟩
+    · exact .inr (minimal A mem ha sub)
+
+-- EraseHigh.md. Joining a low member preserves the distinction
+-- between two remainders that differ at a point of W.
+theorem preserveFibre {α : Type} (A B S : Row α) (w : α)
+    (ha : A w) (hb : ¬ B w) (low : ¬ S w) :
+    join A S ≠ join B S := by
+  intro eq
+  have hit : join A S w := .inl ha
+  rw [eq] at hit
+  exact hit.elim hb low
+
+-- Minimum slack plus hits lost at L,H, less restored images.
+theorem eraseSlack (n i j j₀ credit : Nat)
+    (loss : 1 ≤ i ∧ i ≤ n ∧ j ≤ n)
+    (cost : (j₀+1 ≤ j ∧ 6 ≤ credit+(j₀-i)) ∨
+      (j₀ ≤ j ∧ 7 ≤ credit+(j₀-i))) (short : credit < n+i)
+    (cases : n+i ≤ 5 ∨ (n = 3 ∧ i = 3)) :
+    n = 4 ∧ i = 1 ∧ j = 4 ∧ credit = 4 := by omega
+
 end NestedChain

@@ -140,3 +140,6 @@ The argument is written and uses the stated projection and
 restoration results. By [trimming the high members](TrimHigh.md)
 and [coverage on the longer side](ShortCoverage.md), these necessary
 conditions now apply to every excess-two trim with three collisions.
+The [trim replacement argument](TrimMisses.md) improves the bound
+of two to one and shows how to avoid even that hit by changing
+the trim. See also the [erasure bound](EraseHigh.md).

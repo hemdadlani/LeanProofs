@@ -251,8 +251,11 @@ Thus at excess two the shorter overlap must be entirely high.
 The [coverage argument](ShortCoverage.md) then forces every member
 of $X$ to contain $M=H\setminus J$. The
 [shorter overlap argument](NestedShort.md) now applies in every
-remaining case. In particular, $J$ belongs to the shorter overlap
-and at most two members of the trim meet $M$.
+remaining case. In particular, $J$ belongs to the shorter overlap.
+The [trim replacement](TrimMisses.md) shows that at most one
+trim member meets $M$ and that we can choose a trim avoiding
+$M$ altogether. [Erasing the high block](EraseHigh.md) also
+forces at least three losses in $P$.
 
 These are necessary conditions. Neither the nested case nor the
 general conjecture is resolved here.
