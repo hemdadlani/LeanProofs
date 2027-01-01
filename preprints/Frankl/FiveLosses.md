@@ -55,12 +55,13 @@ miss $M$ and $h\le10$. Thus by the
 [layer formulas](BlockDeletion.md#inputs-from-the-first-descent)
 
 ```math
-\begin{aligned}
 |D|+\gamma+t-r-6
-&\le 2(g+\gamma-1)+(t-r-2(i-1))+(g+2+|U_Y|),\\
+\le 2(g+\gamma-1)+(t-r-2(i-1))+(g+2+|U_Y|),
+```
+
+```math
 \gamma+|U_Y|+2i+2
-&\le t\le |D|\le\gamma+|U_Y|+3g-2i+8.
-\end{aligned}
+\le t\le |D|\le\gamma+|U_Y|+3g-2i+8.
 ```
 
 Here $t\ge\gamma+|U_X|+|U_Y|-2$ and $r\ge6$.
