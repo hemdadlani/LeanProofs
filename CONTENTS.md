@@ -48,6 +48,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Spacing of exact matches](preprints/OddGreedy/ExactMatching.md) | Gives a spacing bound and a congruence for repeated observations in one zero-defect run. | [Modular check](experiments/OddGreedy/exactMatching.cjs) |
 | [Least start at a fixed gap](preprints/OddGreedy/FixedGap.md) | Determines the exponential growth rate of the least start for matching words, including matches of prescribed least period. | [Construction and replay](experiments/OddGreedy/fixedGap.cjs) |
 | [Long returns at varying gaps](preprints/OddGreedy/MovingGap.md) | Bounds the number of later matches from one position whose lengths exceed a fixed fraction of the logarithm of the later value. | Written proof using quantitative Roth |
+| [Long returns across all pairs](preprints/OddGreedy/ReturnPairs.md) | Allows both positions to vary and bounds every positive power sum of normalized match lengths and local divisibility by an iterated logarithm. | [Lean word lemmas](lean/OddGreedy/ReturnPairs.lean) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -87,6 +88,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Coverage on the longer side](preprints/Frankl/ShortCoverage.md) | Every member of the longer side must then contain the complement of the middle collision in the top remainder. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [A trim inside the middle collision](preprints/Frankl/TrimMisses.md) | At most one trim member can escape the middle collision, and it can be replaced without changing the excess. | [Lean downset lemma](lean/Frankl/NestedChain.lean) |
 | [Erasing the high block](preprints/Frankl/EraseHigh.md) | Forces at least four losses in the top layer and at least seven across that layer and the longer projected side. | [Lean implications](lean/Frankl/NestedChain.lean) |
+| [Three deletions after erasure](preprints/Frankl/SevenLosses.md) | Raises the minimum losses to five in the top layer and eight across both layers. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 

@@ -40,6 +40,8 @@ The [three-hit argument](../../preprints/Frankl/CommonPartner.md) and [trimming 
 
 The [trim replacement](../../preprints/Frankl/TrimMisses.md) lets us choose an excess-two trim entirely inside $J$. [Erasing the high block](../../preprints/Frankl/EraseHigh.md) forces at least four losses in the top layer. [NestedChain.lean](NestedChain.lean) checks the downset swap, two implications about erasure and the numerical bounds for the last deletion. The choice of the sets and the frequency arguments remain written.
 
+[Three deletions after erasure](../../preprints/Frankl/SevenLosses.md) raise the minimum to five in the top layer and eight across both layers. The same Lean file checks the shortage of available images, the slack for omitted points and the final arithmetic. The selection and closure arguments are written.
+
 The earlier two-high, excess-two estimates progressed through [replacing a copy](../../preprints/Frankl/Blockers.md), [deleting partial remainders](../../preprints/Frankl/PartialDeletion.md), [restricting high traces](../../preprints/Frankl/TraceRestriction.md), [counting lifts](../../preprints/Frankl/WeightedProof.md) and [covering them by points](../../preprints/Frankl/Dominance.md). The new proof removes the cutoff of 3240 by retaining the original sets behind the traces. [Matching repeated traces](../../preprints/Frankl/WeightFibres.md) proves a sufficient condition for the separate weighted inequality, which remains open in general.
 
 ~~~sh

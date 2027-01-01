@@ -159,5 +159,6 @@ is impossible, proving $n+i\ge7$. $\square$
 [Lean](../../lean/Frankl/NestedChain.lean) checks preservation of a
 difference on $W$, the inclusion argument at a singleton fibre
 and two numerical estimates. The choice of $V$, the balancing
-constructions and the counts are written arguments. The proof
-leaves $n\ge4$ open.
+constructions and the counts are written arguments.
+[Three deletions after erasure](SevenLosses.md) strengthen the
+bounds to $n\ge5$ and $n+i\ge8$.
