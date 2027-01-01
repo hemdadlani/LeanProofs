@@ -60,4 +60,15 @@ theorem alignEarlier (m : Match w live i j t)
   rw [same] at a
   exact ⟨a.1, b.1, a.2.2.symm.trans b.2.2⟩
 
+-- Finite valuations of B-A, B-beta, A-beta respectively.
+theorem periodicDistance (ba bb ab : Nat) (closer : bb < ab)
+    (triangle₁ : min bb ab ≤ ba) (triangle₂ : min ba ab ≤ bb) :
+    ba = bb := by omega
+
+-- Agreement with a common target at precision P forces a gap.
+theorem targetGap (y z P : Nat) (lt : y < z)
+    (agree : P ∣ z-y) (large : y^3 ≤ P) : y^3 ≤ z-y := by
+  have h := Nat.le_of_dvd (show 0 < z-y by omega) agree
+  omega
+
 end ReturnPairs

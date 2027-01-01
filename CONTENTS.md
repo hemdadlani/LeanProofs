@@ -50,6 +50,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Long returns at varying gaps](preprints/OddGreedy/MovingGap.md) | Bounds the number of later matches from one position whose lengths exceed a fixed fraction of the logarithm of the later value. | Written proof using quantitative Roth |
 | [Long returns across all pairs](preprints/OddGreedy/ReturnPairs.md) | Allows both positions to vary and bounds every positive power sum of normalized match lengths and local divisibility by an iterated logarithm. | [Lean word lemmas](lean/OddGreedy/ReturnPairs.lean) |
 | [Separated segments of matches](preprints/OddGreedy/ReturnSpacing.md) | Eventually, nearby long matches must be shifts of one match. The next segment begins beyond an exponential gap in the later index. | [Lean alignment lemma](lean/OddGreedy/ReturnPairs.lean) |
+| [Returns at a single prime](preprints/OddGreedy/LocalSpacing.md) | Counts exceptional later values at fixed gap beyond an initial range across all runs. Proves separation for each prime. | [Lean valuation and gap implications](lean/OddGreedy/ReturnPairs.lean) |
 
 ## 002. Frankl’s union-closed sets conjecture
 
@@ -91,6 +92,7 @@ Start with the [main report](preprints/OddGreedy/report.md) for the frequency th
 | [Erasing the high block](preprints/Frankl/EraseHigh.md) | Forces at least four losses in the top layer and at least seven across that layer and the longer projected side. | [Lean implications](lean/Frankl/NestedChain.lean) |
 | [Three deletions after erasure](preprints/Frankl/SevenLosses.md) | Raises the minimum losses to five in the top layer and eight across both layers. | [Lean arithmetic](lean/Frankl/NestedChain.lean) |
 | [Variable deletion](preprints/Frankl/VariableDeletion.md) | Gives a criterion at arbitrary loss counts when a point has only one base loss. Also excludes five losses in the top layer with three on the longer side. | [Lean closure and arithmetic](lean/Frankl/NestedChain.lean) |
+| [Five base losses](preprints/Frankl/FiveLosses.md) | In both remaining cases every point exceeding the new threshold hits the same two pairs in the base and the longer single layer. | [Lean supply bound](lean/Frankl/NestedChain.lean) |
 
 ### Formal results
 
