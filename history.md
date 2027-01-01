@@ -8,6 +8,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 
 ### Frankl’s union-closed sets conjecture
 
+- [The shape of five losses](preprints/Frankl/TwoPairs.md) excludes $(5,4)$ and $(5,5)$, forcing at least six base losses in the three-collision, excess-two setting. [Lean](lean/Frankl/NestedChain.lean) checks the incidence implication, supply and slack bounds. The structure of the pairs, rebalancing and final deletion are written proofs.
+
 - With [five base losses](preprints/Frankl/FiveLosses.md), any point exceeding the threshold after erasure and balancing must hit exactly two distinct pairs, the same in the base and the longer single layer. [Lean](lean/Frankl/NestedChain.lean) checks the supply inequality. The deletion and frequency arguments are written. Both $(5,4)$ and $(5,5)$ remain open.
 
 - [Variable deletion](preprints/Frankl/VariableDeletion.md) gives a criterion for any number of losses when a point has only one base loss. In the three-collision, excess-two setting it rules out $(n,i)=(5,3)$ by applying the same idea to the longer side. [Lean](lean/Frankl/NestedChain.lean) checks nonregeneration and the final arithmetic. The fibre and frequency arguments are written.
@@ -29,6 +31,8 @@ Entries follow the date work reached `main` in Pacific time. Each day's section 
 - The [trace argument](preprints/Frankl/NestedChain.md#a-restriction-at-every-size) raises the lower bound on $|R\cap L|$ to five at excess two when both overlaps have low members. The revised written proof works at every size. At least four points in this intersection are each omitted by some member of $Y$, and at least one belongs to every member of $Y$.
 
 ### Odd greedy Egyptian fractions · Erdős #282
+
+- [Simultaneous returns](preprints/OddGreedy/JointReturns.md) determines the exponential scale of the least start for fixed lists of pairs at the three primes and describes compatible local periods. [Lean](lean/OddGreedy/ReturnPairs.lean) checks propagation of agreement over a common period. The approximation and construction arguments are written.
 
 - [Returns at a single prime](preprints/OddGreedy/LocalSpacing.md) counts exceptional values across all runs at a fixed gap beyond an initial range, and proves separation at each prime. [Lean](lean/OddGreedy/ReturnPairs.lean) checks the valuation comparison and the integer gap given divisibility. The periodic target construction and approximation bounds are written.
 

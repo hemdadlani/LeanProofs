@@ -71,4 +71,18 @@ theorem targetGap (y z P : Nat) (lt : y < z)
   have h := Nat.le_of_dvd (show 0 < z-y by omega) agree
   omega
 
+-- Reindex at the beginning of the common interval.
+theorem periodTail {α : Type} (f g : Nat → α) (d : Nat) (pos : 0 < d)
+    (pf : ∀ k, f (k+d) = f k) (pg : ∀ k, g (k+d) = g k)
+    (start : ∀ k, k < d → f k = g k) (n : Nat) : f n = g n := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases h : n < d
+    · exact start n h
+    · have smaller := ih (n-d) (by omega)
+      have a := pf (n-d)
+      have b := pg (n-d)
+      rw [show n-d+d = n by omega] at a b
+      exact a.trans (smaller.trans b.symm)
+
 end ReturnPairs

@@ -421,4 +421,36 @@ theorem fiveSupply (i g D c ux uy r t : Nat)
     (count : D+c+t+2*(i-1)+2 ≤
       2*(g+c)+t+(g+2+uy)+6) : i ≤ g := by omega
 
+-- Three losses through an omitted point protect it.
+theorem omittedThree (i u v w : Nat)
+    (hits : 3 ≤ u ∧ u+i ≤ v+5 ∧ 1 ≤ w) :
+    5+i+4 ≤ 4+2*u+v+w := by omega
+
+theorem lowTrace {α : Type} (B C S T L V : Row α) (x y : α)
+    (bc : below B C) (cs : below C S)
+    (cover : join S T = L) (hx : L x ∧ ¬ S x) (hy : L y ∧ ¬ S y)
+    (shape : join B V = B ∨ join B V = C ∨ join B V = S ∨
+      join B V = T ∨ join B V = L) : V x ↔ V y := by
+  have tx : T x := Or.resolve_left (show join S T x by rw [cover]; exact hx.1) hx.2
+  have ty : T y := Or.resolve_left (show join S T y by rw [cover]; exact hy.1) hy.2
+  have cx : ¬ C x := fun h => hx.2 (cs x h)
+  have cy : ¬ C y := fun h => hy.2 (cs y h)
+  have bx : ¬ B x := fun h => cx (bc x h)
+  have by' : ¬ B y := fun h => cy (bc y h)
+  have same : join B V x ↔ join B V y := by
+    rcases shape with h|h|h|h|h <;> rw [h] <;> simp [bx, by', cx, cy, hx, hy, tx, ty]
+  simpa [join, bx, by'] using same
+
+-- The projected difference supplies at least three successive minima.
+theorem balanceSupply (t c ux uy r excluded j : Nat)
+    (layers : c+ux+uy ≤ t+2 ∧ 3 ≤ c ∧ r+6 ≤ ux)
+    (limits : excluded ≤ 2 ∧ j ≤ 2) :
+    5 ≤ t-uy-r-excluded ∧ 3 ≤ 5-j := by omega
+
+-- R points hitting just two losses in the base and longer single.
+theorem balanceSlack (w deleted trimHits : Nat) (top : 1 ≤ w)
+    (protectedPoint : 3 ≤ deleted ∨ 2 ≤ w ∨ 1 ≤ trimHits) :
+    10+2 ≤ 4+trimHits+4+2+w+deleted ∧
+    (3 ≤ deleted → 10+4 ≤ 4+trimHits+4+2+w+deleted) := by omega
+
 end NestedChain
